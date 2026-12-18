@@ -4,13 +4,13 @@ Custom 4-layer (`1.6 mm`, `90 × 65 mm`, `3 mm` corner radius, 4× M3 mounting h
 
 ## Revisions
 
-- **[`v1/`](v1/):** Initial schematic & `90 × 65 mm` component placement (5 hierarchical sheets, KiCad 10 ERC `0` violations; 136 footprints placed on `F.Cu` with `0` courtyard overlaps, `0` DRC errors/warnings, `0` schematic parity issues; **routing pending**).
+- **[`v1/`](v1/):** Routed `90 × 65 mm` 4-layer prototype revision (5 hierarchical sheets, KiCad 10 ERC `0` violations; 136 footprints on `F.Cu` with dual-layer stitched 15 A heater polygons, solid `In1.Cu` `GND` + 4-partition `In2.Cu` power planes, Freerouting 2.6.0 routed, KiCad 10 DRC `0` errors / `0` warnings / `0` unconnected / `0` schematic parity issues, Gate 3 regression `0` failures).
   - Schematic PDF: [`v1/bom/xlp-active-heater_v1_schematic.pdf`](v1/bom/xlp-active-heater_v1_schematic.pdf)
-  - BOM: [`v1/bom/xlp-active-heater_v1_bom.csv`](v1/bom/xlp-active-heater_v1_bom.csv)
+  - BOM & STEP: [`v1/bom/xlp-active-heater_v1_bom.csv`](v1/bom/xlp-active-heater_v1_bom.csv), [`v1/bom/xlp-active-heater_v1.step`](v1/bom/xlp-active-heater_v1.step)
   - Component & circuit review: [`v1/component_review.md`](v1/component_review.md)
-  - Reproducible generators: [`v1/generate_schematic.py`](v1/generate_schematic.py), [`v1/place_pcb.py`](v1/place_pcb.py)
+  - Reproducible scripts: [`v1/generate_schematic.py`](v1/generate_schematic.py), [`v1/place_pcb.py`](v1/place_pcb.py), [`v1/preroute_pcb.py`](v1/preroute_pcb.py), [`v1/postroute_pcb.py`](v1/postroute_pcb.py), [`v1/verify_pcb.py`](v1/verify_pcb.py)
 
-| `v1` Top (`F.Cu`, all parts, pre-routing) | `v1` Bottom (`B.Cu`, bare, silkscreen & THT pads) |
+| `v1` Top (`F.Cu`, all parts, routed) | `v1` Bottom (`B.Cu`, bare, silkscreen & 15 A pours) |
 | :---: | :---: |
 | ![XL+ Active Heater v1 Top](v1/bom/xlp-active-heater_v1_pcb_top.png) | ![XL+ Active Heater v1 Bottom](v1/bom/xlp-active-heater_v1_pcb_bottom.png) |
 
@@ -46,3 +46,30 @@ Custom 4-layer (`1.6 mm`, `90 × 65 mm`, `3 mm` corner radius, 4× M3 mounting h
 | `PD8`, `PD9` | `FAN_0_ENABLE`, `FAN_1_ENABLE` | GPIO Output | Active-HIGH -> high-side 24 V fan supply switch |
 | `PC2`, `PC1` | `FAN_0_TACH`, `FAN_1_TACH` | `TIM15_CH2`, `CH1` AF2 | Falling-edge capture, external `10 kΩ` pull-up to `+3V3` |
 | `PA13`, `PA14` | `SWDIO`, `SWCLK/BOOT0` | SWD / Boot | `1×5` SWD header (`J3`) + `BOOT0` tactile button (`SW1`) |
+
+## Prusa XL `Dwarf 6` Connector (`FDM-XL-Splitter` ↔ `J2`)
+
+On the Prusa XL, `Dwarf 3`–`Dwarf 6` on `FDM-XL-Splitter` (and `DWARF 1`–`2` on the Sandwich board) use **12-pin (`2×6`, 1.50 mm pitch) Molex CLIK-Mate Dual-Row** headers:
+- **Board-side header on `FDM-XL-Splitter` (`Dwarf 3`–`6`, black):** Molex `503154-1291` (vertical SMT, 12-circuit; beige `503154-1290` on Sandwich `DWARF 1`–`2`).
+- **Board-side header on `FDM-XL-Dwarf` (`J5`, beige):** Molex `503148-1290` (right-angle SMT, 12-circuit).
+- **Mating cable plug (to plug into `Dwarf 6`):** Molex `503149-1200` (beige) / `503149-1201` (black) with `503429-0000` (gold) or `502579-0000` (tin) terminals — or pre-terminated single-end 12-pin CLIK-Mate cable (see [root `README.md`](../README.md#recommended-sources-shipping-to-sweden-no-surprise-customs)).
+- **Our PCB (`J2`):** Kept as a standard **4-pin `JST-XH` (`B4B-XH-A`)** carrying only `GND` (Pin 1), `RS485_A` (Pin 2), `RS485_B` (Pin 3), and `DWARF6_RST_IN` (Pin 4) — physically isolating the XL's 24 V / 5 V rails from our external 24 V heater PSU.
+
+### Verified `FDM-XL-Dwarf` `J5` Pinout (Probed on Real Hardware)
+
+Pin numbering looking at the **back solder legs of `J5` on `FDM-XL-Dwarf`**, Pin `1` on the left (closest to `C30` `100 µF 35 V` capacitor) → Pin `12` on the right (closest to `D23` / `HEATER`):
+
+| `J5` Pin | Signal | Status | Notes / Adapter Wiring to `J2` (4-pin JST-XH) |
+|---|---|---|---|
+| **Pin 1** | *TBD (`DWARF6_RST` / `STEP` / `DIR`)* | Unverified | Probe live on XL `Dwarf 6` to identify which of Pins `1`, `3`, `8` pulses HIGH on reset → wire that one to `J2` Pin 4 (`DWARF6_RST_IN`). |
+| **Pin 2** | **`RS485_B` (`D−`)** | **Verified** | Routed via `L15` common-mode choke to RS-485 transceiver Pin 7 (`B`) → wire to **`J2` Pin 3 (`RS485_B`)**. |
+| **Pin 3** | *TBD (`DWARF6_RST` / `STEP` / `DIR`)* | Unverified | Probe live on XL `Dwarf 6` (see Pin 1 note). |
+| **Pin 4** | **`RS485_A` (`D+`)** | **Verified** | Routed via `L15` common-mode choke to RS-485 transceiver Pin 6 (`A`) → wire to **`J2` Pin 2 (`RS485_A`)**. |
+| **Pin 5** | **`+5V`** | **Verified** | Protected by `D22` (`SMBJ5.0A`, marked `HE`) → **Do NOT connect** (leave insulated/depinned). |
+| **Pin 6** | **`GND`** | **Verified** | Common ground shared with `C30` `−` and RS-485 transceiver `GND` (non-isolated bus) → wire one GND pin to **`J2` Pin 1 (`GND`)**. |
+| **Pin 7** | **`GND`** | **Verified** | Common ground (shared with Pin 6). |
+| **Pin 8** | *TBD (`DWARF6_RST` / `STEP` / `DIR`)* | Unverified | Probe live on XL `Dwarf 6` (see Pin 1 note). |
+| **Pin 9** | **`GND`** | **Verified** | Common ground (shared with Pin 6). |
+| **Pin 10** | **`+24V`** | **Verified** | Fused `2 A` on `FDM-XL-Splitter` → **Do NOT connect** (leave insulated/depinned). |
+| **Pin 11** | **`GND`** | **Verified** | Common ground (shared with Pin 6). |
+| **Pin 12** | **`+24V`** | **Verified** | Protected by `D23` (`SMBJ26A`, marked `JG`), feeds `C30` `+` & `HEATER` → **Do NOT connect** (leave insulated/depinned). |

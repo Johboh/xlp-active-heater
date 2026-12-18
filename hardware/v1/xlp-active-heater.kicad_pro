@@ -140,7 +140,7 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.127,
+        "min_clearance": 0.15,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.3,
         "min_groove_width": 0.0,
@@ -153,7 +153,7 @@
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.127,
+        "min_track_width": 0.15,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
         "solder_mask_to_copper_clearance": 0.0,
@@ -531,6 +531,25 @@
       },
       {
         "bus_width": 12,
+        "clearance": 0.18,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Buck_SW",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 6,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.6,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
         "clearance": 0.15,
         "diff_pair_gap": 0.2,
         "diff_pair_via_gap": 0.25,
@@ -540,7 +559,7 @@
         "microvia_drill": 0.1,
         "name": "Diff_RS485",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
+        "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.25,
         "tuning_profile": "",
@@ -551,70 +570,13 @@
       {
         "bus_width": 12,
         "clearance": 0.15,
-        "diff_pair_gap": 0.2,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Kelvin_Sense",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 4,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "tuning_profile": "",
-        "via_diameter": 0.5,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.25,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "Power_24V_Fan",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 5,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.8,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.3,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Power_24V_Heater",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 6,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 3.0,
-        "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.15,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Power_3V3",
+        "name": "Ground",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
@@ -633,11 +595,87 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "Power_5V",
+        "name": "Kelvin_Sense",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power_24V_Fan",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 7,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power_24V_Heater",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 8,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.6,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power_3V3",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.6,
+        "track_width": 0.25,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power_5V",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
         "tuning_profile": "",
         "via_diameter": 0.5,
         "via_drill": 0.3,
@@ -651,6 +689,10 @@
     "netclass_assignments": {},
     "netclass_patterns": [
       {
+        "netclass": "Ground",
+        "pattern": "GND"
+      },
+      {
         "netclass": "Power_3V3",
         "pattern": "+3V3"
       },
@@ -660,19 +702,47 @@
       },
       {
         "netclass": "Diff_RS485",
-        "pattern": "RS485_*"
+        "pattern": "*RS485_A"
+      },
+      {
+        "netclass": "Diff_RS485",
+        "pattern": "*RS485_B"
       },
       {
         "netclass": "Kelvin_Sense",
-        "pattern": "SHUNT_*"
+        "pattern": "*SHUNT_*"
+      },
+      {
+        "netclass": "Buck_SW",
+        "pattern": "Net-(U1-SW)"
+      },
+      {
+        "netclass": "Power_24V_Fan",
+        "pattern": "*+24V_FAN*"
+      },
+      {
+        "netclass": "Power_24V_Fan",
+        "pattern": "*24V_LOGIC"
       },
       {
         "netclass": "Power_24V_Heater",
-        "pattern": "+24V*"
+        "pattern": "+24V_UNSW"
       },
       {
         "netclass": "Power_24V_Heater",
-        "pattern": "HEATER_MINUS"
+        "pattern": "+24V_RAIL"
+      },
+      {
+        "netclass": "Power_24V_Heater",
+        "pattern": "Net-(J1-Pin_2)"
+      },
+      {
+        "netclass": "Power_24V_Heater",
+        "pattern": "Net-(Q1-D)"
+      },
+      {
+        "netclass": "Power_24V_Heater",
+        "pattern": "*HEATER_MINUS"
       }
     ]
   },
@@ -822,28 +892,24 @@
   },
   "sheets": [
     [
-      "fe023c51-980f-53a6-8bf2-e40035c3def8",
-      "klipper-nextruder"
+      "a1000001-0000-4000-8000-000000000001",
+      "xlp-active-heater"
     ],
     [
-      "fbf53999-5392-5836-b3b1-dfa0d5263889",
-      "1. Power, USB-C & CAN Bus"
+      "a1000001-0000-4000-8000-000000000002",
+      "1. Power Supply & Dwarf 6 RS-485"
     ],
     [
-      "24ffb670-ae6b-5827-9dba-b4e1d1d74062",
-      "3. Analog Sensors & Load Cell"
+      "a1000001-0000-4000-8000-000000000003",
+      "2. STM32G070RBT6 MCU & Debug"
     ],
     [
-      "8a5087d5-ca2c-5fcf-8643-5965c812bf70",
-      "5. Heater & Fans (5V + 24V Aux)"
+      "a1000001-0000-4000-8000-000000000004",
+      "3. Heater Power Switches, Shunt & HW OC Latch"
     ],
     [
-      "3ec1a579-83a0-5ccf-93f8-ece4241661d9",
-      "2. STM32G0B1CCU7 & LIS2DW12 IMU"
-    ],
-    [
-      "baf5773e-08e6-54ab-97c4-a4386ce5ce25",
-      "4. Extruder Stepper (TMC2209)"
+      "a1000001-0000-4000-8000-000000000005",
+      "4. NTC Thermistors & 4-Wire 24V Fans"
     ]
   ],
   "text_variables": {},

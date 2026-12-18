@@ -4,13 +4,13 @@ Open-source custom **24 V DC Active Chamber Heater controller PCB** (plus planne
 
 Plug the board into the XL/XL+ **Dwarf 6** RS-485 bus slot, connect a dedicated 24 V PSU, a 24 V PTC heating element, three NTC thermistors, and a 4-wire 24 V PWM fan — stock XL/XL+ firmware automatically discovers the board, flashes `/system/res/puppies/fw-htcontroller.bin`, enables native PrusaSlicer / LCD chamber temperature control (`M141` / `M191`, up to 60 °C), and passes the built-in Active Heater selftest.
 
-> **Status:** Architecture, protocol reverse-engineering, **PCB v1 schematic** (`hardware/v1/`, 5 hierarchical sheets, KiCad 10 ERC `0` errors / `0` warnings), and **PCB v1 `90 × 65 mm` component placement** (136 components, 4-layer single-sided `F.Cu` placement, `0` courtyard overlaps, `0` DRC errors/warnings, `0` schematic parity issues — routing intentionally pending) are complete. Next milestones: PCB v1 power polygons & Freerouting, JLCPCB prototype order & bring-up, `Prusa-Bootloader-Puppy` (`hw_type=47`, `0x10`) build verification, and `build123d` heater duct / enclosure CAD.
+> **Status:** Architecture, protocol reverse-engineering, **PCB v1 schematic** (`hardware/v1/`, 5 hierarchical sheets, KiCad 10 ERC `0` violations), and **PCB v1 `90 × 65 mm` 4-layer layout** (136 components, dual-layer stitched 15 A heater polygons, solid `In1.Cu` `GND` & 4-partition `In2.Cu` power planes, Freerouting 2.6.0 routed, KiCad 10 DRC `0` errors / `0` warnings / `0` unconnected / `0` schematic parity issues, Gate 3 regression `0` failures) are complete. Next milestones: JLCPCB fab/PCBA export & prototype order, `Prusa-Bootloader-Puppy` (`hw_type=47`, `0x10`) build verification, and `build123d` heater duct / enclosure CAD.
 
 ## Visual overview
 
-### PCB (`hardware/v1` — component placement, pre-routing)
+### PCB (`hardware/v1`)
 
-| Top (`F.Cu`, all parts, `90 × 65 mm`) | Bottom (`B.Cu`, bare, silkscreen & THT pads) |
+| Top (`F.Cu`, all parts, `90 × 65 mm`) | Bottom (`B.Cu`, bare, silkscreen & 15 A pours) |
 | :---: | :---: |
 | ![XL+ Active Heater v1 Top](hardware/v1/bom/xlp-active-heater_v1_pcb_top.png) | ![XL+ Active Heater v1 Bottom](hardware/v1/bom/xlp-active-heater_v1_pcb_bottom.png) |
 
@@ -53,6 +53,7 @@ Because `fw-htcontroller.bin` runs a strict startup switch self-test and closed-
 | **4-Wire 24 V PWM+Tach Fan** | Sunon `MF60252V1-1000U-G99` (60×25) or `MF80252V1-1000U-G99` (80×25) or Noctua `NF-A6x25 24V PWM` | ~100–250 kr | **TME.eu**, **Elfa Distrelec**, **Mouser SE**, **Amazon.se**, **Inet / Komplett** | Verify 4-wire (PWM + open-collector Tach, 2 PPR) and 24 V rating. |
 | **NTC Thermistors (3×)** | Chamber: Semitec `104NT-4-R025H42G` (100 kΩ B=4267 K)<br>Outlet & Ribs (2×): 100 kΩ B=3950 K (≥ 150 °C glass/ring/cartridge) | ~30–80 kr each | **3DJake.se**, **3DPrima.com**, **Electrokit**, **Mouser SE** | Must match `config.hpp` Beta values (`4267 K` chamber, `3950 K` outlet & ribs) for accurate temperature reporting. |
 | **Physical Thermal Safety Backstop** | 85 °C or 95 °C normally-closed bimetal thermostat (Klixon `KSD9700` / `KSD301`, 16 A) or 110 °C thermal fuse | ~25–50 kr | **Electrokit**, **TME.eu**, **Elfa Distrelec** | Wire directly in series with the PTC element on the aluminum frame as an ultimate non-electronic thermal cutoff. |
+| **XL `Dwarf 6` Bus Cable (12-pin CLIK-Mate)** | 12-pin (`2×6`, 1.50 mm pitch) Molex CLIK-Mate Dual-Row cable (`503149-1200`/`1201`), **single end** (terminate 4 signal wires into `J2` 4-pin JST-XH) | ~30–60 kr | [**AliExpress (12P CLIK-Mate, single end)**](https://www.aliexpress.com/item/1005008362013256.html) | Mates with `Dwarf 6` (`503154-1291`) on `FDM-XL-Splitter`. Populate/wire only `GND`, `RS485_A`, `RS485_B`, and `DWARF6_RST` into `J2` — leave `+24V`, `+5V`, and unused wires insulated/unconnected! See [`hardware/README.md`](hardware/README.md#prusa-xl-dwarf-6-connector-fdm-xl-splitter--j2). |
 
 > **Tip on Nordic/Swedish distributors (Electrokit, Elfa Distrelec, TME, Farnell SE):** Industrial distributors stock 24 V PSUs, 4-wire fans, thermistors, and thermal fuses locally, but off-the-shelf high-wattage **24 V** PTC air elements (300–350 W) are rare in industrial catalogs (which mostly stock 230 V AC STEGO/DBK heaters). Sourcing the raw insulated 24 V PTC element from **HTA3D (EU)** or **AliExpress (IOSS)** and all safety/power/fan components from Swedish/EU distributors is the most cost-effective and reliable combination.
 
@@ -62,7 +63,7 @@ Because `fw-htcontroller.bin` runs a strict startup switch self-test and closed-
 
 | Directory | Contents |
 |---|---|
-| [`hardware/`](hardware/README.md) | KiCad 10 project ([`v1/`](hardware/v1/)): 5-sheet hierarchical schematic (`STM32G070RBT6`, `THVD1450D`, `TSC103`, `LMV331`, `SN74LVC00A`, `UCC27511A`, `LMR51430`, `AP2112K-3.3`), `90 × 65 mm` 4-layer PCB placement (`place_pcb.py`), custom symbol library, [`component_review.md`](hardware/v1/component_review.md), PDF, BOM & renders. |
+| [`hardware/`](hardware/README.md) | KiCad 10 project ([`v1/`](hardware/v1/)): 5-sheet hierarchical schematic (`STM32G070RBT6`, `THVD1450D`, `TSC103`, `LMV331`, `SN74LVC00A`, `UCC27511A`, `LMR51430`, `AP2112K-3.3`), routed `90 × 65 mm` 4-layer PCB (`place_pcb.py` + `preroute_pcb.py` + Freerouting 2.6.0 + `postroute_pcb.py` + `verify_pcb.py`), custom footprints/3D models, [`component_review.md`](hardware/v1/component_review.md), PDF, BOM, STEP & renders. |
 | [`firmware/`](firmware/README.md) | Build & SWD flashing guide for `Prusa-Bootloader-Puppy` (`hw_type = 47`, fixed address `0x10`) and verification against stock `Prusa-Firmware-Buddy`. |
 | [`cad/`](cad/README.md) | Planned `build123d` parametric CAD for the PTC heater housing, 4-wire fan duct, NTC mounting, and PCB enclosure. |
 | [`.agents/rules/`](.agents/rules/) | Engineering & verification rules for PCB design ([`pcb_design.md`](.agents/rules/pcb_design.md)) and CAD ([`cad.md`](.agents/rules/cad.md)). |
