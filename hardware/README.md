@@ -8,7 +8,8 @@ Custom 4-layer (`1.6 mm`, `90 × 65 mm`, `3 mm` corner radius, 4× M3 mounting h
   - Schematic PDF: [`v1/bom/xlp-active-heater_v1_schematic.pdf`](v1/bom/xlp-active-heater_v1_schematic.pdf)
   - BOM & STEP: [`v1/bom/xlp-active-heater_v1_bom.csv`](v1/bom/xlp-active-heater_v1_bom.csv), [`v1/bom/xlp-active-heater_v1.step`](v1/bom/xlp-active-heater_v1.step)
   - Component & circuit review: [`v1/component_review.md`](v1/component_review.md)
-  - Reproducible scripts: [`v1/generate_schematic.py`](v1/generate_schematic.py), [`v1/place_pcb.py`](v1/place_pcb.py), [`v1/preroute_pcb.py`](v1/preroute_pcb.py), [`v1/postroute_pcb.py`](v1/postroute_pcb.py), [`v1/verify_pcb.py`](v1/verify_pcb.py)
+  - Reproducible scripts: [`v1/generate_schematic.py`](v1/generate_schematic.py), [`v1/place_pcb.py`](v1/place_pcb.py), [`v1/preroute_pcb.py`](v1/preroute_pcb.py), [`v1/postroute_pcb.py`](v1/postroute_pcb.py), [`v1/verify_pcb.py`](v1/verify_pcb.py), [`v1/export_fab.py`](v1/export_fab.py)
+  - JLCPCB fab/PCBA export (gitignored in `v1/fab/`): regenerate anytime with `"C:/Program Files/KiCad/10.0/bin/python.exe" hardware/v1/export_fab.py` (produces Gerber ZIP, JLCPCB BOM/CPL with EasyEDA pad-verified rotations/origins, and `README_JLCPCB_ORDER.txt`).
 
 | `v1` Top (`F.Cu`, all parts, routed) | `v1` Bottom (`B.Cu`, bare, silkscreen & 15 A pours) |
 | :---: | :---: |
@@ -22,9 +23,9 @@ Custom 4-layer (`1.6 mm`, `90 × 65 mm`, `3 mm` corner radius, 4× M3 mounting h
 | **RS-485 & Dwarf 6 Bus** | `THVD1450D` (`U3`), `SM712` (`D7`), `2N7002` (`Q4`) | `USART1` (`PC4`/`PC5`/`PA12`), `230,400 baud 8N1`, optional `120 Ω` jumper (`JP1`), inverting `dwarf6Reset` -> `NRST` |
 | **Logic Power Rails** | `LMR51430XFDDCR` (`U1`, 5.1 V) + `AP2112K-3.3` (`U8`, 3.3 V ±1.5%) | `SS34` reverse-blocking diode (`D2`) on logic tap; `VDDA` strictly within firmware's `3.15–3.45 V` window |
 | **24 V Input & Protection** | `XT60PW-M` (`J1`), 20 A Fuse (`F1`), `SMBJ26CA` (`D1`) | Dedicated 24 V PSU input (isolated from XLBuddy logic harness) |
-| **Series Rail Enable Switch** | 2× parallel 60 V P-FETs (`Q1`/`Q11`) + `2N7002` (`Q2`) + `BZT52C12` (`D3`) | Controlled by `PB1 (D_ENABLE) AND PA8 (~D_FAULT)`; disconnects 24 V from shunt, heater, and both fans |
-| **Current Sense & HW OC Latch** | `2 mΩ` 3 W Kelvin shunt (`R15`) + `TSC103IYPT` (`U4`, ×100) + `LMV331` (`U5`) + `SN74LVC00A` (`U6`) | `0.200 V/A` -> `1 kΩ / 470 nF` RC filter to `PB0`; HW comparator trips at `~15.13 A` -> NAND SR latch (`PA8`/`PA10`) |
-| **20 kHz Heater PWM Stage** | `UCC27511ADBV` (`U7`, 4A/8A) + `BSC028N06LS3` (`Q3`, 60 V N-FET) + `B560C` (`D4`) | Driven by `PB3 (TIM1_CH2)` at 20 kHz, 320 W firmware power budget, `XT60PW-F` female 30 A heater output (`J4`, keyed against `J1` male input) |
+| **Series Rail Enable Switch** | 2× parallel `SP60P08GNK` 60 V / 8 mΩ P-FETs (`Q1`/`Q11`) + `2N7002` (`Q2`) + `BZT52C12` (`D3`) | Controlled by `PB1 (D_ENABLE) AND PA8 (~D_FAULT)`; disconnects 24 V from shunt, heater, and both fans |
+| **Current Sense & HW OC Latch** | `2 mΩ` 3 W Kelvin shunt (`R15`, `LVK25R002FER`) + `TSC103IYPT` (`U4`, ×100) + `LMV331` (`U5`) + `SN74LVC00A` (`U6`) | `0.200 V/A` -> `1 kΩ / 470 nF` RC filter to `PB0`; HW comparator trips at `~15.13 A` -> NAND SR latch (`PA8`/`PA10`) |
+| **20 kHz Heater PWM Stage** | `UCC27511ADBV` (`U7`, 4A/8A) + `BSC016N06NS` (`Q3`, 60 V / 1.6 mΩ N-FET) + `SS56-SMC` (`D4`) | Driven by `PB3 (TIM1_CH2)` at 20 kHz, 320 W firmware power budget, `XT60PW-F` female 30 A heater output (`J4`, keyed against `J1` male input) |
 | **3× NTC Thermistor Inputs** | `J5` (`PA4`), `J6` (`PB2`), `J7` (`PA5`) + `BAT54S` ESD clamps | Pull-ups to `+3V3`: `33 kΩ 0.1%` (chamber & outlet), `4.7 kΩ 0.1%` (ribs); `100 nF` filters |
 | **2× 4-Wire 24 V PWM Fans** | `J8` (Fan 0, required), `J9` (Fan 1, optional), `HL2309` (`Q5`/`Q8`) + `2N7002` (`Q6`/`Q7`/`Q9`/`Q10`) | Per-fan 24 V supply switch (`PD8`/`PD9`), inverting 25 kHz 5 V PWM (`PC6`/`PC7`), external `10 kΩ` tach pull-up to `+3V3` (`PC2`/`PC1`) |
 

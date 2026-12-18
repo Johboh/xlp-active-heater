@@ -740,16 +740,16 @@ def build_power_rs485() -> str:
     # Amass XT60PW-M pinout (LCSC C98732 & KiCad AMASS): Pin 1 = '-' (GND), Pin 2 = '+' (+24V IN)
     s.add_sym("J1", "Connector_Generic:Conn_01x02", 45.72, 48.26, "XT60PW-M_24V_IN",
               footprint="xlp-active-heater:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", rot=180, mirror="x",
-              lcsc="C98732", mpn="XT60PW-M", jlc_type="Extended", ref_offset=(-7.62, -5.08), val_offset=(-7.62, 5.08))
+              lcsc="C98732", mpn="XT60PW-M", jlc_type="THT", ref_offset=(-7.62, -5.08), val_offset=(-7.62, 5.08))
     s.add_sym("F1", "Device:Fuse", 73.66, 45.72, "20A_32V",
               footprint="Fuse:Fuseholder_Blade_Mini_Keystone_3568", rot=90,
-              lcsc="C181558", mpn="3568", jlc_type="Extended")
+              lcsc="C5249699", mpn="3568", jlc_type="THT")
     s.add_sym("D1", "Device:D_TVS", 96.52, 58.42, "SMBJ26CA",
               footprint="Diode_SMD:D_SMB", rot=90,
               lcsc="C19077581", mpn="SMBJ26CA", jlc_type="Preferred", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
-    s.add_sym("C1", "Device:C_Polarized", 116.84, 58.42, "220uF_35V",
+    s.add_sym("C1", "Device:C_Polarized", 116.84, 58.42, "470uF_35V",
               footprint="Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
-              lcsc="C134730", mpn="ECA-1VHG221", jlc_type="Extended", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+              lcsc="C88732", mpn="35YXJ470M10x16", jlc_type="THT", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
     s.add_sym("C2", "Device:C", 137.16, 58.42, "10uF_50V_X7R",
               footprint="Capacitor_SMD:C_1206_3216Metric",
               lcsc="C13585", mpn="CL31B106KBHNNNE", jlc_type="Basic", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
@@ -808,7 +808,7 @@ def build_power_rs485() -> str:
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
     s.add_sym("L1", "Device:L", 177.8, 132.08, "6.8uH_3A",
               footprint="Inductor_SMD:L_Sunlord_SWPA4030S", rot=90,
-              lcsc="C351234", mpn="SWPA4030S6R8MT", jlc_type="Extended")
+              lcsc="C62684", mpn="SWPA4030S6R8MT", jlc_type="Extended")
     s.add_sym("C7", "Device:C", 200.66, 147.32, "22uF_16V",
               footprint="Capacitor_SMD:C_0805_2012Metric",
               lcsc="C45783", mpn="CL21A226KOQNNNE", jlc_type="Basic")
@@ -926,7 +926,7 @@ def build_power_rs485() -> str:
 
     s.add_sym("U3", "Interface_UART:THVD1450D", 101.6, 233.68, "THVD1450DR",
               footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-              lcsc="C2062479", mpn="THVD1450DR", jlc_type="Extended",
+              lcsc="C2671361", mpn="THVD1450DR", jlc_type="Extended",
               ref_offset=(0.0, -17.78), val_offset=(0.0, 17.78))
     s.add_sym("C15", "Device:C", 119.38, 223.52, "100nF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
@@ -945,11 +945,11 @@ def build_power_rs485() -> str:
               in_bom=False, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
     s.add_sym("D7", "Diode:SM712_SOT23", 154.94, 241.3, "SM712",
               footprint="Package_TO_SOT_SMD:SOT-23",
-              lcsc="C15892", mpn="SM712-02HTG", jlc_type="Preferred",
+              lcsc="C521963", mpn="SM712", jlc_type="Extended",
               ref_offset=(0.0, -5.08), val_offset=(0.0, 7.62))
     s.add_sym("J2", "Connector_Generic:Conn_01x04", 190.5, 233.68, "DWARF6_RS485_BUS",
               footprint="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-              lcsc="C158012", mpn="B4B-XH-A", jlc_type="Extended",
+              lcsc="C144395", mpn="B4B-XH-A(LF)(SN)", jlc_type="THT",
               ref_offset=(5.08, -6.35), val_offset=(5.08, 7.62))
 
     # U3 power & signals
@@ -1074,7 +1074,7 @@ def build_mcu() -> str:
         mcu_y,
         "STM32G070RBT6",
         footprint="Package_QFP:LQFP-64_10x10mm_P0.5mm",
-        lcsc="C529362",
+        lcsc="C529340",
         mpn="STM32G070RBT6",
         jlc_type="Extended",
         alternates={"42": "PA10"},
@@ -1171,7 +1171,7 @@ def build_mcu() -> str:
 
     s.add_sym("J3", "Connector_Generic:Conn_01x05", 304.8, 60.96, "SWD_1x5",
               footprint="Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
-              lcsc="C2337", mpn="PZ254V-11-05P", jlc_type="Extended",
+              lcsc="C492404", mpn="PZ254V-11-05P", jlc_type="THT",
               ref_offset=(5.08, -7.62), val_offset=(5.08, 7.62))
     s.stub_pwr(s.pin("J3", "1"), "+3V3", dx=-7.62, dy=-2.54)
     s.stub_label(s.pin("J3", "2"), -10.16, "SWDIO")
@@ -1188,7 +1188,7 @@ def build_mcu() -> str:
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
     s.add_sym("SW2", "Switch:SW_Push", 294.64, 121.92, "RESET",
               footprint="Button_Switch_SMD:SW_SPST_B3U-1000P", rot=90,
-              lcsc="C318884", mpn="TS-1187A-B-A-B", jlc_type="Basic")
+              lcsc="C231329", mpn="B3U-1000P", jlc_type="Extended")
     s.stub_pwr(s.pin("R10", "1"), "+3V3", dy=-2.54)
     rst_y = 111.76
     s.wire(s.pin("R10", "2"), (294.64, rst_y))
@@ -1203,7 +1203,7 @@ def build_mcu() -> str:
     # BOOT0 button SW1 + R11 (1k) + R12 (10k pull-down)
     s.add_sym("SW1", "Switch:SW_Push", 355.6, 101.6, "BOOT0",
               footprint="Button_Switch_SMD:SW_SPST_B3U-1000P", rot=90,
-              lcsc="C318884", mpn="TS-1187A-B-A-B", jlc_type="Basic")
+              lcsc="C231329", mpn="B3U-1000P", jlc_type="Extended")
     s.add_sym("R11", "Device:R", 355.6, 121.92, "1k",
               footprint="Resistor_SMD:R_0603_1608Metric",
               lcsc="C21190", mpn="0603WAF1001T5E", jlc_type="Basic")
@@ -1269,13 +1269,13 @@ def build_heater_power_safety() -> str:
     # With rot=90: rx=-py, ry=px -> S=(+5.08, +2.54)->sch(x+5.08, y-2.54), D=(-5.08,+2.54)->sch(x-5.08,y-2.54), G=(0,-5.08)->sch(x,y+5.08)
     # With rot=270: rx=py, ry=-px -> S=(-5.08,-2.54)->sch(x-5.08, y+2.54), D=(+5.08,-2.54)->sch(x+5.08, y+2.54), G=(0,5.08)->sch(x, y-5.08)
     # With rot=90, mirror='y' (negates x before rot): S=(-5.08, -2.54)->sch(x-5.08, y+2.54)? Let's use rot=270 (Source LEFT, Drain RIGHT, Gate TOP) — super clean!
-    s.add_sym("Q1", "Transistor_FET:AON6411", 68.58, 48.26, "NCE60P50K",
+    s.add_sym("Q1", "Transistor_FET:AON6411", 68.58, 48.26, "SP60P08GNK",
               footprint="Package_TO_SOT_SMD:TDSON-8-1", rot=270,
-              lcsc="C5122575", mpn="NCE60P50K", jlc_type="Extended",
+              lcsc="C49257262", mpn="SP60P08GNK", jlc_type="Extended",
               ref_offset=(0.0, 7.62), val_offset=(0.0, 10.16))
-    s.add_sym("Q11", "Transistor_FET:AON6411", 68.58, 76.2, "NCE60P50K",
+    s.add_sym("Q11", "Transistor_FET:AON6411", 68.58, 76.2, "SP60P08GNK",
               footprint="Package_TO_SOT_SMD:TDSON-8-1", rot=270,
-              lcsc="C5122575", mpn="NCE60P50K", jlc_type="Extended",
+              lcsc="C49257262", mpn="SP60P08GNK", jlc_type="Extended",
               ref_offset=(0.0, 7.62), val_offset=(0.0, 10.16))
 
     # Gate drive: R16 (10k G-S), D3 (BZT52C12 12V Zener G-S), R17 (10k pulldown), Q2 (2N7002), R18 (100k gate pulldown)
@@ -1284,7 +1284,7 @@ def build_heater_power_safety() -> str:
               lcsc="C25804", mpn="0603WAF1002T5E", jlc_type="Basic")
     s.add_sym("D3", "Device:D_Zener", 58.42, 96.52, "BZT52C12",
               footprint="Diode_SMD:D_SOD-123", rot=270,
-              lcsc="C8062", mpn="BZT52C12", jlc_type="Basic")
+              lcsc="C173429", mpn="BZT52C12", jlc_type="Basic")
     # D_Zener: K=(-3.81,0), A=(3.81,0). rot=270: rx=y, ry=-x -> K=(0,+3.81)->sch(x,y-3.81 TOP), A=(0,-3.81)->sch(x,y+3.81 BOTTOM)!
     s.add_sym("R17", "Device:R", 78.74, 96.52, "10k",
               footprint="Resistor_SMD:R_0603_1608Metric",
@@ -1339,7 +1339,7 @@ def build_heater_power_safety() -> str:
     # rot=90: rx=-y, ry=x -> 1=(-5.08,0)->sch(x-5.08,y), 4=(+5.08,0)->sch(x+5.08,y), 2=(-2.54,2.54)->sch(x-2.54,y-2.54), 3=(+2.54,2.54)->sch(x+2.54,y-2.54)
     s.add_sym("R15", "Device:R_Shunt", 129.54, 50.8, "2mOhm_3W_1%",
               footprint="Resistor_SMD:R_Shunt_Ohmite_LVK25", rot=90,
-              lcsc="C519105", mpn="WSL25122L000FEA", jlc_type="Extended",
+              lcsc="", mpn="LVK25R002FER", jlc_type="Global",
               ref_offset=(0.0, 5.08), val_offset=(0.0, 7.62))
 
     # Connect Q1A & Q1B drains -> R15 pin 1
@@ -1363,10 +1363,10 @@ def build_heater_power_safety() -> str:
 
     s.add_sym("C20", "Device:C_Polarized", 165.1, 71.12, "470uF_35V",
               footprint="Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
-              lcsc="C134739", mpn="ECA-1VHG471", jlc_type="Extended")
+              lcsc="C88732", mpn="35YXJ470M10x16", jlc_type="THT")
     s.add_sym("C21", "Device:C_Polarized", 190.5, 71.12, "470uF_35V",
               footprint="Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
-              lcsc="C134739", mpn="ECA-1VHG471", jlc_type="Extended")
+              lcsc="C88732", mpn="35YXJ470M10x16", jlc_type="THT")
     s.add_sym("C22", "Device:C", 215.9, 71.12, "10uF_50V_X7R",
               footprint="Capacitor_SMD:C_1206_3216Metric",
               lcsc="C13585", mpn="CL31B106KBHNNNE", jlc_type="Basic")
@@ -1382,7 +1382,7 @@ def build_heater_power_safety() -> str:
 
     s.add_sym("U7", "Driver_FET:UCC27511ADBV", 304.8, 76.2, "UCC27511ADBV",
               footprint="Package_TO_SOT_SMD:SOT-23-6",
-              lcsc="C154355", mpn="UCC27511ADBVR", jlc_type="Extended",
+              lcsc="C2676982", mpn="UCC27511ADBVR", jlc_type="Extended",
               ref_offset=(0.0, -10.16), val_offset=(0.0, 10.16))
     s.add_sym("R27", "Device:R", 284.48, 86.36, "100k",
               footprint="Resistor_SMD:R_0603_1608Metric",
@@ -1398,22 +1398,22 @@ def build_heater_power_safety() -> str:
               lcsc="C22859", mpn="0603WAF100JT5E", jlc_type="Basic")
     s.add_sym("R29", "Device:R", 327.66, 81.28, "4.7R",
               footprint="Resistor_SMD:R_0603_1608Metric", rot=90,
-              lcsc="C23162", mpn="0603WAF470JT5E", jlc_type="Basic")
+              lcsc="C23164", mpn="0603WAF470KT5E", jlc_type="Basic")
     s.add_sym("R30", "Device:R", 342.9, 96.52, "10k",
               footprint="Resistor_SMD:R_0603_1608Metric",
               lcsc="C25804", mpn="0603WAF1002T5E", jlc_type="Basic")
-    s.add_sym("Q3", "Transistor_FET:BSC028N06LS3", 358.14, 76.2, "BSC028N06LS3",
+    s.add_sym("Q3", "Transistor_FET:BSC028N06LS3", 358.14, 76.2, "BSC016N06NS",
               footprint="Package_TO_SOT_SMD:TDSON-8-1",
-              lcsc="C492023", mpn="BSC028N06LS3GATMA1", jlc_type="Extended",
+              lcsc="C454269", mpn="BSC016N06NS", jlc_type="Extended",
               ref_offset=(6.35, -2.54), val_offset=(6.35, 2.54))
-    s.add_sym("D4", "Device:D_Schottky", 360.68, 50.8, "B560C_60V_5A",
+    s.add_sym("D4", "Device:D_Schottky", 360.68, 50.8, "SS56_60V_5A",
               footprint="Diode_SMD:D_SMC", rot=270,
-              lcsc="C22452", mpn="B560C-13-F", jlc_type="Preferred",
+              lcsc="C2848695", mpn="SS56-SMC", jlc_type="Extended",
               ref_offset=(-10.16, -1.27), val_offset=(-10.16, 1.27))
     # Amass XT60PW-F pinout (LCSC C428722 & KiCad AMASS): Pin 1 = '-' (HEATER_MINUS), Pin 2 = '+' (+24V_RAIL)
     s.add_sym("J4", "Connector_Generic:Conn_01x02", 388.62, 50.8, "XT60PW-F_HEATER_OUT",
               footprint="xlp-active-heater:AMASS_XT60PW-F_1x02_P7.20mm_Horizontal", mirror="x",
-              lcsc="C428722", mpn="XT60PW-F", jlc_type="Extended",
+              lcsc="C428722", mpn="XT60PW-F", jlc_type="THT",
               ref_offset=(-5.08, -7.62), val_offset=(-5.08, 7.62))
 
     # U7 power & inputs
@@ -1467,7 +1467,7 @@ def build_heater_power_safety() -> str:
 
     s.add_sym("U4", "xlp-active-heater:TSC103IYPT", 66.04, 187.96, "TSC103IYPT",
               footprint="Package_SO:TSSOP-8_4.4x3mm_P0.65mm",
-              lcsc="C516241", mpn="TSC103IYPT", jlc_type="Extended",
+              lcsc="", mpn="TSC103IYPT", jlc_type="Global",
               ref_offset=(0.0, -12.7), val_offset=(0.0, 12.7))
     s.add_sym("C23", "Device:C", 45.72, 165.1, "100nF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
@@ -1526,7 +1526,7 @@ def build_heater_power_safety() -> str:
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
     s.add_sym("U5", "Comparator:LMV331", 175.26, 220.98, "LMV331IDBVR",
               footprint="Package_TO_SOT_SMD:SOT-23-5",
-              lcsc="C7976", mpn="LMV331IDBVR", jlc_type="Basic",
+              lcsc="C34731", mpn="LMV331IDBVR", jlc_type="Extended",
               ref_offset=(0.0, -10.16), val_offset=(0.0, 10.16))
     s.add_sym("C27", "Device:C", 160.02, 203.2, "100nF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
@@ -1578,7 +1578,7 @@ def build_heater_power_safety() -> str:
     s.text("3D. HARDWARE NAND SR LATCH (U6A/B) & RAIL ENABLE AND GATE (U6C/D)", 231.14, 143.51, 1.8, True)
 
     u6_kw = dict(value="SN74LVC00APWR", footprint="Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
-                 lcsc="C7028", mpn="SN74LVC00APWR", jlc_type="Basic")
+                 lcsc="C55190919", mpn="SN74LVC00APWR-TP", jlc_type="Extended")
     s.add_sym("U6", "74xx:74HC00", 274.32, 167.64, unit=1, **u6_kw)
     s.add_sym("U6", "74xx:74HC00", 274.32, 198.12, unit=2, **u6_kw)
     s.add_sym("U6", "74xx:74HC00", 342.9, 198.12, unit=3, **u6_kw)
@@ -1696,7 +1696,7 @@ def build_sensors_fans() -> str:
     for jref, jval, rref, rval, rlcsc, rmpn, cref, dref, gname, x0 in ntcs:
         s.add_sym(jref, "Connector_Generic:Conn_01x02", x0, 60.96, jval,
                   footprint="Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", rot=180,
-                  lcsc="C158010", mpn="B2B-XH-A", jlc_type="Extended",
+                  lcsc="C158012", mpn="B2B-XH-A(LF)(SN)", jlc_type="THT",
                   ref_offset=(-5.08, -6.35), val_offset=(-5.08, 6.35))
         s.add_sym(rref, "Device:R", x0 + 27.94, 43.18, rval,
                   footprint="Resistor_SMD:R_0603_1608Metric", lcsc=rlcsc, mpn=rmpn, jlc_type="Basic")
@@ -1871,7 +1871,7 @@ def build_sensors_fans() -> str:
         # 4-Pin Fan Header (1:GND, 2:+24V_FANx, 3:TACH, 4:PWM)
         s.add_sym(r["j"], "Connector_Generic:Conn_01x04", 386.08, y0 + 38.1, f"FAN_{fidx}_4WIRE_24V",
                   footprint="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-                  lcsc="C158012", mpn="B4B-XH-A", jlc_type="Extended",
+                  lcsc="C144395", mpn="B4B-XH-A(LF)(SN)", jlc_type="THT",
                   ref_offset=(5.08, -6.35), val_offset=(5.08, 7.62))
         s.stub_pwr(s.pin(r["j"], "1"), "GND", dx=-7.62, dy=-5.08)
         s.stub_label(s.pin(r["j"], "2"), -12.7, f"+24V_FAN{fidx}")

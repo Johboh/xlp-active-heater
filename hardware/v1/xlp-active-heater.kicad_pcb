@@ -183,7 +183,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C134739"
+		(property "LCSC" "C88732"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -195,7 +195,7 @@
 				)
 			)
 		)
-		(property "MPN" "ECA-1VHG471"
+		(property "MPN" "35YXJ470M10x16"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -207,7 +207,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2743,7 +2743,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C516241"
+		(property "LCSC" ""
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2767,7 +2767,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Global"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3762,7 +3762,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C8062"
+		(property "LCSC" "C173429"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4747,7 +4747,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C158012"
+		(property "LCSC" "C144395"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4759,7 +4759,7 @@
 				)
 			)
 		)
-		(property "MPN" "B4B-XH-A"
+		(property "MPN" "B4B-XH-A(LF)(SN)"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4771,7 +4771,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6057,7 +6057,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C134739"
+		(property "LCSC" "C88732"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6069,7 +6069,7 @@
 				)
 			)
 		)
-		(property "MPN" "ECA-1VHG471"
+		(property "MPN" "35YXJ470M10x16"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6081,7 +6081,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9363,7 +9363,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C154355"
+		(property "LCSC" "C2676982"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9967,7 +9967,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C231329"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9979,7 +9979,7 @@
 				)
 			)
 		)
-		(property "MPN" "TS-1187A-B-A-B"
+		(property "MPN" "B3U-1000P"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9991,7 +9991,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Basic"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11058,7 +11058,7 @@
 				)
 			)
 		)
-		(property "Value" "NCE60P50K"
+		(property "Value" "SP60P08GNK"
 			(at 0 3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11120,7 +11120,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5122575"
+		(property "LCSC" "C49257262"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11132,7 +11132,7 @@
 				)
 			)
 		)
-		(property "MPN" "NCE60P50K"
+		(property "MPN" "SP60P08GNK"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11525,7 +11525,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C519105"
+		(property "LCSC" ""
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11537,7 +11537,7 @@
 				)
 			)
 		)
-		(property "MPN" "WSL25122L000FEA"
+		(property "MPN" "LVK25R002FER"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11549,7 +11549,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "Global"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13253,7 +13253,7 @@
 				)
 			)
 		)
-		(property "Value" "220uF_35V"
+		(property "Value" "470uF_35V"
 			(at 2.5 6.25 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13323,7 +13323,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C134730"
+		(property "LCSC" "C88732"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13335,7 +13335,7 @@
 				)
 			)
 		)
-		(property "MPN" "ECA-1VHG221"
+		(property "MPN" "35YXJ470M10x16"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13347,7 +13347,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16522,7 +16522,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C158012"
+		(property "LCSC" "C144395"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16534,7 +16534,7 @@
 				)
 			)
 		)
-		(property "MPN" "B4B-XH-A"
+		(property "MPN" "B4B-XH-A(LF)(SN)"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16546,7 +16546,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16868,7 +16868,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C231329"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16880,7 +16880,7 @@
 				)
 			)
 		)
-		(property "MPN" "TS-1187A-B-A-B"
+		(property "MPN" "B3U-1000P"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16892,7 +16892,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Basic"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17721,7 +17721,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2062479"
+		(property "LCSC" "C2671361"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18349,7 +18349,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C23164"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18361,7 +18361,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF470JT5E"
+		(property "MPN" "0603WAF470KT5E"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20861,7 +20861,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7976"
+		(property "LCSC" "C34731"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20885,7 +20885,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Basic"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23170,7 +23170,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C158010"
+		(property "LCSC" "C158012"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23182,7 +23182,7 @@
 				)
 			)
 		)
-		(property "MPN" "B2B-XH-A"
+		(property "MPN" "B2B-XH-A(LF)(SN)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23194,7 +23194,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23986,7 +23986,7 @@
 				)
 			)
 		)
-		(property "Value" "B560C_60V_5A"
+		(property "Value" "SS56_60V_5A"
 			(at 0 4.2 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -24048,7 +24048,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22452"
+		(property "LCSC" "C2848695"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24060,7 +24060,7 @@
 				)
 			)
 		)
-		(property "MPN" "B560C-13-F"
+		(property "MPN" "SS56-SMC"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24072,7 +24072,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Preferred"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25039,7 +25039,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26126,7 +26126,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7028"
+		(property "LCSC" "C55190919"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26138,7 +26138,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74LVC00APWR"
+		(property "MPN" "SN74LVC00APWR-TP"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26150,7 +26150,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Basic"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -30605,7 +30605,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31998,7 +31998,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C158012"
+		(property "LCSC" "C144395"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -32010,7 +32010,7 @@
 				)
 			)
 		)
-		(property "MPN" "B4B-XH-A"
+		(property "MPN" "B4B-XH-A(LF)(SN)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -32022,7 +32022,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33208,7 +33208,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2337"
+		(property "LCSC" "C492404"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33232,7 +33232,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35207,7 +35207,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C158010"
+		(property "LCSC" "C158012"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35219,7 +35219,7 @@
 				)
 			)
 		)
-		(property "MPN" "B2B-XH-A"
+		(property "MPN" "B2B-XH-A(LF)(SN)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35231,7 +35231,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35960,7 +35960,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C529362"
+		(property "LCSC" "C529340"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36927,7 +36927,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C158010"
+		(property "LCSC" "C158012"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36939,7 +36939,7 @@
 				)
 			)
 		)
-		(property "MPN" "B2B-XH-A"
+		(property "MPN" "B2B-XH-A(LF)(SN)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36951,7 +36951,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39007,7 +39007,7 @@
 				)
 			)
 		)
-		(property "Value" "BSC028N06LS3"
+		(property "Value" "BSC016N06NS"
 			(at 0 3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39069,7 +39069,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C492023"
+		(property "LCSC" "C454269"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39081,7 +39081,7 @@
 				)
 			)
 		)
-		(property "MPN" "BSC028N06LS3GATMA1"
+		(property "MPN" "BSC016N06NS"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39482,7 +39482,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15892"
+		(property "LCSC" "C521963"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39494,7 +39494,7 @@
 				)
 			)
 		)
-		(property "MPN" "SM712-02HTG"
+		(property "MPN" "SM712"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39506,7 +39506,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Preferred"
+		(property "JLCPCB_Type" "Extended"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40734,7 +40734,7 @@
 				)
 			)
 		)
-		(property "Value" "NCE60P50K"
+		(property "Value" "SP60P08GNK"
 			(at 0 3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40796,7 +40796,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5122575"
+		(property "LCSC" "C49257262"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40808,7 +40808,7 @@
 				)
 			)
 		)
-		(property "MPN" "NCE60P50K"
+		(property "MPN" "SP60P08GNK"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41620,7 +41620,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C181558"
+		(property "LCSC" "C5249699"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41644,7 +41644,7 @@
 				)
 			)
 		)
-		(property "JLCPCB_Type" "Extended"
+		(property "JLCPCB_Type" "THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -42374,7 +42374,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C351234"
+		(property "LCSC" "C62684"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

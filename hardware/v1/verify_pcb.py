@@ -31,7 +31,7 @@ def main() -> None:
     board = pcbnew.LoadBoard(str(PCB))
     failures: list[str] = []
 
-    # 1. Mechanical lock
+    # 1. Mechanical lock (vs _mech_snapshot.json if present, else directly vs place_pcb.py)
     if SNAP.exists():
         snap = json.loads(SNAP.read_text(encoding="utf-8"))
         bb = board.GetBoardEdgesBoundingBox()
@@ -47,7 +47,29 @@ def main() -> None:
             if dx > 0.005 or dy > 0.005 or dr > 0.01 or fp.GetLayer() != exp["layer"]:
                 failures.append(f"Locked footprint {ref} moved: dx={dx:.4f} dy={dy:.4f} dr={dr:.3f}")
     else:
-        failures.append(f"Missing mechanical snapshot {SNAP}")
+        sys.path.insert(0, str(HERE))
+        import place_pcb
+        bb = board.GetBoardEdgesBoundingBox()
+        # Edge.Cuts stroke width is 0.1 mm (+/-0.05 mm on each side of the centerline)
+        for k, v, exp_v in [
+            ("x0", bb.GetLeft() / 1e6, place_pcb.BX0),
+            ("y0", bb.GetTop() / 1e6, place_pcb.BY0),
+            ("x1", bb.GetRight() / 1e6, place_pcb.BX1),
+            ("y1", bb.GetBottom() / 1e6, place_pcb.BY1),
+        ]:
+            if abs(v - exp_v) > 0.08:
+                failures.append(f"Outline {k} shifted: {v:.4f} vs {exp_v:.4f}")
+        for ref in ("H1", "H2", "H3", "H4", "J1", "J2", "J3", "J4", "J5", "J6", "J7", "J8", "J9", "F1", "SW1", "SW2"):
+            fp = board.FindFootprintByReference(ref)
+            pos = fp.GetPosition()
+            ex, ey, erot = place_pcb.PLACEMENT[ref]
+            dx = abs(pos.x / 1e6 - ex)
+            dy = abs(pos.y / 1e6 - ey)
+            dr = abs((fp.GetOrientationDegrees() - erot) % 360.0)
+            if dr > 180.0:
+                dr = 360.0 - dr
+            if dx > 0.005 or dy > 0.005 or dr > 0.01 or fp.GetLayer() != pcbnew.F_Cu:
+                failures.append(f"Locked footprint {ref} moved: dx={dx:.4f} dy={dy:.4f} dr={dr:.3f}")
 
     # 2. Courtyard overlap check
     boxes = []

@@ -4,7 +4,7 @@ Open-source custom **24 V DC Active Chamber Heater controller PCB** (plus planne
 
 Plug the board into the XL/XL+ **Dwarf 6** RS-485 bus slot, connect a dedicated 24 V PSU, a 24 V PTC heating element, three NTC thermistors, and a 4-wire 24 V PWM fan — stock XL/XL+ firmware automatically discovers the board, flashes `/system/res/puppies/fw-htcontroller.bin`, enables native PrusaSlicer / LCD chamber temperature control (`M141` / `M191`, up to 60 °C), and passes the built-in Active Heater selftest.
 
-> **Status:** Architecture, protocol reverse-engineering, **PCB v1 schematic** (`hardware/v1/`, 5 hierarchical sheets, KiCad 10 ERC `0` violations), and **PCB v1 `90 × 65 mm` 4-layer layout** (136 components, dual-layer stitched 15 A heater polygons, solid `In1.Cu` `GND` & 4-partition `In2.Cu` power planes, Freerouting 2.6.0 routed, KiCad 10 DRC `0` errors / `0` warnings / `0` unconnected / `0` schematic parity issues, Gate 3 regression `0` failures) are complete. Next milestones: JLCPCB fab/PCBA export & prototype order, `Prusa-Bootloader-Puppy` (`hw_type=47`, `0x10`) build verification, and `build123d` heater duct / enclosure CAD.
+> **Status:** Architecture, protocol reverse-engineering, **PCB v1 schematic** (`hardware/v1/`, 5 hierarchical sheets, KiCad 10 ERC `0` violations), **PCB v1 `90 × 65 mm` 4-layer layout** (136 footprints, dual-layer stitched 15 A heater polygons, solid `In1.Cu` `GND` & 4-partition `In2.Cu` power planes, Freerouting 2.6.0 routed, KiCad 10 DRC `0` errors / `0` warnings / `0` unconnected / `0` schematic parity issues, Gate 3 regression `0` failures), and **JLCPCB fab/PCBA export** (`hardware/v1/export_fab.py`, LCSC-audited BOM & EasyEDA pad-verified CPL) are complete. Next milestones: prototype order & bring-up, `Prusa-Bootloader-Puppy` (`hw_type=47`, `0x10`) build verification, and `build123d` heater duct / enclosure CAD.
 
 ## Visual overview
 
@@ -63,7 +63,7 @@ Because `fw-htcontroller.bin` runs a strict startup switch self-test and closed-
 
 | Directory | Contents |
 |---|---|
-| [`hardware/`](hardware/README.md) | KiCad 10 project ([`v1/`](hardware/v1/)): 5-sheet hierarchical schematic (`STM32G070RBT6`, `THVD1450D`, `TSC103`, `LMV331`, `SN74LVC00A`, `UCC27511A`, `LMR51430`, `AP2112K-3.3`), routed `90 × 65 mm` 4-layer PCB (`place_pcb.py` + `preroute_pcb.py` + Freerouting 2.6.0 + `postroute_pcb.py` + `verify_pcb.py`), custom footprints/3D models, [`component_review.md`](hardware/v1/component_review.md), PDF, BOM, STEP & renders. |
+| [`hardware/`](hardware/README.md) | KiCad 10 project ([`v1/`](hardware/v1/)): 5-sheet hierarchical schematic (`STM32G070RBT6`, `THVD1450D`, `TSC103`, `LMV331`, `SN74LVC00A`, `UCC27511A`, `LMR51430`, `AP2112K-3.3`), routed `90 × 65 mm` 4-layer PCB (`place_pcb.py` + `preroute_pcb.py` + Freerouting 2.6.0 + `postroute_pcb.py` + `verify_pcb.py` + `export_fab.py`), custom footprints/3D models, [`component_review.md`](hardware/v1/component_review.md), PDF, BOM, STEP & renders. |
 | [`firmware/`](firmware/README.md) | Build & SWD flashing guide for `Prusa-Bootloader-Puppy` (`hw_type = 47`, fixed address `0x10`) and verification against stock `Prusa-Firmware-Buddy`. |
 | [`cad/`](cad/README.md) | Planned `build123d` parametric CAD for the PTC heater housing, 4-wire fan duct, NTC mounting, and PCB enclosure. |
 | [`.agents/rules/`](.agents/rules/) | Engineering & verification rules for PCB design ([`pcb_design.md`](.agents/rules/pcb_design.md)) and CAD ([`cad.md`](.agents/rules/cad.md)). |

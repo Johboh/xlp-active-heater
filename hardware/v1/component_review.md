@@ -13,8 +13,8 @@ Tracked exports:
 ## 1. Key Electrical Verification Calculations (vs. `Prusa-Firmware-Buddy`)
 
 ### Current Sense & Hardware Overcurrent Latch
-- **Shunt (`R15`):** `2 mΩ ±1%`, 3 W, 4-terminal Kelvin (`WSL25122L000FEA` / `LVK25`). At 15 A continuous: $P = 15^2 \times 0.002 = 0.45\text{ W}$ (6.7× derating).
-- **Amplifier (`U4`, `TSC103IYPT`):** `SEL1 = SEL2 = +3V3` -> Gain $= 100\text{ V/V}$, common-mode rating $2.9\text{–}70\text{ V}$ (wide margin over 24 V transients).
+- **Shunt (`R15`):** `2 mΩ ±1%`, 3 W, 4-terminal Kelvin (`LVK25R002FER`, Ohmite LVK25; JLCPCB Global Sourcing or Mouser/TME hand-solder). At 15 A continuous: $P = 15^2 \times 0.002 = 0.45\text{ W}$ (6.7× derating).
+- **Amplifier (`U4`, `TSC103IYPT`):** `SEL1 = SEL2 = +3V3` -> Gain $= 100\text{ V/V}$, common-mode rating $2.9\text{–}70\text{ V}$ (wide margin over 24 V transients; JLCPCB Global Sourcing or Mouser/TME hand-solder).
   - Nominal scale: $0.002\,\Omega \times 100 = 0.200\text{ V/A}$ (matches `config.hpp`: `shunt_uv_per_a = 198278` within 0.87%).
   - ADC filter (`R21 = 1 kΩ`, `C24 = 470 nF`): $f_c = 339\text{ Hz}$, $\tau = 0.47\text{ ms}$ (~2 ms 98% settle, matching `config.hpp:183` *"~2 ms tail"* and filtering 20 kHz PWM ripple).
 - **Hardware Overcurrent Comparator (`U5`, `LMV331IDBVR`):**
@@ -28,13 +28,13 @@ Tracked exports:
   - `U6A` output (`FAULT_ACTIVE`, HIGH when latched) directly drives the red fault LED `D6` via `R26` (`1 kΩ`).
 
 ### Power Switching Stages & Losses (at 15 A)
-- **High-Side Rail Enable (`Q1` + `Q11`, 2× parallel `NCE60P50K`, 60 V / ~9 mΩ P-FETs):**
-  - Driven via `Q2` (`2N7002`) + `10 kΩ / 10 kΩ` divider + `BZT52C12` 12 V Zener clamp (`Vgs = -12 V`).
-  - Conduction loss at 15 A (7.5 A per FET): $7.5^2 \times 0.009 \approx 0.51\text{ W}$ each (no heatsink needed on 2 oz copper pours).
-- **Low-Side 20 kHz Heater PWM (`U7` `UCC27511ADBV` + `Q3` `BSC028N06LS3`, 60 V / ~2.8 mΩ logic-level N-FET):**
-  - Split `OUTH` (`10 Ω` `R28`) / `OUTL` (`4.7 Ω` `R29`) from `+5.1 V` (`UCC27511A` UVLO max 4.5 V).
-  - Conduction loss at 15 A: $15^2 \times 0.0028 \approx 0.63\text{ W}$; switching loss at 20 kHz: $\approx 0.11\text{ W}$; total $< 0.8\text{ W}$.
-  - Flyback Schottky (`D4`, `B560C`, 60 V / 5 A) absorbs heater lead inductance energy every 20 kHz cycle.
+- **High-Side Rail Enable (`Q1` + `Q11`, 2× parallel `SP60P08GNK`, `C49257262`, -60 V / 75 A / ~8 mΩ P-FETs):**
+  - Driven via `Q2` (`2N7002`) + `10 kΩ / 10 kΩ` divider + `BZT52C12` 12 V Zener clamp (`D3`, `C173429`, `Vgs = -12 V`).
+  - Conduction loss at 15 A (7.5 A per FET): $7.5^2 \times 0.008 \approx 0.45\text{ W}$ each (no heatsink needed on dual-layer stitched copper pours).
+- **Low-Side 20 kHz Heater PWM (`U7` `UCC27511ADBVR` `C2676982` + `Q3` `BSC016N06NS` `C454269`, 60 V / 1.6 mΩ N-FET):**
+  - Split `OUTH` (`10 Ω` `R28`) / `OUTL` (`4.7 Ω` `R29`, `C23164`) from `+5.1 V` (`UCC27511A` UVLO max 4.5 V).
+  - Conduction loss at 15 A: $15^2 \times 0.0016 \approx 0.36\text{ W}$; switching loss at 20 kHz: $\approx 0.11\text{ W}$; total $< 0.5\text{ W}$.
+  - Flyback Schottky (`D4`, `SS56-SMC`, `C2848695`, 60 V / 5 A `SMC`) absorbs heater lead inductance energy every 20 kHz cycle.
 
 ### Logic Power Supply
 - **Buck (`U1`, `LMR51430XFDDCR`, `L1 = 6.8 µH`):** Feedback `R3 = 75 kΩ 1%` / `R4 = 10 kΩ 1%` ($V_{\text{FB}} = 0.6\text{ V}$) -> $V_{\text{out}} = 5.10\text{ V}$. Protected against reverse polarity by `D2` (`SS34`).
@@ -46,16 +46,18 @@ Tracked exports:
 
 ---
 
-## 2. Notable Extended Parts (Justified)
+## 2. Notable Extended, THT & Global Sourcing Parts (Verified on LCSC)
 
-| Ref(s) | Part | Reason |
-|---|---|---|
-| `U2` | `STM32G070RBT6` (LQFP-64) | Exact MCU required by stock `fw-htcontroller.bin`. |
-| `U4` | `TSC103IYPT` (TSSOP-8) | Exact 70 V common-mode ×100 high-side current sense amp. |
-| `U3` | `THVD1450DR` (SOIC-8) | 3.3 V RS-485 transceiver with ±18 V bus fault tolerance & ±16 kV ESD. |
-| `U1`, `L1`, `U8` | `LMR51430XFDDCR`, `SWPA4030S6R8MT`, `AP2112K-3.3TRG1` | Proven high-efficiency 24 V -> 5.1 V -> 3.3 V (±1.5%) power chain. |
-| `U7` | `UCC27511ADBVR` (SOT-23-6) | 4 A / 8 A fast gate driver for clean 20 kHz switching of `Q3`. |
-| `Q1`, `Q11`, `Q3` | `NCE60P50K` (2×), `BSC028N06LS3` | High-current 60 V low-Rds(on) power MOSFETs (TDSON-8). |
-| `R15` | `WSL25122L000FEA` (`2 mΩ 3 W 1%`) | 4-terminal Kelvin current shunt. |
-| `J1`, `J4`, `F1`, `C1`, `C20`, `C21` | `XT60PW-M` (`C98732`), `XT60PW-F` (`C428722`), Mini-blade fuse holder, 35 V bulk electrolytics | High-current 24 V / 30 A THT power interface (male input / female output keying prevents swapping PSU and heater) & bulk storage. |
-| `J2`, `J3`, `J5`–`J9` | JST-XH (`2/4-pin`), `1×5` SWD header | Locking 2.50 mm headers for Dwarf 6 RS-485, 3× NTCs, and 2× 4-wire fans. |
+| Ref(s) | Part (LCSC) | Tier | Reason |
+|---|---|---|---|
+| `U2` | `STM32G070RBT6` (`C529340`, LQFP-64) | Extended | Exact MCU required by stock `fw-htcontroller.bin`. |
+| `U4` | `TSC103IYPT` (TSSOP-8) | **Global** | Exact 70 V common-mode ×100 high-side current sense amp (JLCPCB Global Sourcing or Mouser/TME hand-solder). |
+| `R15` | `LVK25R002FER` (`2 mΩ 3 W 1%`, Ohmite LVK25) | **Global** | True 4-terminal Kelvin current shunt (JLCPCB Global Sourcing or Mouser/TME hand-solder). |
+| `U3` | `THVD1450DR` (`C2671361`, SOIC-8) | Extended | 3.3 V RS-485 transceiver with ±18 V bus fault tolerance & ±16 kV ESD. |
+| `U5`, `U6` | `LMV331IDBVR` (`C34731`), `SN74LVC00APWR-TP` (`C55190919`) | Extended | Hardware 15.13 A overcurrent comparator & cross-coupled NAND SR latch + rail enable AND gate. |
+| `U1`, `L1`, `U8` | `LMR51430XFDDCR` (`C5219260`), `SWPA4030S6R8MT` (`C62684`), `AP2112K-3.3TRG1` (`C51118`) | Extended | Proven high-efficiency 24 V -> 5.1 V -> 3.3 V (±1.5%) power chain. |
+| `U7` | `UCC27511ADBVR` (`C2676982`, SOT-23-6) | Extended | 4 A / 8 A fast gate driver for clean 20 kHz switching of `Q3`. |
+| `Q1`, `Q11`, `Q3` | `SP60P08GNK` (`C49257262`, 2×), `BSC016N06NS` (`C454269`) | Extended | High-current 60 V ultra-low-$R_{\text{DS(on)}}$ power MOSFETs (TDSON-8). |
+| `D4`, `D7`, `SW1`, `SW2` | `SS56-SMC` (`C2848695`), `SM712` (`C521963`), `B3U-1000P` (`C231329`) | Extended | 60 V 5 A SMC flyback Schottky, RS-485 TVS clamp, and 3×2.5 mm `BOOT0`/`RESET` switches. |
+| `J1`, `J4`, `F1`, `C1`, `C20`, `C21` | `XT60PW-M` (`C98732`), `XT60PW-F` (`C428722`), Keystone `3568` (`C5249699`), 3× `470 µF 35 V` (`C88732`) | THT | High-current 24 V / 30 A power interface (male input / female output keying prevents swapping PSU and heater) & unified bulk storage. |
+| `J2`, `J3`, `J5`–`J9` | `B4B-XH-A` (`C144395`), `B2B-XH-A` (`C158012`), `1×5` SWD header (`C492404`) | THT | Locking 2.50 mm headers for Dwarf 6 RS-485, 3× NTCs, 2× 4-wire fans, and SWD. |
