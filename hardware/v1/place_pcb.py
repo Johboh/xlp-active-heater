@@ -282,7 +282,7 @@ PLACEMENT: dict[str, tuple[float, float, float]] = {
 PLACEMENT.update({
     # Clean Top 24V Corridor (y = 100..130) — ZERO overlaps!
     "J1":  (113.5, 117.2, 0),     # XT60PW-M: x=[108.8,125.4], y=[100.3,119.8]
-    "F1":  (129.0, 103.5, 0),     # x=[125.7,142.3], y=[101.5,108.9]
+    "F1":  (134.0, 104.2, 0),     # Littelfuse 178.6764.0001: x=[126.65,141.35], y=[101.7,108.25]
     "D1":  (130.5, 113.0, 0),     # x=[126.8,134.2], y=[110.7,115.3]
     "C2":  (138.0, 111.8, 0),     # x=[135.7,140.3], y=[110.6,113.0]
     "C3":  (138.0, 114.6, 0),     # x=[136.5,139.5], y=[113.8,115.4]
@@ -293,7 +293,7 @@ PLACEMENT.update({
     # Second row of 24V power corridor (y = 113..129): Q1, Q11, R15, C21, Q3, D4
     "Q1":  (133.5, 120.5, 0),     # x=[129.9,137.1], y=[117.6,123.4]
     "Q11": (142.0, 120.5, 0),     # x=[138.4,145.6], y=[117.6,123.4]
-    "R15": (150.0, 117.5, 0),     # LVK25 x=[147.2,152.8], y=[113.4,121.6]
+    "R15": (149.7, 117.0, 0),     # PEWF2512 4-pad Kelvin x=[145.9,153.5], y=[115.0,119.0]
     "C21": (156.5, 118.0, 0),     # x=[153.7,164.3], y=[112.7,123.3]
     "C22": (167.2, 122.0, 90),    # 1206 rot=90 x=[166.0,168.4], y=[119.7,124.3]
     "Q3":  (174.0, 123.2, 0),     # TDSON-8 x=[170.4,177.6], y=[120.3,126.1]
@@ -334,8 +334,8 @@ PLACEMENT.update({
     "C13": (114.5, 134.5, 0),
     "C14": (118.5, 134.5, 0),
 
-    # Middle-Center: TSC103 (right below R15 shunt!) + LMV331 + SN74LVC00A
-    "U4":  (154.0, 129.0, 0),     # TSSOP-8 x=[150.1,157.9], y=[127.2,130.8]
+    # Middle-Center: CSA230 (SOT-23-5 rot=90 right below R15 shunt!) + LMV331 + SN74LVC00A
+    "U4":  (152.5, 128.0, 90),    # CSA230PASOT235 SOT-23-5 rot=90 (pins 5=RS+, 4=RS- face UP toward R15!)
     "C23": (147.5, 129.5, 0),
     "R21": (147.5, 131.8, 0),
     "C24": (143.5, 131.8, 0),
@@ -579,7 +579,7 @@ def main() -> None:
             ref_pos_overrides = {
                 "U2":  (x, y),               # center of LQFP-64 body (no center pad)
                 "U3":  (x, y),               # center of SOIC-8 body
-                "U4":  (x, y),               # center of TSSOP-8 body
+                "U4":  (x + 3.0, y),         # right of SOT-23-5, clear of pads and Kelvin pair
                 "U6":  (x, y),               # center of TSSOP-14 body
                 "Q2":  (x, y + 2.3),         # below SOT-23, clear of Q11
                 "Q3":  (x + 5.2, y),         # right of TDSON-8, cleanly between Q3 and D4

@@ -118,11 +118,11 @@ def pullback_pad_grazing_vias(board: pcbnew.BOARD, min_gap: float = 0.015) -> in
         d0, cx0, cy0 = worst
         base_ang = math.atan2(vy - cy0, vx - cx0) if d0 > 1e-4 else -math.pi / 2
 
-        # Search small offsets around outward direction that clear ALL same-net SMD pads and maximize clearance to other nets
+        # Search small offsets around outward direction that clear ALL same-net SMD pads and maintain >= 0.16 mm clearance
         best_score = -1e9
         best_xy = None
-        for r_step in (0.08, 0.12, 0.16, 0.22, 0.28):
-            for deg in (0, -25, 25, -50, 50, -75, 75, -100, 100):
+        for r_step in (0.08, 0.12, 0.16, 0.22, 0.28, 0.36, 0.45):
+            for deg in range(-180, 180, 15):
                 ang = base_ang + math.radians(deg)
                 nx = vx + r_step * math.cos(ang)
                 ny = vy + r_step * math.sin(ang)
@@ -159,6 +159,8 @@ def pullback_pad_grazing_vias(board: pcbnew.BOARD, min_gap: float = 0.015) -> in
                     tw = tr.GetWidth() / 2e6
                     min_other = min(min_other, seg_dist(nx, ny, s.x / 1e6, s.y / 1e6, e.x / 1e6, e.y / 1e6) - vr - tw)
 
+                if min_other < 0.165:
+                    continue
                 # Score prefers >= 0.22 mm clearance and smallest move distance
                 score = min(min_other, 0.30) - 0.15 * r_step
                 if score > best_score:
@@ -189,12 +191,56 @@ def main() -> None:
     print(f"Imported {SES.name}: tracks+vias={len(board.GetTracks())}")
 
     removed_inner = 0
+    clamped_tracks = []
     for t in list(board.GetTracks()):
-        if not isinstance(t, pcbnew.PCB_VIA) and t.GetLayer() in (pcbnew.In1_Cu, pcbnew.In2_Cu):
-            board.Remove(t)
-            removed_inner += 1
+        if not isinstance(t, pcbnew.PCB_VIA):
+            if t.GetLayer() in (pcbnew.In1_Cu, pcbnew.In2_Cu):
+                board.Remove(t)
+                removed_inner += 1
+            elif t.GetWidth() < mm(0.15):
+                t.SetWidth(mm(0.15))
+                clamped_tracks.append(t)
     if removed_inner:
         print(f"Removed {removed_inner} redundant inner-plane stub(s)")
+    if clamped_tracks:
+        # Nudge any vertex of a widened neckdown segment slightly away from the nearest different-net SMD pad
+        all_pads = []
+        for fp in board.GetFootprints():
+            for p in fp.Pads():
+                bb = p.GetBoundingBox()
+                all_pads.append((p.GetNetname(), bb.GetLeft() / 1e6, bb.GetTop() / 1e6, bb.GetRight() / 1e6, bb.GetBottom() / 1e6))
+        moved_pts: dict[tuple[str, int, int], pcbnew.VECTOR2I] = {}
+        for t in clamped_tracks:
+            nn = t.GetNetname()
+            for ep in (t.GetStart(), t.GetEnd()):
+                key = (nn, ep.x, ep.y)
+                if key in moved_pts:
+                    continue
+                px, py = ep.x / 1e6, ep.y / 1e6
+                nearest = None
+                for pnn, x0, y0, x1, y1 in all_pads:
+                    if pnn == nn:
+                        continue
+                    cx, cy = max(x0, min(px, x1)), max(y0, min(py, y1))
+                    d = math.hypot(px - cx, py - cy)
+                    if d < 0.25 and (nearest is None or d < nearest[0]):
+                        nearest = (d, cx, cy)
+                if nearest is not None:
+                    d, cx, cy = nearest
+                    ux, uy = (px - cx) / max(d, 1e-6), (py - cy) / max(d, 1e-6)
+                    moved_pts[key] = pt(px + 0.05 * ux, py + 0.05 * uy)
+        if moved_pts:
+            for tr in board.GetTracks():
+                if isinstance(tr, pcbnew.PCB_VIA):
+                    continue
+                nn = tr.GetNetname()
+                ks = (nn, tr.GetStart().x, tr.GetStart().y)
+                ke = (nn, tr.GetEnd().x, tr.GetEnd().y)
+                if ks in moved_pts:
+                    tr.SetStart(moved_pts[ks])
+                if ke in moved_pts:
+                    tr.SetEnd(moved_pts[ke])
+        print(f"Clamped {len(clamped_tracks)} track segment(s) up to 0.15 mm minimum width (nudged {len(moved_pts)} vertex/vertices)")
 
     moved = pullback_pad_grazing_vias(board, min_gap=0.015)
     print(f"Pulled back {moved} pad-grazing via(s) cleanly outside SMD pads")

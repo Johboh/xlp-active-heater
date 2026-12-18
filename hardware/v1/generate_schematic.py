@@ -742,8 +742,8 @@ def build_power_rs485() -> str:
               footprint="xlp-active-heater:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", rot=180, mirror="x",
               lcsc="C98732", mpn="XT60PW-M", jlc_type="THT", ref_offset=(-7.62, -5.08), val_offset=(-7.62, 5.08))
     s.add_sym("F1", "Device:Fuse", 73.66, 45.72, "20A_32V",
-              footprint="Fuse:Fuseholder_Blade_Mini_Keystone_3568", rot=90,
-              lcsc="C5249699", mpn="3568", jlc_type="THT")
+              footprint="xlp-active-heater:Fuseholder_Littelfuse_178.6764.0001", rot=90,
+              lcsc="C142933", mpn="178.6764.0001", jlc_type="THT")
     s.add_sym("D1", "Device:D_TVS", 96.52, 58.42, "SMBJ26CA",
               footprint="Diode_SMD:D_SMB", rot=90,
               lcsc="C19077581", mpn="SMBJ26CA", jlc_type="Preferred", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
@@ -1337,9 +1337,9 @@ def build_heater_power_safety() -> str:
     # Shunt R15 (2 mOhm 4-pin Kelvin) rotated 90 deg so pin 1 is LEFT, pin 4 is RIGHT, sense pins 2/3 on BOTTOM
     # R_Shunt: 1=(0,5.08), 2=(2.54,2.54), 3=(2.54,-2.54), 4=(0,-5.08)
     # rot=90: rx=-y, ry=x -> 1=(-5.08,0)->sch(x-5.08,y), 4=(+5.08,0)->sch(x+5.08,y), 2=(-2.54,2.54)->sch(x-2.54,y-2.54), 3=(+2.54,2.54)->sch(x+2.54,y-2.54)
-    s.add_sym("R15", "Device:R_Shunt", 129.54, 50.8, "2mOhm_3W_1%",
-              footprint="Resistor_SMD:R_Shunt_Ohmite_LVK25", rot=90,
-              lcsc="", mpn="LVK25R002FER", jlc_type="Global",
+    s.add_sym("R15", "Device:R_Shunt", 129.54, 50.8, "2mOhm_5W_1%",
+              footprint="xlp-active-heater:R_Shunt_2512_Kelvin", rot=90,
+              lcsc="C5350674", mpn="PEWF2512F2L00Q9", jlc_type="Extended",
               ref_offset=(0.0, 5.08), val_offset=(0.0, 7.62))
 
     # Connect Q1A & Q1B drains -> R15 pin 1
@@ -1461,35 +1461,27 @@ def build_heater_power_safety() -> str:
     s.wire(d4_k, (d4_k[0], j4_2[1] - 7.62))
     s.junc((d4_k[0], j4_2[1]))
 
-    # --- Section 3C: High-Side Current Sense (TSC103 x100) + 15.13A OC Comparator (LMV331) ---
+    # --- Section 3C: High-Side Current Sense (CSA230 x100) + 15.13A OC Comparator (LMV331) ---
     s.box(17.78, 139.7, 215.9, 274.32)
-    s.text("3C. CURRENT SENSE (TSC103 x100 = 0.2V/A) & 15.13A HW OVERCURRENT COMPARATOR", 22.86, 143.51, 1.8, True)
+    s.text("3C. CURRENT SENSE (CSA230 x100 = 0.2V/A) & 15.13A HW OVERCURRENT COMPARATOR", 22.86, 143.51, 1.8, True)
 
-    s.add_sym("U4", "xlp-active-heater:TSC103IYPT", 66.04, 187.96, "TSC103IYPT",
-              footprint="Package_SO:TSSOP-8_4.4x3mm_P0.65mm",
-              lcsc="", mpn="TSC103IYPT", jlc_type="Global",
+    s.add_sym("U4", "xlp-active-heater:CSA230PASOT235", 66.04, 187.96, "CSA230PASOT235",
+              footprint="Package_TO_SOT_SMD:SOT-23-5",
+              lcsc="C6807602", mpn="CSA230PASOT235", jlc_type="Extended",
               ref_offset=(0.0, -12.7), val_offset=(0.0, 12.7))
     s.add_sym("C23", "Device:C", 45.72, 165.1, "100nF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
 
-    # TSC103 pins: 8=Vp, 1=Vm, 2=SEL1(+3V3), 3=SEL2(+3V3), 4=OUT, 5=VCC+(+3V3), 6=GND, 7=VCC-(GND)
-    s.stub_label(s.pin("U4", "8"), -12.7, "SHUNT_P")
-    s.stub_label(s.pin("U4", "1"), -12.7, "SHUNT_M")
-    sel1 = s.pin("U4", "2")
-    sel2 = s.pin("U4", "3")
-    s.wire(sel1, (45.72, sel1[1]))
-    s.wire(sel2, (45.72, sel2[1]))
-    s.wire((45.72, sel1[1]), (45.72, sel2[1]))
-    s.junc((45.72, sel1[1]))
-    s.stub_pwr((45.72, sel1[1]), "+3V3", dx=-5.08, dy=-2.54)
+    # CSA230PASOT235 (SOT-23-5) pins: 1=GND, 2=OUT, 3=VDD(+3V3), 4=RS-, 5=RS+
+    s.stub_label(s.pin("U4", "5"), -12.7, "SHUNT_P")
+    s.stub_label(s.pin("U4", "4"), -12.7, "SHUNT_M")
 
-    u4_vcc = s.pin("U4", "5")
+    u4_vcc = s.pin("U4", "3")
     s.stub_pwr(u4_vcc, "+3V3", dy=-5.08)
     s.stub_pwr(s.pin("C23", "1"), "+3V3", dy=-2.54)
     s.stub_pwr(s.pin("C23", "2"), "GND", dy=2.54)
-    s.stub_pwr(s.pin("U4", "6"), "GND", dy=5.08)
-    s.stub_pwr(s.pin("U4", "7"), "GND", dy=5.08)
+    s.stub_pwr(s.pin("U4", "1"), "GND", dy=5.08)
 
     # Branch 1: ADC filter R21 (1k) + C24 (470nF, tau=0.47ms) -> A_HEATER_CURRENT (PB0)
     s.add_sym("R21", "Device:R", 104.14, 175.26, "1k",
@@ -1498,7 +1490,7 @@ def build_heater_power_safety() -> str:
     s.add_sym("C24", "Device:C", 119.38, 187.96, "470nF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C1623", mpn="CL10B474KA8NNNC", jlc_type="Basic")
-    u4_out = s.pin("U4", "4")
+    u4_out = s.pin("U4", "2")
     s.wire_ortho(u4_out, s.pin("R21", "1"), horiz_first=True)
     r21_2 = s.pin("R21", "2")
     s.wire(r21_2, (134.62, r21_2[1]))

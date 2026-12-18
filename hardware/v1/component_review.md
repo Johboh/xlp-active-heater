@@ -13,8 +13,8 @@ Tracked exports:
 ## 1. Key Electrical Verification Calculations (vs. `Prusa-Firmware-Buddy`)
 
 ### Current Sense & Hardware Overcurrent Latch
-- **Shunt (`R15`):** `2 mΩ ±1%`, 3 W, 4-terminal Kelvin (`LVK25R002FER`, Ohmite LVK25; JLCPCB Global Sourcing or Mouser/TME hand-solder). At 15 A continuous: $P = 15^2 \times 0.002 = 0.45\text{ W}$ (6.7× derating).
-- **Amplifier (`U4`, `TSC103IYPT`):** `SEL1 = SEL2 = +3V3` -> Gain $= 100\text{ V/V}$, common-mode rating $2.9\text{–}70\text{ V}$ (wide margin over 24 V transients; JLCPCB Global Sourcing or Mouser/TME hand-solder).
+- **Shunt (`R15`):** `2 mΩ ±1%`, `5 W`, `±50 ppm/°C` (`PEWF2512F2L00Q9`, `C5350674`, custom 4-pad Kelvin `2512` land pattern). At 15 A continuous: $P = 15^2 \times 0.002 = 0.45\text{ W}$ (11× derating).
+- **Amplifier (`U4`, `CSA230PASOT235`, `C6807602`):** Fixed Gain $= 100\text{ V/V}$ (±0.1% max), `8 µV` zero-drift offset, `159 dB` CMRR, `90 kHz` BW, common-mode rating $0\text{–}76\text{ V}$ (wide margin over 24 V transients), `2.7–5.5 V` supply (`+3V3`).
   - Nominal scale: $0.002\,\Omega \times 100 = 0.200\text{ V/A}$ (matches `config.hpp`: `shunt_uv_per_a = 198278` within 0.87%).
   - ADC filter (`R21 = 1 kΩ`, `C24 = 470 nF`): $f_c = 339\text{ Hz}$, $\tau = 0.47\text{ ms}$ (~2 ms 98% settle, matching `config.hpp:183` *"~2 ms tail"* and filtering 20 kHz PWM ripple).
 - **Hardware Overcurrent Comparator (`U5`, `LMV331IDBVR`):**
@@ -46,18 +46,18 @@ Tracked exports:
 
 ---
 
-## 2. Notable Extended, THT & Global Sourcing Parts (Verified on LCSC)
+## 2. Notable Extended & THT Parts (100% In-Stock Turnkey JLCPCB PCBA)
 
 | Ref(s) | Part (LCSC) | Tier | Reason |
 |---|---|---|---|
 | `U2` | `STM32G070RBT6` (`C529340`, LQFP-64) | Extended | Exact MCU required by stock `fw-htcontroller.bin`. |
-| `U4` | `TSC103IYPT` (TSSOP-8) | **Global** | Exact 70 V common-mode ×100 high-side current sense amp (JLCPCB Global Sourcing or Mouser/TME hand-solder). |
-| `R15` | `LVK25R002FER` (`2 mΩ 3 W 1%`, Ohmite LVK25) | **Global** | True 4-terminal Kelvin current shunt (JLCPCB Global Sourcing or Mouser/TME hand-solder). |
+| `U4` | `CSA230PASOT235` (`C6807602`, SOT-23-5) | Extended | 76 V common-mode, ±0.1% ×100 zero-drift high-side current sense amp. |
+| `R15` | `PEWF2512F2L00Q9` (`C5350674`, `2 mΩ 5 W 1%`) | Extended | 5 W electron-beam welded metal-alloy `2512` shunt on 4-pad Kelvin land pattern. |
 | `U3` | `THVD1450DR` (`C2671361`, SOIC-8) | Extended | 3.3 V RS-485 transceiver with ±18 V bus fault tolerance & ±16 kV ESD. |
 | `U5`, `U6` | `LMV331IDBVR` (`C34731`), `SN74LVC00APWR-TP` (`C55190919`) | Extended | Hardware 15.13 A overcurrent comparator & cross-coupled NAND SR latch + rail enable AND gate. |
 | `U1`, `L1`, `U8` | `LMR51430XFDDCR` (`C5219260`), `SWPA4030S6R8MT` (`C62684`), `AP2112K-3.3TRG1` (`C51118`) | Extended | Proven high-efficiency 24 V -> 5.1 V -> 3.3 V (±1.5%) power chain. |
 | `U7` | `UCC27511ADBVR` (`C2676982`, SOT-23-6) | Extended | 4 A / 8 A fast gate driver for clean 20 kHz switching of `Q3`. |
 | `Q1`, `Q11`, `Q3` | `XRS100P06F` (`C42457124`, 2×), `BSC016N06NS` (`C454269`) | Extended | High-current 60 V ultra-low-$R_{\text{DS(on)}}$ power MOSFETs (TDSON-8). |
 | `D4`, `D7`, `SW1`, `SW2` | `SS56-SMC` (`C2848695`), `SM712` (`C521963`), `B3U-1000P` (`C231329`) | Extended | 60 V 5 A SMC flyback Schottky, RS-485 TVS clamp, and 3×2.5 mm `BOOT0`/`RESET` switches. |
-| `J1`, `J4`, `F1`, `C1`, `C20`, `C21` | `XT60PW-M` (`C98732`), `XT60PW-F` (`C428722`), Keystone `3568` (`C5249699`), 3× `470 µF 35 V` (`C88732`) | THT | High-current 24 V / 30 A power interface (male input / female output keying prevents swapping PSU and heater) & unified bulk storage. |
+| `J1`, `J4`, `F1`, `C1`, `C20`, `C21` | `XT60PW-M` (`C98732`), `XT60PW-F` (`C428722`), Littelfuse `178.6764.0001` (`C142933`), 3× `470 µF 35 V` (`C88732`) | THT | High-current 24 V / 30 A power interface (male input / female output keying prevents swapping PSU and heater), 30 A MINI blade fuse holder & unified bulk storage. |
 | `J2`, `J3`, `J5`–`J9` | `B4B-XH-A` (`C144395`), `B2B-XH-A` (`C158012`), `1×5` SWD header (`C492404`) | THT | Locking 2.50 mm headers for Dwarf 6 RS-485, 3× NTCs, 2× 4-wire fans, and SWD. |
