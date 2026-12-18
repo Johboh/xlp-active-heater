@@ -17,7 +17,8 @@ Tracked exports:
 - **Amplifier (`U4`, `CSA230PASOT235`, `C6807602`):** Fixed Gain $= 100\text{ V/V}$ (±0.1% max), `8 µV` zero-drift offset, `159 dB` CMRR, `90 kHz` BW, common-mode rating $0\text{–}76\text{ V}$ (wide margin over 24 V transients), `2.7–5.5 V` supply (`+3V3`).
   - Nominal scale: $0.002\,\Omega \times 100 = 0.200\text{ V/A}$ (matches `config.hpp`: `shunt_uv_per_a = 198278` within 0.87%).
   - ADC filter (`R21 = 1 kΩ`, `C24 = 470 nF`): $f_c = 339\text{ Hz}$, $\tau = 0.47\text{ ms}$ (~2 ms 98% settle, matching `config.hpp:183` *"~2 ms tail"* and filtering 20 kHz PWM ripple).
-- **Hardware Overcurrent Comparator (`U5`, `LMV331IDBVR`):**
+- **Hardware Overcurrent Comparator (`U5`, `LM393DR2G`, `C7955` Basic):**
+  - Powered from `24V_LOGIC` (`~23.5 V`, rated `36 V`) so its input common-mode ceiling (`Vcc - 2 V = 21.5 V`) clears the `3.025 V` trip point with massive margin across all temperatures; its open-collector output `OUT1` pulls up to `+3V3` via `R25` (`10 kΩ`) for clean 3.3 V logic into `U6`. Unused comparator B is tied off (`IN2+ = GND`, `IN2- = +3V3`, `OUT2 = NC`).
   - Reference divider (`R23 = 3.0 kΩ 1%`, `R24 = 33 kΩ 1%` on `+3V3`):
     $$V_{\text{ref}} = 3.30\text{ V} \times \frac{33}{33 + 3.0} = 3.025\text{ V} \implies I_{\text{trip}} = \frac{3.025\text{ V}}{0.200\text{ V/A}} = 15.13\text{ A}$$
     (or $15.26\text{ A}$ at calibrated `198.278 mV/A`), sitting cleanly between the `15.0 A` firmware trip and `16.6 A` ADC clip.
@@ -36,9 +37,9 @@ Tracked exports:
   - Conduction loss at 15 A: $15^2 \times 0.0016 \approx 0.36\text{ W}$; switching loss at 20 kHz: $\approx 0.11\text{ W}$; total $< 0.5\text{ W}$.
   - Flyback Schottky (`D4`, `SS56-SMC`, `C2848695`, 60 V / 5 A `SMC`) absorbs heater lead inductance energy every 20 kHz cycle.
 
-### Logic Power Supply
-- **Buck (`U1`, `LMR51430XFDDCR`, `L1 = 6.8 µH`):** Feedback `R3 = 75 kΩ 1%` / `R4 = 10 kΩ 1%` ($V_{\text{FB}} = 0.6\text{ V}$) -> $V_{\text{out}} = 5.10\text{ V}$. Protected against reverse polarity by `D2` (`SS34`).
-- **LDO (`U8`, `AP2112K-3.3TRG1`):** $3.30\text{ V} \pm 1.5\%$ (`3.25–3.35 V`), strictly inside `config.hpp`'s `vdda_min_mv = 3150` .. `vdda_max_mv = 3450` window.
+### Logic Power Supply (100% JLCPCB Basic ICs)
+- **Buck (`U1`, `TPS5430DDAR`, `C9864` Basic, `D15` `SS34` Basic, `L1 = 6.8 µH`):** Feedback `R3 = 10 kΩ 1%` / `R4 = 3.0 kΩ 1%` (both Basic, reused from elsewhere on BOM; $V_{\text{ref}} = 1.221\text{ V}$) -> $V_{\text{out}} = 5.29\text{ V}$. Protected against reverse polarity by `D2` (`SS34`).
+- **LDO (`U8`, `AMS1117-3.3`, `C6186` Basic):** $3.30\text{ V} \pm 1\%$ (`3.27–3.33 V`, 1 A, 1.1 V dropout with 1.99 V headroom from `5.29 V`), strictly inside `config.hpp`'s `vdda_min_mv = 3150` .. `vdda_max_mv = 3450` window.
 
 ### Thermistors & Fans
 - **NTC Pull-Ups:** `R31 = 33 kΩ 0.1%` (`PA4` Chamber, `104NT-4-R025H42G`), `R32 = 33 kΩ 0.1%` (`PB2` Outlet, 100 kΩ B=3950 K), `R33 = 4.7 kΩ 0.1%` (`PA5` Ribs, 100 kΩ B=3950 K). All protected by `BAT54S` rail clamps + `100 nF` filter caps.
@@ -46,18 +47,18 @@ Tracked exports:
 
 ---
 
-## 2. Notable Extended & THT Parts (100% In-Stock Turnkey JLCPCB PCBA)
+## 2. Cost-Optimized Basic / Preferred / Extended Breakdown (`30` Basic + `5` Preferred + `8` Extended + `7` THT)
+
+All logic/power/bus ICs that have JLCPCB Basic or Preferred equivalents were moved to `€0` feeder-fee tiers (`U1` `TPS5430DDAR`, `U3` `SP3485EN-L/TR`, `U5` `LM393DR2G`, `U8` `AMS1117-3.3`, `SW1`/`SW2` `TS-1187A-B-A-B`, `D3` `BZT52C12`, `D4` `SS56C`, `D7` `H15VNT2B`). The only remaining SMD Extended + THT parts are specialized power/MCU/connector parts:
 
 | Ref(s) | Part (LCSC) | Tier | Reason |
 |---|---|---|---|
 | `U2` | `STM32G070RBT6` (`C529340`, LQFP-64) | Extended | Exact MCU required by stock `fw-htcontroller.bin`. |
 | `U4` | `CSA230PASOT235` (`C6807602`, SOT-23-5) | Extended | 76 V common-mode, ±0.1% ×100 zero-drift high-side current sense amp. |
 | `R15` | `PEWF2512F2L00Q9` (`C5350674`, `2 mΩ 5 W 1%`) | Extended | 5 W electron-beam welded metal-alloy `2512` shunt on 4-pad Kelvin land pattern. |
-| `U3` | `THVD1450DR` (`C2671361`, SOIC-8) | Extended | 3.3 V RS-485 transceiver with ±18 V bus fault tolerance & ±16 kV ESD. |
-| `U5`, `U6` | `LMV331IDBVR` (`C34731`), `SN74LVC00APWR-TP` (`C55190919`) | Extended | Hardware 15.13 A overcurrent comparator & cross-coupled NAND SR latch + rail enable AND gate. |
-| `U1`, `L1`, `U8` | `LMR51430XFDDCR` (`C5219260`), `SWPA4030S6R8MT` (`C62684`), `AP2112K-3.3TRG1` (`C51118`) | Extended | Proven high-efficiency 24 V -> 5.1 V -> 3.3 V (±1.5%) power chain. |
+| `U6` | `SN74LVC00APWR-TP` (`C55190919`, TSSOP-14) | Extended | Hardware NAND SR overcurrent latch + rail enable AND gate. |
 | `U7` | `UCC27511ADBVR` (`C2676982`, SOT-23-6) | Extended | 4 A / 8 A fast gate driver for clean 20 kHz switching of `Q3`. |
+| `L1` | `SWPA4030S6R8MT` (`C62684`, `6.8 µH 3 A`) | Extended | Shielded buck power inductor (JLCPCB has no Basic power inductors). |
 | `Q1`, `Q11`, `Q3` | `XRS100P06F` (`C42457124`, 2×), `BSC016N06NS` (`C454269`) | Extended | High-current 60 V ultra-low-$R_{\text{DS(on)}}$ power MOSFETs (TDSON-8). |
-| `D4`, `D7`, `SW1`, `SW2` | `SS56-SMC` (`C2848695`), `SM712` (`C521963`), `B3U-1000P` (`C231329`) | Extended | 60 V 5 A SMC flyback Schottky, RS-485 TVS clamp, and 3×2.5 mm `BOOT0`/`RESET` switches. |
 | `J1`, `J4`, `F1`, `C1`, `C20`, `C21` | `XT60PW-M` (`C98732`), `XT60PW-F` (`C428722`), Littelfuse `178.6764.0001` (`C142933`), 3× `470 µF 35 V` (`C88732`) | THT | High-current 24 V / 30 A power interface (male input / female output keying prevents swapping PSU and heater), 30 A MINI blade fuse holder & unified bulk storage. |
 | `J2`, `J3`, `J5`–`J9` | `B4B-XH-A` (`C144395`), `B2B-XH-A` (`C158012`), `1×5` SWD header (`C492404`) | THT | Locking 2.50 mm headers for Dwarf 6 RS-485, 3× NTCs, 2× 4-wire fans, and SWD. |

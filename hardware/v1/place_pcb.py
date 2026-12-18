@@ -149,9 +149,7 @@ PLACEMENT: dict[str, tuple[float, float, float]] = {
     "D2":  (105.0, 123.5, 0),     # SS34 SMA (7.1 x 3.6) -> x=[101.5,108.5], y=[121.7,125.3]
     "C4":  (112.0, 123.5, 0),     # 10uF 50V 1206
     "C5":  (116.5, 123.5, 0),     # 100nF 50V
-    "R1":  (116.5, 126.0, 0),
-    "R2":  (116.5, 128.2, 0),
-    "U1":  (122.0, 126.0, 0),     # LMR51430 SOT-23-6
+    "U1":  (122.0, 126.0, 0),     # TPS5430DDAR SOIC-8-EP
     "C6":  (126.5, 124.5, 0),     # 100nF CB boot cap
     "L1":  (129.0, 129.5, 0),     # 6.8uH SWPA4030S (4.7 x 4.6)
     "C7":  (123.0, 131.5, 0),     # 22uF 0805
@@ -218,8 +216,8 @@ PLACEMENT: dict[str, tuple[float, float, float]] = {
     # === BOTTOM-LEFT: SWD & BUTTONS ===
     # J3 1x5 2.54mm vertical header rotated 90 deg -> horizontal along bottom edge (crtyd x=[-12.0,1.8], y=[-1.8,1.8])
     "J3":  (110.5, 161.5, 90),    # x=[108.7,122.5], y=[159.7,163.3] (cleanly between H3 and J5)
-    "SW1": (112.5, 156.5, 0),     # BOOT0 button
-    "SW2": (119.5, 156.5, 0),     # RESET button
+    "SW1": (111.9, 155.8, 0),     # BOOT0 button (TS-1187A 5.1x5.1 Basic)
+    "SW2": (119.6, 155.8, 0),     # RESET button (TS-1187A 5.1x5.1 Basic)
 
     # === BOTTOM-CENTER: 3x NTC CONNECTORS (J5, J6, J7) + DIVIDERS + BAT54S ===
     # J5, J6, J7 JST-XH 2-pin (crtyd x=[-3.0,5.5], y=[-2.9,3.9])
@@ -315,38 +313,37 @@ PLACEMENT.update({
     "C29": (179.0, 130.6, 0),
     "C30": (184.5, 131.0, 0),
 
-    # Middle-Left: Buck (LMR51430) & LDO (AP2112K-3.3) — clean below J1 (y >= 121.5)
+    # Middle-Left: Buck (TPS5430DDAR SOIC-8-EP Basic + D15 SS34 Basic) & LDO (AMS1117-3.3 SOT-223 Basic)
     "D2":  (105.0, 123.0, 0),     # SMA x=[101.5,108.5], y=[121.2,124.8]
     "C4":  (112.0, 123.0, 0),     # 1206 x=[109.7,114.3], y=[121.8,124.2]
-    "C5":  (117.0, 123.0, 0),
-    "R1":  (117.0, 125.2, 0),
-    "R2":  (117.0, 127.4, 0),
-    "U1":  (122.5, 125.5, 0),     # SOT-23-6 x=[120.4,124.6], y=[123.7,127.3]
-    "C6":  (127.0, 124.0, 0),
-    "L1":  (127.5, 129.0, 0),     # 4030 x=[125.2,129.8], y=[126.7,131.3]
-    "C7":  (122.0, 130.5, 0),     # 0805 x=[120.3,123.7], y=[129.5,131.5]
-    "C8":  (117.5, 130.5, 0),
-    "C9":  (113.0, 130.5, 0),
-    "R3":  (109.0, 130.5, 0),
-    "R4":  (105.0, 130.5, 0),
-    "C12": (104.5, 134.5, 0),
-    "U8":  (109.5, 135.0, 0),     # SOT-23-5
-    "C13": (114.5, 134.5, 0),
-    "C14": (118.5, 134.5, 0),
+    "C5":  (116.0, 123.0, 0),     # 0603 x=[114.5,117.5], y=[122.2,123.8]
+    "U1":  (121.6, 124.7, 0),     # TPS5430DDAR SOIC-8-EP x=[117.9,125.3], y=[121.95,127.45]
+    "C6":  (121.6, 120.8, 0),     # 100nF BOOT cap right above U1 (Pin 1 BOOT <-> Pin 8 PH)
+    "D15": (119.5, 130.2, 180),   # SS34 SMA catch diode right under U1 (K on right facing L1.1!)
+    "L1":  (127.8, 129.8, 0),     # 4030 x=[125.5,130.1], y=[127.5,132.1]
+    "C7":  (113.5, 129.8, 0),     # 0805 x=[111.8,115.2], y=[128.8,130.8]
+    "C8":  (109.5, 129.8, 0),     # 0805
+    "C9":  (105.5, 129.8, 0),     # 0603
+    "R3":  (113.5, 126.5, 0),     # 10k FB
+    "R4":  (109.5, 126.5, 0),     # 3.0k FB
+    "U8":  (106.5, 134.8, 0),     # AMS1117-3.3 SOT-223 x=[102.1,110.9], y=[131.2,138.4]
+    "C12": (113.5, 133.5, 0),     # 1uF LDO IN
+    "C13": (113.5, 136.0, 0),     # 22uF 0805 LDO OUT
+    "C14": (117.5, 135.5, 0),     # 100nF LDO OUT
 
-    # Middle-Center: CSA230 (SOT-23-5 rot=90 right below R15 shunt!) + LMV331 + SN74LVC00A
+    # Middle-Center: CSA230 (SOT-23-5 rot=90 right below R15 shunt!) + LM393 (SOIC-8 Basic) + SN74LVC00A
     "U4":  (152.5, 128.0, 90),    # CSA230PASOT235 SOT-23-5 rot=90 (pins 5=RS+, 4=RS- face UP toward R15!)
     "C23": (147.5, 129.5, 0),
     "R21": (147.5, 131.8, 0),
     "C24": (143.5, 131.8, 0),
     "R22": (154.0, 132.5, 0),
     "C25": (158.0, 132.5, 0),
-    "U5":  (163.5, 132.5, 0),     # LMV331 SOT-23-5 x=[161.4,165.6], y=[130.7,134.3]
-    "C27": (163.5, 128.5, 0),
-    "R23": (160.0, 128.5, 0),
-    "R24": (160.0, 126.2, 0),
-    "C26": (164.0, 126.2, 0),
-    "R25": (163.5, 136.0, 0),
+    "U5":  (164.0, 132.5, 0),     # LM393DR2G SOIC-8 x=[160.25,167.75], y=[129.75,135.25]
+    "C27": (163.5, 128.2, 0),
+    "R23": (159.5, 128.2, 0),
+    "R24": (159.5, 126.0, 0),
+    "C26": (163.5, 126.0, 0),
+    "R25": (164.0, 136.6, 0),
     "U6":  (154.0, 138.0, 0),     # TSSOP-14 x=[150.1,157.9], y=[135.2,140.8]
     "C28": (160.5, 138.0, 0),
     "R19": (160.5, 140.5, 0),
@@ -577,10 +574,13 @@ def main() -> None:
             fp.Reference().SetTextThickness(mm(0.15))
             # Custom clean ref positions so ZERO silkscreen overlaps pads or neighbor silk!
             ref_pos_overrides = {
+                "U1":  (116.5, 125.5),       # left of TPS5430DDAR, clear of EP pad 9 and C5
                 "U2":  (x, y),               # center of LQFP-64 body (no center pad)
                 "U3":  (x, y),               # center of SOIC-8 body
                 "U4":  (x + 3.0, y),         # right of SOT-23-5, clear of pads and Kelvin pair
+                "U5":  (x, y),               # center of SOIC-8 body
                 "U6":  (x, y),               # center of TSSOP-14 body
+                "U8":  (x, y),               # center of SOT-223 body
                 "Q2":  (x, y + 2.3),         # below SOT-23, clear of Q11
                 "Q3":  (x + 5.2, y),         # right of TDSON-8, cleanly between Q3 and D4
                 "Q9":  (x - 3.0, y),         # left of SOT-23, clear of D13
@@ -606,13 +606,13 @@ def main() -> None:
         add_mounting_keepout(board, hx, hy, radius=3.05)
 
     # Board-level silkscreen labels (F.SilkS + B.SilkS) — >= 0.8 mm height, 0 silk warnings
-    add_silk_text(board, "J1 24V IN (15A)", 117.0, 120.8, pcbnew.F_SilkS, 0.85, True)
+    add_silk_text(board, "J1 24V IN", 114.6, 120.75, pcbnew.F_SilkS, 0.8, True)
     add_silk_text(board, "F1 20A", 138.0, 109.7, pcbnew.F_SilkS, 0.8, True)
     add_silk_text(board, "J4 HEATER", 174.0, 119.5, pcbnew.F_SilkS, 0.85, True)
-    add_silk_text(board, "J2 DWARF6", 105.0, 138.2, pcbnew.F_SilkS, 0.8, True)
-    add_silk_text(board, "BOOT", 111.5, 153.5, pcbnew.F_SilkS, 0.8, True)
-    add_silk_text(board, "RST", 118.5, 153.5, pcbnew.F_SilkS, 0.8, True)
-    add_silk_text(board, "J3 SWD", 117.0, 158.9, pcbnew.F_SilkS, 0.8, True)
+    add_silk_text(board, "J2 DWARF6", 104.5, 154.2, pcbnew.F_SilkS, 0.8, True)
+    add_silk_text(board, "BOOT", 111.9, 159.2, pcbnew.F_SilkS, 0.8, True)
+    add_silk_text(board, "RST", 119.6, 159.2, pcbnew.F_SilkS, 0.8, True)
+    add_silk_text(board, "J3 SWD", 115.5, 163.9, pcbnew.F_SilkS, 0.8, True)
     add_silk_text(board, "J5 NTC_CH", 131.5, 156.6, pcbnew.F_SilkS, 0.8, True)
     add_silk_text(board, "J6 NTC_OUT", 144.5, 156.6, pcbnew.F_SilkS, 0.8, True)
     add_silk_text(board, "J7 NTC_RIB", 157.5, 156.6, pcbnew.F_SilkS, 0.8, True)

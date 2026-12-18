@@ -354,11 +354,11 @@ def main() -> None:
     add_track(board, "GND", [(113.5, 117.2), (110.2, 117.8)], pcbnew.F_Cu, 1.50)
     add_track(board, "GND", [(113.5, 117.2), (113.5, 120.0), (115.2, 120.0)], pcbnew.F_Cu, 1.50)
 
-    # Anchor In2.Cu +5V plane at L1.2 (129.0, 129.0) so In2.Cu +5V is solidly fed from buck output
-    add_track(board, "+5V", [(129.00, 129.00), (131.20, 129.00)], pcbnew.F_Cu, 0.80)
-    add_via(board, "+5V", 131.20, 129.00, 0.60, 0.30)
-    add_via(board, "+5V", 131.20, 130.20, 0.60, 0.30)
-    add_track(board, "+5V", [(131.20, 129.00), (131.20, 130.20)], pcbnew.F_Cu, 0.80)
+    # Anchor In2.Cu +5V plane at L1.2 (129.3, 129.8) so In2.Cu +5V is solidly fed from buck output
+    add_track(board, "+5V", [(129.30, 129.80), (131.50, 129.80)], pcbnew.F_Cu, 0.80)
+    add_via(board, "+5V", 131.50, 129.80, 0.60, 0.30)
+    add_via(board, "+5V", 131.50, 131.00, 0.60, 0.30)
+    add_track(board, "+5V", [(131.50, 129.80), (131.50, 131.00)], pcbnew.F_Cu, 0.80)
 
     # 4. Locked Critical Sensitive Traces
     # 4A. Kelvin Sense Pair (SHUNT_P / SHUNT_M) — 100% F.Cu, ZERO vias, ZERO shared high-current copper!
@@ -373,13 +373,16 @@ def main() -> None:
         (151.82, 118.38), (151.82, 122.40), (152.55, 123.13), (152.55, 125.96), (153.45, 126.86),
     ], pcbnew.F_Cu, 0.20)
 
-    # 4B. Buck SW node (U1.2 -> L1.1 -> C6.2): short, wide F.Cu only, 0 vias!
-    add_track(board, "Net-(U1-SW)", [
-        (121.36, 125.50), (120.20, 125.50), (119.40, 126.30),
-        (119.40, 128.20), (120.20, 129.00), (126.00, 129.00),
+    # 4B. Buck PH/SW node (U1.8 -> C6.2 -> L1.1 -> D15.1): short, wide F.Cu only, 0 vias!
+    # U1 (121.6, 124.7) SOIC-8-EP: pin 8 PH=(124.075, 122.795), C6.2=(122.375, 120.800), L1.1=(126.300, 129.800), D15.1=(121.500, 130.200)
+    add_track(board, "Net-(D15-K)", [
+        (124.075, 122.795), (126.30, 122.795), (126.30, 129.80),
     ], pcbnew.F_Cu, 0.50)
-    add_track(board, "Net-(U1-SW)", [
-        (126.00, 129.00), (126.00, 126.20), (127.78, 124.42), (127.78, 124.00),
+    add_track(board, "Net-(D15-K)", [
+        (124.075, 122.795), (124.075, 120.80), (122.375, 120.80),
+    ], pcbnew.F_Cu, 0.30)
+    add_track(board, "Net-(D15-K)", [
+        (126.30, 129.80), (124.50, 129.80), (124.10, 130.20), (121.50, 130.20),
     ], pcbnew.F_Cu, 0.50)
 
     # 4C. 12 MHz HSE Crystal (Y1 -> C10/C11 -> U2.10/11): F.Cu only, 0 vias, over solid In1.Cu GND!

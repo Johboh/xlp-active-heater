@@ -20,12 +20,12 @@ Custom 4-layer (`1.6 mm`, `90 × 65 mm`, `3 mm` corner radius, 4× M3 mounting h
 | Subsystem | Part(s) | Notes |
 |---|---|---|
 | **MCU** | `STM32G070RBT6` (`U2`, LQFP-64) | 12 MHz HSE (`Y1`), `BOOT0` (`SW1`) + `RESET` (`SW2`), `1×5` SWD (`J3`), matches `htcontroller.ioc` pin-for-pin |
-| **RS-485 & Dwarf 6 Bus** | `THVD1450D` (`U3`), `SM712` (`D7`), `2N7002` (`Q4`) | `USART1` (`PC4`/`PC5`/`PA12`), `230,400 baud 8N1`, optional `120 Ω` jumper (`JP1`), inverting `dwarf6Reset` -> `NRST` |
-| **Logic Power Rails** | `LMR51430XFDDCR` (`U1`, 5.1 V) + `AP2112K-3.3` (`U8`, 3.3 V ±1.5%) | `SS34` reverse-blocking diode (`D2`) on logic tap; `VDDA` strictly within firmware's `3.15–3.45 V` window |
+| **RS-485 & Dwarf 6 Bus** | `SP3485EN` (`U3`, Basic), `H15VNT2B` (`D7`, Preferred), `2N7002` (`Q4`) | `USART1` (`PC4`/`PC5`/`PA12`), `230,400 baud 8N1`, optional `120 Ω` jumper (`JP1`), inverting `dwarf6Reset` -> `NRST` |
+| **Logic Power Rails** | `TPS5430DDAR` (`U1`, 5.29 V Basic) + `AMS1117-3.3` (`U8`, 3.3 V ±1% Basic) | `SS34` reverse-blocking (`D2`) & catch (`D15`) diodes; `VDDA` strictly within firmware's `3.15–3.45 V` window |
 | **24 V Input & Protection** | `XT60PW-M` (`J1`), Littelfuse `178.6764.0001` MINI Fuse Holder (`F1`), `SMBJ26CA` (`D1`) | Dedicated 24 V PSU input (isolated from XLBuddy logic harness) |
-| **Series Rail Enable Switch** | 2× parallel `XRS100P06F` 60 V / 5.5 mΩ P-FETs (`Q1`/`Q11`) + `2N7002` (`Q2`) + `BZT52C12` (`D3`) | Controlled by `PB1 (D_ENABLE) AND PA8 (~D_FAULT)`; disconnects 24 V from shunt, heater, and both fans |
-| **Current Sense & HW OC Latch** | `2 mΩ` 5 W Kelvin shunt (`R15`, `PEWF2512F2L00Q9`) + `CSA230PASOT235` (`U4`, 76 V ×100) + `LMV331` (`U5`) + `SN74LVC00A` (`U6`) | `0.200 V/A` -> `1 kΩ / 470 nF` RC filter to `PB0`; HW comparator trips at `~15.13 A` -> NAND SR latch (`PA8`/`PA10`) |
-| **20 kHz Heater PWM Stage** | `UCC27511ADBV` (`U7`, 4A/8A) + `BSC016N06NS` (`Q3`, 60 V / 1.6 mΩ N-FET) + `SS56-SMC` (`D4`) | Driven by `PB3 (TIM1_CH2)` at 20 kHz, 320 W firmware power budget, `XT60PW-F` female 30 A heater output (`J4`, keyed against `J1` male input) |
+| **Series Rail Enable Switch** | 2× parallel `XRS100P06F` 60 V / 5.5 mΩ P-FETs (`Q1`/`Q11`) + `2N7002` (`Q2`) + `BZT52C12` (`D3`, Preferred) | Controlled by `PB1 (D_ENABLE) AND PA8 (~D_FAULT)`; disconnects 24 V from shunt, heater, and both fans |
+| **Current Sense & HW OC Latch** | `2 mΩ` 5 W Kelvin shunt (`R15`, `PEWF2512F2L00Q9`) + `CSA230PASOT235` (`U4`, 76 V ×100) + `LM393` (`U5`, Basic) + `SN74LVC00A` (`U6`) | `0.200 V/A` -> `1 kΩ / 470 nF` RC filter to `PB0`; HW comparator trips at `~15.13 A` -> NAND SR latch (`PA8`/`PA10`) |
+| **20 kHz Heater PWM Stage** | `UCC27511ADBV` (`U7`, 4A/8A) + `BSC016N06NS` (`Q3`, 60 V / 1.6 mΩ N-FET) + `SS56C` (`D4`, Preferred) | Driven by `PB3 (TIM1_CH2)` at 20 kHz, 320 W firmware power budget, `XT60PW-F` female 30 A heater output (`J4`, keyed against `J1` male input) |
 | **3× NTC Thermistor Inputs** | `J5` (`PA4`), `J6` (`PB2`), `J7` (`PA5`) + `BAT54S` ESD clamps | Pull-ups to `+3V3`: `33 kΩ 0.1%` (chamber & outlet), `4.7 kΩ 0.1%` (ribs); `100 nF` filters |
 | **2× 4-Wire 24 V PWM Fans** | `J8` (Fan 0, required), `J9` (Fan 1, optional), `HL2309` (`Q5`/`Q8`) + `2N7002` (`Q6`/`Q7`/`Q9`/`Q10`) | Per-fan 24 V supply switch (`PD8`/`PD9`), inverting 25 kHz 5 V PWM (`PC6`/`PC7`), external `10 kΩ` tach pull-up to `+3V3` (`PC2`/`PC1`) |
 

@@ -780,9 +780,9 @@ def build_power_rs485() -> str:
         s.junc((p1[0], bus_y))
         s.stub_pwr(p2, "GND", dy=5.08)
 
-    # --- Section 2: 24V -> 5.10V Buck (LMR51430) + 5.10V -> 3.30V LDO (AP2112K-3.3) ---
+    # --- Section 2: 24V -> 5.29V Buck (TPS5430DDAR Basic) + 5.29V -> 3.30V LDO (AMS1117-3.3 Basic) ---
     s.box(20.32, 104.14, 396.24, 187.96)
-    s.text("1B. LOGIC POWER: 24V -> 5.10V BUCK (LMR51430XFDDCR) & 3.30V +/-1.5% LDO (AP2112K-3.3)", 25.4, 107.95, 1.9, True)
+    s.text("1B. LOGIC POWER: 24V -> 5.29V BUCK (TPS5430DDAR) & 3.30V +/-1% LDO (AMS1117-3.3)", 25.4, 107.95, 1.9, True)
 
     s.add_sym("D2", "Device:D_Schottky", 50.8, 129.54, "SS34",
               footprint="Diode_SMD:D_SMA", rot=180,
@@ -793,20 +793,17 @@ def build_power_rs485() -> str:
     s.add_sym("C5", "Device:C", 88.9, 144.78, "100nF_50V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
-    s.add_sym("R1", "Device:R", 104.14, 139.7, "100k",
-              footprint="Resistor_SMD:R_0603_1608Metric",
-              lcsc="C25803", mpn="0603WAF1003T5E", jlc_type="Basic")
-    s.add_sym("R2", "Device:R", 104.14, 154.94, "24k",
-              footprint="Resistor_SMD:R_0603_1608Metric",
-              lcsc="C22959", mpn="0603WAF2402T5E", jlc_type="Basic")
-    s.add_sym("U1", "Regulator_Switching:LMR51430", 132.08, 132.08, "LMR51430XFDDCR",
-              footprint="Package_TO_SOT_SMD:SOT-23-6",
-              lcsc="C5219260", mpn="LMR51430XFDDCR", jlc_type="Extended",
-              ref_offset=(0.0, -10.16), val_offset=(0.0, 12.7))
-    s.add_sym("C6", "Device:C", 154.94, 124.46, "100nF_16V",
+    s.add_sym("U1", "Regulator_Switching:TPS5430DDA", 132.08, 134.62, "TPS5430DDAR",
+              footprint="Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
+              lcsc="C9864", mpn="TPS5430DDAR", jlc_type="Basic",
+              ref_offset=(0.0, -12.7), val_offset=(0.0, 15.24))
+    s.add_sym("C6", "Device:C", 154.94, 124.46, "100nF_50V",
               footprint="Capacitor_SMD:C_0603_1608Metric", rot=90,
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
-    s.add_sym("L1", "Device:L", 177.8, 132.08, "6.8uH_3A",
+    s.add_sym("D15", "Device:D_Schottky", 160.02, 147.32, "SS34",
+              footprint="Diode_SMD:D_SMA", rot=270,
+              lcsc="C8678", mpn="SS34", jlc_type="Basic")
+    s.add_sym("L1", "Device:L", 177.8, 134.62, "6.8uH_3A",
               footprint="Inductor_SMD:L_Sunlord_SWPA4030S", rot=90,
               lcsc="C62684", mpn="SWPA4030S6R8MT", jlc_type="Extended")
     s.add_sym("C7", "Device:C", 200.66, 147.32, "22uF_16V",
@@ -818,21 +815,22 @@ def build_power_rs485() -> str:
     s.add_sym("C9", "Device:C", 236.22, 147.32, "100nF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
-    s.add_sym("R3", "Device:R", 254.0, 144.78, "75k_1%",
-              footprint="Resistor_SMD:R_0603_1608Metric",
-              lcsc="C23238", mpn="0603WAF7502T5E", jlc_type="Basic")
-    s.add_sym("R4", "Device:R", 254.0, 160.02, "10k_1%",
+    # TPS5430 Vref = 1.221V -> 10k / 3.0k (both already Basic on BOM!) = 5.29V
+    s.add_sym("R3", "Device:R", 254.0, 144.78, "10k_1%",
               footprint="Resistor_SMD:R_0603_1608Metric",
               lcsc="C25804", mpn="0603WAF1002T5E", jlc_type="Basic")
+    s.add_sym("R4", "Device:R", 254.0, 160.02, "3.0k_1%",
+              footprint="Resistor_SMD:R_0603_1608Metric",
+              lcsc="C22978", mpn="0603WAF3001T5E", jlc_type="Basic")
 
     # D2 rot=180: pin 2 (A) at x-3.81, pin 1 (K) at x+3.81
     s.stub_glabel(s.pin("D2", "2"), -7.62, "+24V_UNSW", "input")
     d2_k = s.pin("D2", "1")
-    u1_vin = s.pin("U1", "3")
+    u1_vin = s.pin("U1", "7")
     s.wire(d2_k, u1_vin)
     s.pwr("PWR_FLAG", 63.5, d2_k[1])
     s.junc((63.5, d2_k[1]))
-    s.label("24V_LOGIC", (63.5, d2_k[1]))
+    s.glabel("24V_LOGIC", (63.5, d2_k[1]), shape="output", rot=90)
 
     for ref in ("C4", "C5"):
         p1, p2 = s.pin(ref, "1"), s.pin(ref, "2")
@@ -840,22 +838,16 @@ def build_power_rs485() -> str:
         s.junc((p1[0], d2_k[1]))
         s.stub_pwr(p2, "GND", dy=5.08)
 
-    # EN divider
-    r1_1, r1_2 = s.pin("R1", "1"), s.pin("R1", "2")
-    r2_1, r2_2 = s.pin("R2", "1"), s.pin("R2", "2")
-    s.wire((r1_1[0], d2_k[1]), r1_1)
-    s.junc((r1_1[0], d2_k[1]))
-    s.wire(r1_2, r2_1)
-    s.stub_pwr(r2_2, "GND", dy=5.08)
-    u1_en = s.pin("U1", "5")
-    en_tap = (r1_2[0], round((r1_2[1] + r2_1[1]) / 2, 2))
-    s.wire_ortho(en_tap, u1_en, horiz_first=False)
-    s.junc(en_tap)
+    # TPS5430 NC pins (2, 3), floating ENA (5 -> internal pull-up), GND (6) + GNDPAD (9)
+    s.nc(s.pin("U1", "2"))
+    s.nc(s.pin("U1", "3"))
+    s.nc(s.pin("U1", "5"))
+    s.stub_pwr(s.pin("U1", "6"), "GND", dy=10.16)
+    s.stub_pwr(s.pin("U1", "9"), "GND", dy=10.16)
 
-    # U1 GND, CB, SW, L1, FB
-    s.stub_pwr(s.pin("U1", "1"), "GND", dy=10.16)
-    u1_cb = s.pin("U1", "6")
-    u1_sw = s.pin("U1", "2")
+    # U1 BOOT (1), PH (8), VSENSE (4), catch diode D15 (SS34), L1
+    u1_cb = s.pin("U1", "1")
+    u1_sw = s.pin("U1", "8")
     u1_fb = s.pin("U1", "4")
     c6_1, c6_2 = s.pin("C6", "1"), s.pin("C6", "2")
     l1_1, l1_2 = s.pin("L1", "1"), s.pin("L1", "2")
@@ -863,28 +855,28 @@ def build_power_rs485() -> str:
     s.wire(u1_sw, l1_1)
     s.wire_ortho(c6_2, (c6_2[0], u1_sw[1]), horiz_first=False)
     s.junc((c6_2[0], u1_sw[1]))
+    s.wire((s.pin("D15", "1")[0], u1_sw[1]), s.pin("D15", "1"))
+    s.junc((s.pin("D15", "1")[0], u1_sw[1]))
+    s.stub_pwr(s.pin("D15", "2"), "GND", dy=5.08)
 
-    # +5V rail from L1 pin 2 to AP2112K-3.3
+    # +5V rail (5.29V) from L1 pin 2 to AMS1117-3.3 (Basic)
     rail5_y = l1_2[1]
     s.add_sym("C12", "Device:C", 287.02, 147.32, "1uF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C15849", mpn="CL10A105KB8NNNC", jlc_type="Basic")
-    s.add_sym("U8", "Regulator_Linear:AP2112K-3.3", 314.96, 134.62, "AP2112K-3.3TRG1",
-              footprint="Package_TO_SOT_SMD:SOT-23-5",
-              lcsc="C51118", mpn="AP2112K-3.3TRG1", jlc_type="Extended",
+    s.add_sym("U8", "Regulator_Linear:AMS1117-3.3", 314.96, 134.62, "AMS1117-3.3",
+              footprint="Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+              lcsc="C6186", mpn="AMS1117-3.3", jlc_type="Basic",
               ref_offset=(0.0, -7.62), val_offset=(0.0, 12.7))
-    s.add_sym("C13", "Device:C", 345.44, 147.32, "4.7uF_16V",
-              footprint="Capacitor_SMD:C_0603_1608Metric",
-              lcsc="C19666", mpn="CL10A475KO8NNNC", jlc_type="Basic")
+    s.add_sym("C13", "Device:C", 345.44, 147.32, "22uF_16V",
+              footprint="Capacitor_SMD:C_0805_2012Metric",
+              lcsc="C45783", mpn="CL21A226KOQNNNE", jlc_type="Basic")
     s.add_sym("C14", "Device:C", 363.22, 147.32, "100nF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
 
-    u8_vin = s.pin("U8", "1")
-    u8_en = s.pin("U8", "3")
+    u8_vin = s.pin("U8", "3")
     s.wire(l1_2, u8_vin)
-    s.wire_ortho((u8_en[0] - 5.08, rail5_y), u8_en, horiz_first=False)
-    s.junc((u8_en[0] - 5.08, rail5_y))
     s.stub_pwr((190.5, rail5_y), "+5V", dy=-5.08)
     s.junc((190.5, rail5_y))
     s.pwr("PWR_FLAG", 190.5, rail5_y - 5.08)
@@ -895,7 +887,7 @@ def build_power_rs485() -> str:
         s.junc((p1[0], rail5_y))
         s.stub_pwr(p2, "GND", dy=5.08)
 
-    # FB divider back to U1_FB (routed cleanly below C7/C8/C9 at y=170.18)
+    # FB divider back to U1_VSENSE
     r3_1, r3_2 = s.pin("R3", "1"), s.pin("R3", "2")
     r4_1, r4_2 = s.pin("R4", "1"), s.pin("R4", "2")
     s.wire((r3_1[0], rail5_y), r3_1)
@@ -907,10 +899,9 @@ def build_power_rs485() -> str:
     s.label("BUCK_FB", fb_mid, rot=0)
     s.stub_label(u1_fb, 7.62, "BUCK_FB")
 
-    # U8 GND, NC, +3V3 out
-    s.stub_pwr(s.pin("U8", "2"), "GND", dy=10.16)
-    s.nc(s.pin("U8", "4"))
-    u8_vout = s.pin("U8", "5")
+    # U8 GND (1), +3V3 out (2)
+    s.stub_pwr(s.pin("U8", "1"), "GND", dy=10.16)
+    u8_vout = s.pin("U8", "2")
     rail3_y = u8_vout[1]
     s.wire(u8_vout, (381.0, rail3_y))
     s.stub_pwr((381.0, rail3_y), "+3V3", dy=-5.08)
@@ -922,11 +913,11 @@ def build_power_rs485() -> str:
 
     # --- Section 3: Dwarf 6 RS-485 Transceiver & Reset Inverter ---
     s.box(20.32, 195.58, 304.8, 274.32)
-    s.text("1C. DWARF 6 BUS INTERFACE: RS-485 (THVD1450D, 230400 8N1) & ACTIVE-HIGH RESET INVERTER", 25.4, 199.39, 1.9, True)
+    s.text("1C. DWARF 6 BUS INTERFACE: RS-485 (SP3485EN Basic, 230400 8N1) & ACTIVE-HIGH RESET INVERTER", 25.4, 199.39, 1.9, True)
 
-    s.add_sym("U3", "Interface_UART:THVD1450D", 101.6, 233.68, "THVD1450DR",
+    s.add_sym("U3", "Interface_UART:SP3485EN", 101.6, 233.68, "SP3485EN-L/TR",
               footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-              lcsc="C2671361", mpn="THVD1450DR", jlc_type="Extended",
+              lcsc="C8963", mpn="SP3485EN-L/TR", jlc_type="Basic",
               ref_offset=(0.0, -17.78), val_offset=(0.0, 17.78))
     s.add_sym("C15", "Device:C", 119.38, 223.52, "100nF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
@@ -943,9 +934,9 @@ def build_power_rs485() -> str:
     s.add_sym("JP1", "Jumper:SolderJumper_2_Open", 132.08, 246.38, "TERM_120R",
               footprint="Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm", rot=90,
               in_bom=False, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
-    s.add_sym("D7", "Diode:SM712_SOT23", 154.94, 241.3, "SM712",
+    s.add_sym("D7", "Diode:SM712_SOT23", 154.94, 241.3, "H15VNT2B",
               footprint="Package_TO_SOT_SMD:SOT-23",
-              lcsc="C521963", mpn="SM712", jlc_type="Extended",
+              lcsc="C20617928", mpn="H15VNT2B", jlc_type="Preferred",
               ref_offset=(0.0, -5.08), val_offset=(0.0, 7.62))
     s.add_sym("J2", "Connector_Generic:Conn_01x04", 190.5, 233.68, "DWARF6_RS485_BUS",
               footprint="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
@@ -1187,8 +1178,8 @@ def build_mcu() -> str:
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
     s.add_sym("SW2", "Switch:SW_Push", 294.64, 121.92, "RESET",
-              footprint="Button_Switch_SMD:SW_SPST_B3U-1000P", rot=90,
-              lcsc="C231329", mpn="B3U-1000P", jlc_type="Extended")
+              footprint="xlp-active-heater:SW_TS-1187A_5.1x5.1mm", rot=90,
+              lcsc="C318884", mpn="TS-1187A-B-A-B", jlc_type="Basic")
     s.stub_pwr(s.pin("R10", "1"), "+3V3", dy=-2.54)
     rst_y = 111.76
     s.wire(s.pin("R10", "2"), (294.64, rst_y))
@@ -1202,8 +1193,8 @@ def build_mcu() -> str:
 
     # BOOT0 button SW1 + R11 (1k) + R12 (10k pull-down)
     s.add_sym("SW1", "Switch:SW_Push", 355.6, 101.6, "BOOT0",
-              footprint="Button_Switch_SMD:SW_SPST_B3U-1000P", rot=90,
-              lcsc="C231329", mpn="B3U-1000P", jlc_type="Extended")
+              footprint="xlp-active-heater:SW_TS-1187A_5.1x5.1mm", rot=90,
+              lcsc="C318884", mpn="TS-1187A-B-A-B", jlc_type="Basic")
     s.add_sym("R11", "Device:R", 355.6, 121.92, "1k",
               footprint="Resistor_SMD:R_0603_1608Metric",
               lcsc="C21190", mpn="0603WAF1001T5E", jlc_type="Basic")
@@ -1284,7 +1275,7 @@ def build_heater_power_safety() -> str:
               lcsc="C25804", mpn="0603WAF1002T5E", jlc_type="Basic")
     s.add_sym("D3", "Device:D_Zener", 58.42, 96.52, "BZT52C12",
               footprint="Diode_SMD:D_SOD-123", rot=270,
-              lcsc="C173429", mpn="BZT52C12", jlc_type="Basic")
+              lcsc="C19077410", mpn="BZT52C12", jlc_type="Preferred")
     # D_Zener: K=(-3.81,0), A=(3.81,0). rot=270: rx=y, ry=-x -> K=(0,+3.81)->sch(x,y-3.81 TOP), A=(0,-3.81)->sch(x,y+3.81 BOTTOM)!
     s.add_sym("R17", "Device:R", 78.74, 96.52, "10k",
               footprint="Resistor_SMD:R_0603_1608Metric",
@@ -1406,9 +1397,9 @@ def build_heater_power_safety() -> str:
               footprint="Package_TO_SOT_SMD:TDSON-8-1",
               lcsc="C454269", mpn="BSC016N06NS", jlc_type="Extended",
               ref_offset=(6.35, -2.54), val_offset=(6.35, 2.54))
-    s.add_sym("D4", "Device:D_Schottky", 360.68, 50.8, "SS56_60V_5A",
+    s.add_sym("D4", "Device:D_Schottky", 360.68, 50.8, "SS56C_60V_5A",
               footprint="Diode_SMD:D_SMC", rot=270,
-              lcsc="C2848695", mpn="SS56-SMC", jlc_type="Extended",
+              lcsc="C18199187", mpn="SS56C", jlc_type="Preferred",
               ref_offset=(-10.16, -1.27), val_offset=(-10.16, 1.27))
     # Amass XT60PW-F pinout (LCSC C428722 & KiCad AMASS): Pin 1 = '-' (HEATER_MINUS), Pin 2 = '+' (+24V_RAIL)
     s.add_sym("J4", "Connector_Generic:Conn_01x02", 388.62, 50.8, "XT60PW-F_HEATER_OUT",
@@ -1516,30 +1507,31 @@ def build_heater_power_safety() -> str:
     s.add_sym("C26", "Device:C", 149.86, 241.3, "100nF_16V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
-    s.add_sym("U5", "Comparator:LMV331", 175.26, 220.98, "LMV331IDBVR",
-              footprint="Package_TO_SOT_SMD:SOT-23-5",
-              lcsc="C34731", mpn="LMV331IDBVR", jlc_type="Extended",
-              ref_offset=(0.0, -10.16), val_offset=(0.0, 10.16))
-    s.add_sym("C27", "Device:C", 160.02, 203.2, "100nF_16V",
+    u5_kw = dict(value="LM393DR2G", footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+                 lcsc="C7955", mpn="LM393DR2G", jlc_type="Basic")
+    s.add_sym("U5", "Comparator:LM393", 175.26, 220.98, unit=1, ref_offset=(0.0, -7.62), val_offset=(0.0, 7.62), **u5_kw)
+    s.add_sym("U5", "Comparator:LM393", 175.26, 256.54, unit=2, ref_offset=(0.0, -7.62), val_offset=(0.0, 7.62), **u5_kw)
+    s.add_sym("U5", "Comparator:LM393", 175.26, 187.96, unit=3, ref_offset=(5.08, -2.54), val_offset=(5.08, 2.54), **u5_kw)
+    s.add_sym("C27", "Device:C", 160.02, 187.96, "100nF_50V",
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
     s.add_sym("R25", "Device:R", 195.58, 205.74, "10k",
               footprint="Resistor_SMD:R_0603_1608Metric",
               lcsc="C25804", mpn="0603WAF1002T5E", jlc_type="Basic")
 
-    # Wire U4_OUT -> R22 -> C25 -> U5 IN- (pin 3)
+    # Wire U4_OUT -> R22 -> C25 -> U5 IN1- (pin 2)
     s.wire((88.9, u4_out[1]), (88.9, s.pin("R22", "1")[1]))
     s.junc((88.9, u4_out[1]))
     s.wire((88.9, s.pin("R22", "1")[1]), s.pin("R22", "1"))
     r22_2 = s.pin("R22", "2")
-    u5_inm = s.pin("U5", "3")
+    u5_inm = s.pin("U5", "2", unit=1)
     s.wire(r22_2, u5_inm)
     s.wire((119.38, r22_2[1]), s.pin("C25", "1"))
     s.junc((119.38, r22_2[1]))
     s.stub_pwr(s.pin("C25", "2"), "GND", dy=5.08)
 
-    # Wire Vref -> U5 IN+ (pin 1)
-    u5_inp = s.pin("U5", "1")
+    # Wire Vref -> U5 IN1+ (pin 3)
+    u5_inp = s.pin("U5", "3", unit=1)
     s.stub_pwr(s.pin("R23", "1"), "+3V3", dy=-2.54)
     s.wire(s.pin("R23", "2"), (137.16, u5_inp[1]))
     s.wire((137.16, u5_inp[1]), u5_inp)
@@ -1550,15 +1542,21 @@ def build_heater_power_safety() -> str:
     s.stub_pwr(s.pin("R24", "2"), "GND", dy=5.08)
     s.stub_pwr(s.pin("C26", "2"), "GND", dy=5.08)
 
-    # U5 power + open-drain output -> R25 pull-up -> ~OC_TRIP
-    u5_vp = s.pin("U5", "5")
-    s.stub_pwr(u5_vp, "+3V3", dy=-15.24)
-    s.wire_ortho(s.pin("C27", "1"), (u5_vp[0], 198.12), horiz_first=False)
-    s.junc((u5_vp[0], 198.12))
+    # U5 power (Unit 3: 24V_LOGIC -> wide 0..21.5V input common-mode margin; open-collector OUT1 pulled up to +3V3!)
+    u5_vp = s.pin("U5", "8", unit=3)
+    s.wire(u5_vp, (160.02, u5_vp[1]))
+    s.glabel("24V_LOGIC", (160.02, u5_vp[1]), shape="input", rot=180)
+    s.wire((160.02, u5_vp[1]), s.pin("C27", "1"))
+    s.junc((160.02, u5_vp[1]))
     s.stub_pwr(s.pin("C27", "2"), "GND", dy=2.54)
-    s.stub_pwr(s.pin("U5", "2"), "GND", dy=10.16)
+    s.stub_pwr(s.pin("U5", "4", unit=3), "GND", dy=5.08)
 
-    u5_out = s.pin("U5", "4")
+    # Unused comparator B (Unit 2): IN2+ (pin 5, top) -> GND, IN2- (pin 6, bottom) -> +3V3, OUT2 -> NC
+    s.stub_pwr(s.pin("U5", "5", unit=2), "GND", dx=-5.08, dy=-2.54)
+    s.stub_pwr(s.pin("U5", "6", unit=2), "+3V3", dx=-5.08, dy=2.54)
+    s.nc(s.pin("U5", "7", unit=2))
+
+    u5_out = s.pin("U5", "1", unit=1)
     s.wire(u5_out, (205.74, u5_out[1]))
     s.wire(s.pin("R25", "2"), (195.58, u5_out[1]))
     s.junc((195.58, u5_out[1]))

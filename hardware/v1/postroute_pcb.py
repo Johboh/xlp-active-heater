@@ -101,21 +101,23 @@ def pullback_pad_grazing_vias(board: pcbnew.BOARD, min_gap: float = 0.015) -> in
         vr = v.GetWidth(pcbnew.F_Cu) / 2e6
         vnn = v.GetNetname()
 
-        # Check if this via actually grazes any non-EP same-net SMD pad
+        # Check if this via grazes any non-EP same-net SMD pad OR sits < 0.14 mm from a different-net SMD pad bbox
         worst = None
         for pnn, x0, y0, x1, y1, is_smd, is_ep in all_pads:
-            if not is_smd or is_ep or pnn != vnn:
+            if not is_smd or is_ep:
                 continue
             cx = max(x0, min(vx, x1))
             cy = max(y0, min(vy, y1))
             d = math.hypot(vx - cx, vy - cy)
-            if d < vr + min_gap:
-                if worst is None or d < worst[0]:
-                    worst = (d, cx, cy)
+            thresh = (vr + min_gap) if pnn == vnn else (vr + 0.14)
+            if d < thresh:
+                margin = d - thresh
+                if worst is None or margin < worst[0]:
+                    worst = (margin, d, cx, cy)
         if worst is None:
             continue
 
-        d0, cx0, cy0 = worst
+        _, d0, cx0, cy0 = worst
         base_ang = math.atan2(vy - cy0, vx - cx0) if d0 > 1e-4 else -math.pi / 2
 
         # Search small offsets around outward direction that clear ALL same-net SMD pads and maintain >= 0.16 mm clearance

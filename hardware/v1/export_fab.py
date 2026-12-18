@@ -51,21 +51,22 @@ JLC_FRAME: dict[str, tuple[float, float, float]] = {
     "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical": (0.0, 1.25, 0.0),          # J5, J6, J7  C158012
     "PinHeader_1x05_P2.54mm_Vertical": (270.0, 0.0, 5.08),              # J3  C492404
     "CP_Radial_D10.0mm_P5.00mm": (0.0, 2.50, 0.0),                      # C1, C20, C21  C88732
-    # Note: F1 Littelfuse 178.6764.0001 (C142933) and R15 PEWF2512 (C5350674) share exact (0,0) 0 deg frame with EasyEDA!
+    "SW_TS-1187A_5.1x5.1mm": (0.0, 0.0, -0.025),                        # SW1, SW2  C318884 (Basic)
+    # Note: F1 Littelfuse 178.6764.0001 (C142933), R15 PEWF2512 (C5350674), U1 TPS5430DDAR (C9864) share exact (0,0) 0 deg frame with EasyEDA!
     # SMD ICs, MOSFETs, 3-pin diodes & polarized LEDs (all pad-verified via easyeda2kicad)
     "C529340":   (270.0, 0.0, 0.0),   # U2  STM32G070RBT6 (LQFP-64)
-    "C2671361":  (270.0, 0.0, 0.0),   # U3  THVD1450DR (SOIC-8)
-    "C6807602":  (180.0, 0.0, 0.0),   # U4  CSA230PASOT235 (SOT-23-5, same native orientation as U5 C34731)
-    "C34731":    (180.0, 0.0, 0.0),   # U5  LMV331IDBVR (SOT-23-5)
+    "C8963":     (270.0, 0.0, 0.0),   # U3  SP3485EN-L/TR (SOIC-8, Basic)
+    "C6807602":  (180.0, 0.0, 0.0),   # U4  CSA230PASOT235 (SOT-23-5)
+    "C7955":     (270.0, 0.0, 0.0),   # U5  LM393DR2G (SOIC-8, Basic)
     "C55190919": (270.0, 0.0, 0.0),   # U6  SN74LVC00APWR-TP (TSSOP-14)
-    "C2676982":  (270.0, 0.0, 0.0),   # U7  UCC27511ADBVR (SOT-23-6; U1 C5219260 is +0 deg)
-    "C51118":    (270.0, 0.0, 0.0),   # U8  AP2112K-3.3TRG1 (SOT-23-5)
+    "C2676982":  (270.0, 0.0, 0.0),   # U7  UCC27511ADBVR (SOT-23-6)
+    "C6186":     (180.0, 0.0, 0.0),   # U8  AMS1117-3.3 (SOT-223, Basic)
     "C42457124": (270.0, 0.0, 0.0),   # Q1, Q11  XRS100P06F (TDSON-8-1)
     "C454269":   (270.0, 0.0, 0.0),   # Q3  BSC016N06NS (TDSON-8-1)
     "C8545":     (180.0, 0.0, 0.0),   # Q2, Q4, Q6, Q7, Q9, Q10  2N7002 (SOT-23)
     "C28646263": (180.0, 0.0, 0.0),   # Q5, Q8  HL2309 (SOT-23)
     "C37704":    (180.0, 0.0, 0.0),   # D8-D10, D12, D14  BAT54S (SOT-23)
-    "C521963":   (180.0, 0.0, 0.0),   # D7  SM712 (SOT-23)
+    "C20617928": (180.0, 0.0, 0.0),   # D7  H15VNT2B (SOT-23, Preferred)
     # Note: 0603 LEDs D5 (C2290 KT-0603W) and D6 (C2286 KT-0603R) are +0 deg in JLCPCB's 3D viewer!
 }
 
