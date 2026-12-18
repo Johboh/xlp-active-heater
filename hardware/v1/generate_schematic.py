@@ -737,9 +737,10 @@ def build_power_rs485() -> str:
     s.box(20.32, 20.32, 182.88, 96.52)
     s.text("1A. DEDICATED 24V POWER INPUT (15A CONTINUOUS / 20A FUSE)", 25.4, 24.13, 1.9, True)
 
-    s.add_sym("J1", "Connector_Generic:Conn_01x02", 45.72, 45.72, "XT60PW-M_24V_IN",
-              footprint="Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", rot=180,
-              lcsc="C5275452", mpn="XT60PW-M", jlc_type="Extended", ref_offset=(-7.62, -5.08), val_offset=(-7.62, 5.08))
+    # Amass XT60PW-M pinout (LCSC C98732 & KiCad AMASS): Pin 1 = '-' (GND), Pin 2 = '+' (+24V IN)
+    s.add_sym("J1", "Connector_Generic:Conn_01x02", 45.72, 48.26, "XT60PW-M_24V_IN",
+              footprint="xlp-active-heater:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", rot=180, mirror="x",
+              lcsc="C98732", mpn="XT60PW-M", jlc_type="Extended", ref_offset=(-7.62, -5.08), val_offset=(-7.62, 5.08))
     s.add_sym("F1", "Device:Fuse", 73.66, 45.72, "20A_32V",
               footprint="Fuse:Fuseholder_Blade_Mini_Keystone_3568", rot=90,
               lcsc="C181558", mpn="3568", jlc_type="Extended")
@@ -756,16 +757,16 @@ def build_power_rs485() -> str:
               footprint="Capacitor_SMD:C_0603_1608Metric",
               lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
 
-    # Wiring 24V input bus (note J1 rot=180: pin 1 at +5.08, 0; pin 2 at +5.08, +2.54)
+    # Wiring 24V input bus (Amass XT60PW-M: Pin 2 = '+' -> F1 20A fuse; Pin 1 = '-' -> GND)
     j1_1 = s.pin("J1", "1")
     j1_2 = s.pin("J1", "2")
     f1_1 = s.pin("F1", "1")
     f1_2 = s.pin("F1", "2")
     # F1 rot=90: pin 1 at x-3.81, pin 2 at x+3.81
-    s.wire(j1_1, f1_1)
-    s.wire_ortho(j1_2, (j1_2[0] + 5.08, 76.2), horiz_first=True)
-    s.pwr("GND", j1_2[0] + 5.08, 76.2)
-    s.pwr("PWR_FLAG", j1_2[0] + 5.08, 76.2)
+    s.wire_ortho(j1_2, f1_1, horiz_first=True)
+    s.wire_ortho(j1_1, (j1_1[0] + 5.08, 76.2), horiz_first=True)
+    s.pwr("GND", j1_1[0] + 5.08, 76.2)
+    s.pwr("PWR_FLAG", j1_1[0] + 5.08, 76.2)
 
     bus_y = f1_2[1]
     bus_end = (172.72, bus_y)
@@ -1409,9 +1410,10 @@ def build_heater_power_safety() -> str:
               footprint="Diode_SMD:D_SMC", rot=270,
               lcsc="C22452", mpn="B560C-13-F", jlc_type="Preferred",
               ref_offset=(-10.16, -1.27), val_offset=(-10.16, 1.27))
-    s.add_sym("J4", "Connector_Generic:Conn_01x02", 388.62, 50.8, "XT30_HEATER_OUT",
-              footprint="Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
-              lcsc="C414045", mpn="XT30PW-M", jlc_type="Extended",
+    # Amass XT60PW-F pinout (LCSC C428722 & KiCad AMASS): Pin 1 = '-' (HEATER_MINUS), Pin 2 = '+' (+24V_RAIL)
+    s.add_sym("J4", "Connector_Generic:Conn_01x02", 388.62, 50.8, "XT60PW-F_HEATER_OUT",
+              footprint="xlp-active-heater:AMASS_XT60PW-F_1x02_P7.20mm_Horizontal", mirror="x",
+              lcsc="C428722", mpn="XT60PW-F", jlc_type="Extended",
               ref_offset=(-5.08, -7.62), val_offset=(-5.08, 7.62))
 
     # U7 power & inputs
@@ -1442,7 +1444,7 @@ def build_heater_power_safety() -> str:
     s.wire((342.9, q3_g[1]), s.pin("R30", "1"))
     s.stub_pwr(s.pin("R30", "2"), "GND", dy=5.08)
 
-    # Q3 source -> GND, Q3 drain -> HEATER_MINUS -> D4 anode -> J4 pin 2; +24V_RAIL -> D4 cathode -> J4 pin 1
+    # Q3 source -> GND, Q3 drain -> HEATER_MINUS -> D4 anode -> J4 pin 1 ('-'); +24V_RAIL -> D4 cathode -> J4 pin 2 ('+')
     s.stub_pwr(s.pin("Q3", "1"), "GND", dy=10.16)
     q3_d = s.pin("Q3", "5")
     d4_k = s.pin("D4", "1")
@@ -1450,13 +1452,13 @@ def build_heater_power_safety() -> str:
     j4_1 = s.pin("J4", "1")
     j4_2 = s.pin("J4", "2")
     s.wire(q3_d, d4_a)
-    s.wire_ortho(d4_a, j4_2, horiz_first=True)
+    s.wire_ortho(d4_a, j4_1, horiz_first=True)
     s.junc(d4_a)
     s.label("HEATER_MINUS", (370.84, d4_a[1]))
-    s.wire_ortho(d4_k, j4_1, horiz_first=False)
-    s.stub_glabel((d4_k[0], j4_1[1] - 7.62), -12.7, "+24V_RAIL", "input")
-    s.wire(d4_k, (d4_k[0], j4_1[1] - 7.62))
-    s.junc((d4_k[0], j4_1[1]))
+    s.wire_ortho(d4_k, j4_2, horiz_first=False)
+    s.stub_glabel((d4_k[0], j4_2[1] - 7.62), -12.7, "+24V_RAIL", "input")
+    s.wire(d4_k, (d4_k[0], j4_2[1] - 7.62))
+    s.junc((d4_k[0], j4_2[1]))
 
     # --- Section 3C: High-Side Current Sense (TSC103 x100) + 15.13A OC Comparator (LMV331) ---
     s.box(17.78, 139.7, 215.9, 274.32)

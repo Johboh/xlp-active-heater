@@ -27,7 +27,20 @@ Never alter these pin assignments, polarities, or circuit gains without updating
 
 ---
 
-## 2. Stackup & JLCPCB 4-Layer Manufacturing Rules (15 A High-Current 24 V)
+## 2. Locked Mechanical Outline & Placement (`v1`)
+Never alter the board outline, mounting hole coordinates, or edge-connector positions without updating CAD (`cad/`):
+- **Board Outline (`Edge.Cuts`):** `90.0 × 65.0 mm` rectangle (`x = 100.0..190.0 mm`, `y = 100.0..165.0 mm`), `3.0 mm` corner radius (`4`-layer `1.6 mm` FR4).
+- **Mounting Holes (`H1`–`H4`, M3 `Ø 3.2 mm` NPTH, `Ø 6.1 mm` copper keepouts on `F.Cu`/`B.Cu`):**
+  - `H1`: `(104.5, 104.5)`, `H2`: `(185.5, 104.5)`, `H3`: `(104.5, 160.5)`, `H4`: `(185.5, 160.5)` (`81.0 × 56.0 mm` pitch, `4.5 mm` inset from edges).
+- **Connector Edges:**
+  - **Top edge (`y = 100`):** `J1` (`XT60PW-M`, 24 V IN), `F1` (`20 A` blade fuse), `J4` (`XT60PW-F`, 24 V HEATER OUT).
+  - **Left edge (`x = 100`):** `J2` (`JST-XH 4-pin`, Dwarf 6 RS-485 + `dwarf6Reset`).
+  - **Bottom edge (`y = 165`):** `J3` (`1×5` SWD), `J5` (`NTC_CH`), `J6` (`NTC_OUT`), `J7` (`NTC_RIB`), `J8` (`FAN0`, required).
+  - **Right edge (`x = 190`):** `J9` (`FAN1`, optional).
+
+---
+
+## 3. Stackup & JLCPCB 4-Layer Manufacturing Rules (15 A High-Current 24 V)
 - **Stackup:** 4-layer `1.6 mm` FR4 — `F.Cu` (`2 oz` recommended, or `1 oz` with dual-layer copper pours), `In1.Cu` (`0.5 oz`/`1 oz`), `In2.Cu` (`0.5 oz`/`1 oz`), `B.Cu` (`2 oz` / `1 oz`).
   - `In1.Cu`: Solid, uninterrupted `GND` plane.
   - `In2.Cu`: Partitioned power pours (`+24V_UNSW`, `+24V_RAIL`, `+5V`, `+3V3`) **only — zero signal routing**.
@@ -41,18 +54,18 @@ Never alter these pin assignments, polarities, or circuit gains without updating
   - Minimum signal track width: `≥ 0.15 mm` (6 mil).
   - Minimum via: `0.50 mm` pad / `0.30 mm` drill (`0.10 mm` annular ring — JLCPCB free `0.3 mm` tier); `0.80 / 0.40 mm` stitching vias on 24 V / GND high-current paths.
   - Hole-to-copper (different net): `≥ 0.22 mm`; copper-to-`Edge.Cuts`: `≥ 0.30 mm`.
-- **Single-Sided Economic PCBA:** Keep all SMD components on `F.Cu`; only high-current THT connectors (`J1` XT60, `J4` XT30/terminal block, `C20`/`C21` bulk caps, `F1` blade fuse holder, JST-XH headers) use THT pads.
+- **Single-Sided Economic PCBA:** Keep all SMD components on `F.Cu`; only high-current THT connectors (`J1` `XT60PW-M`, `J4` `XT60PW-F`, `C1`/`C20`/`C21` bulk caps, `F1` blade fuse holder, JST-XH headers) use THT pads.
 - **Assembly / BOM Hygiene:** Prefer JLCPCB Basic/Preferred parts; avoid `0402` passives on power/thermal nets (use `0603` / `0805` with symmetric thermal-relief traces to prevent tombstoning); verify TVS clamp voltage against downstream IC `Abs Max`.
 
 ---
 
-## 3. Analog & Noise Isolation
+## 4. Analog & Noise Isolation
 - Keep `Y1` (12 MHz crystal), `U4` (`TSC103`), `U5` (`LMV331`), and the three NTC dividers spatially separated from the `LMR51430` buck `SW` node and `Q3` 20 kHz heater switching node.
 - Keep `BAT54S` ESD clamps and `100 nF` NTC filter caps close to the MCU/connectors; keep `SM712` TVS adjacent to `J2` RS-485 pins.
 
 ---
 
-## 4. KiCad 10 + Freerouting 2.x Workflow
+## 5. KiCad 10 + Freerouting 2.x Workflow
 1. **Netclasses First:** Define `Default` (`0.15/0.15`), `Power_3V3`/`Ground` (`0.25/0.15`), `Power_5V` (`0.60/0.15`), `Diff_RS485` (`0.25/0.15`), `Kelvin_Sense` (`0.20/0.15`), `Power_24V_Fan` (`0.80/0.25`), and `Power_24V_Heater` (`polygon / ≥ 6.0 mm`, `0.30` clearance).
 2. **Pre-Route & Lock:** High-current 24 V polygons, Kelvin sense pair (`SHUNT_P`/`SHUNT_M`), buck `SW` polygon, 12 MHz HSE crystal, `RS485_A`/`RS485_B` differential pair, and `Q3` gate-drive loop (`UCC27511A` -> `Q3`).
 3. **Freerouting CLI:** Run with `--router.automatic_neckdown=false --router.autorouter.via_touching_pad=false` on signal nets only.
@@ -60,7 +73,7 @@ Never alter these pin assignments, polarities, or circuit gains without updating
 
 ---
 
-## 5. Mandatory Verification Gates (Run Before Finishing)
+## 6. Mandatory Verification Gates (Run Before Finishing)
 Never report a schematic or routed PCB "done" until the applicable gates pass with `0` errors:
 
 ### Gate 1 — Schematic ERC
@@ -78,5 +91,13 @@ kicad-cli pcb drc --schematic-parity --severity-error --severity-warning --exit-
 ### Gate 3 — Automated Regression Check (once PCB is laid out)
 Assert zero overlapping courtyards/bodies, intact `In1.Cu`/`In2.Cu` planes, zero via-in-pad, Kelvin sense integrity, and `≥ 6 mm` effective copper width on all 15 A heater paths.
 
-### Gate 4 — Fab & Visual Sanity
-- Export `bom/xlp-active-heater_v1_schematic.pdf`, `bom/xlp-active-heater_v1_bom.csv`, STEP, and top/bottom 3D PNG renders; inspect visually.
+### Gate 4 — 3D Models (`easyeda2kicad.exe`), Fab & Visual Sanity
+- **Missing 3D Models & LCSC Footprint/Pinout Verification (`easyeda2kicad.exe`):**
+  - Use `easyeda2kicad.exe` (installed via `pip install easyeda2kicad`) to download missing `.step` 3D models and verify LCSC part numbers, pinouts, and pad frames directly from EasyEDA/LCSC:
+    ```bash
+    easyeda2kicad.exe --symbol --footprint --3d --lcsc_id=C98732 --output=/tmp/part
+    ```
+  - Store downloaded project 3D models in `hardware/v1/3dmodels/` and reference them via `${KIPRJMOD}/3dmodels/<Model>.step` inside project-local footprints in `hardware/v1/xlp-active-heater.pretty/` (registered in `fp-lib-table`) so `lib_footprint_mismatch` stays `0`.
+  - **STEP Origin & Polarity Check:** EasyEDA `.step` files can have a different native origin from the `.wrl` / KiCad footprint — always verify `(offset ...)` and `(rotate ...)` against pad coordinates and inspect both Top and angled perspective 3D renders to confirm pins/pegs drop cleanly into pads and `+`/`-` keying matches the schematic!
+- **Board STEP, Fab & 3D Renders:**
+  - Export `bom/xlp-active-heater_v1_schematic.pdf`, `bom/xlp-active-heater_v1_bom.csv`, STEP (`kicad-cli pcb export step --subst-models --no-dnp`), and high-quality top/bottom 3D PNG renders (`bom/xlp-active-heater_v1_pcb_top.png` and `_bottom.png`); inspect both renders visually.

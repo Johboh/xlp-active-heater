@@ -57,5 +57,5 @@ Tracked exports:
 | `U7` | `UCC27511ADBVR` (SOT-23-6) | 4 A / 8 A fast gate driver for clean 20 kHz switching of `Q3`. |
 | `Q1`, `Q11`, `Q3` | `NCE60P50K` (2×), `BSC028N06LS3` | High-current 60 V low-Rds(on) power MOSFETs (TDSON-8). |
 | `R15` | `WSL25122L000FEA` (`2 mΩ 3 W 1%`) | 4-terminal Kelvin current shunt. |
-| `J1`, `J4`, `F1`, `C1`, `C20`, `C21` | `XT60PW-M`, `XT30PW-M`, Mini-blade fuse holder, 35 V bulk electrolytics | High-current 24 V / 15 A THT power interface & bulk storage. |
+| `J1`, `J4`, `F1`, `C1`, `C20`, `C21` | `XT60PW-M` (`C98732`), `XT60PW-F` (`C428722`), Mini-blade fuse holder, 35 V bulk electrolytics | High-current 24 V / 30 A THT power interface (male input / female output keying prevents swapping PSU and heater) & bulk storage. |
 | `J2`, `J3`, `J5`–`J9` | JST-XH (`2/4-pin`), `1×5` SWD header | Locking 2.50 mm headers for Dwarf 6 RS-485, 3× NTCs, and 2× 4-wire fans. |
