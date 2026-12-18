@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "xlp-active-heater")(type "KiCad")(uri "${KIPRJMOD}/xlp-active-heater.kicad_sym")(options "")(descr "Project-local custom symbols for XL+ Active Heater"))
+)

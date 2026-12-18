@@ -1,0 +1,69 @@
+# XL+ Active Heater (`xlp-active-heater`)
+
+Open-source custom **24 V DC Active Chamber Heater controller PCB** (plus planned duct/enclosure CAD and bootloader build guide) for the **Original Prusa XL / XL+**, designed to be 100% firmware-compatible with Prusa's official `htcontroller` puppy firmware (`Prusa-Firmware-Buddy`).
+
+Plug the board into the XL/XL+ **Dwarf 6** RS-485 bus slot, connect a dedicated 24 V PSU, a 24 V PTC heating element, three NTC thermistors, and a 4-wire 24 V PWM fan — stock XL/XL+ firmware automatically discovers the board, flashes `/system/res/puppies/fw-htcontroller.bin`, enables native PrusaSlicer / LCD chamber temperature control (`M141` / `M191`, up to 60 °C), and passes the built-in Active Heater selftest.
+
+> **Status:** Architecture, protocol reverse-engineering, and **PCB v1 schematic** (`hardware/v1/`, 5 hierarchical sheets in KiCad 10) are complete and pass KiCad 10 ERC (`0` errors, `0` warnings). Next milestones: PCB v1 layout & Freerouting, JLCPCB prototype order & bring-up, `Prusa-Bootloader-Puppy` (`hw_type=47`, `0x10`) build verification, and `build123d` heater duct / enclosure CAD.
+
+---
+
+## Architecture: Path A (Stock Prusa Firmware Clone, 24 V DC)
+
+Instead of running mains AC inside the printer enclosure or writing custom controller firmware, this board implements the exact hardware topology expected by Prusa's open-source `src/puppy/htcontroller` firmware:
+
+- **Physical Bus:** Connects to the unused **Dwarf 6** (`Dock::HTCONTROLLER = 6`) slot on the XL/XL+ half-duplex **RS-485 bus** (`230,400 baud, 8N1`) and `dwarf6Reset` (active-HIGH reset pulse from XLBuddy PCA9557 `P0`, inverted on-board to STM32 `NRST`).
+- **Two-Stage Protocol:**
+  1. **Puppy Bootloader (`0x10`, fixed address, non-dynamic):** Reports protocol `0x0302`, `hw_type = 47`, `bl_version >= 294`. XLBuddy verifies a salted SHA-256 digest against its embedded `fw-htcontroller.bin`, auto-flashes if needed, and starts the app.
+  2. **Modbus RTU (`0x20`):** XLBuddy polls 15 Input Registers (`Status` at `0x8000`, FC `0x04`) and writes 8 Holding Registers (`Control` at `0x9000`, FC `0x10`) every 250 ms with an incrementing `activity` dead-man counter.
+- **On-Board Safety Architecture (Hardware + Firmware):**
+  - **Dual series 24 V power switches:** High-side 24 V rail enable (`PB1`, `D_ENABLE`, gated in hardware by `~D_FAULT`) + low-side 20 kHz PWM MOSFET (`PB3`, `TIM1_CH2` with `BDTR` Lock Level 3 + `SYSCFG` lockup/ECC break).
+  - **High-side Kelvin current sense (`2 mΩ` shunt + `TSC103` ×100 = `0.2 V/A`):** Placed *between* the rail switch and heater/fan loads so the firmware runs a 4-state power-switch self-test at every boot, dynamically power-limits PTC cold inrush to **320 W**, and trips overcurrent in firmware at **15.0 A**.
+  - **Independent hardware overcurrent latch:** `LMV331` comparator (~15.13 A) -> cross-coupled `SN74LVC00A` NAND SR latch (`~D_FAULT` on `PA8`, pulsed reset `~D_RS_RESET` on `PA10`) physically cuts the 24 V rail independently of the MCU.
+  - **Three NTC thermistors:** Chamber air (`PA4`, 33 kΩ 0.1%, 100 kΩ B=4267 K `104NT-4-R025H42G`), heater outlet air (`PB2`, 33 kΩ 0.1%, 100 kΩ B=3950 K), and heater ribs (`PA5`, 4.7 kΩ 0.1%, 100 kΩ B=3950 K).
+  - **Monitored 4-wire 24 V element fan (`Fan 0`):** Per-fan high-side 24 V power switch (`PD8`), inverting 25 kHz PWM driver (`PC6`), and open-collector tachometer (`PC2`, must read `>= 300 RPM` while heating and `1000–10000 RPM` at 100% during selftest). Plus optional `Fan 1` (`PD9`/`PC7`/`PC1`).
+
+---
+
+## 24 V PTC Heating Element & PSU Sourcing (Sweden / EU)
+
+### What the Stock Firmware Requires from the Heater Element
+Because `fw-htcontroller.bin` runs a strict startup switch self-test and closed-loop 320 W power limiter:
+- **Voltage:** **24 V DC** (dedicated external PSU — do **not** pull 13–15 A from the XLBuddy Dwarf 6 harness).
+- **Startup Self-Test Window (at 25% duty):** Must draw **0.5 A – 10.0 A** average (`~0.6 Ω – 12 Ω` cold resistance) and `< 15.0 A` peak.
+- **Power Rating:** **200 W – 350 W @ 24 V** (a 300–350 W PTC element — or **2× 150–200 W elements in parallel** — lets the firmware's `HeaterLimiter` smoothly regulate right up to its full **320 W** budget; a 200 W element also passes every check cleanly, just heats slightly slower).
+- **Element Style:** **Insulated corrugated-fin aluminum PTC air heater** (ceramic PTC stones electrically insulated from the aluminum fins via polyimide/ceramic film so the fins are safe against chassis ground).
+- **Element Fan (`Fan 0`):** Most cheap PTC heater assemblies ship with a 2-wire fan. You **must** use a **4-wire 24 V PWM + Tachometer fan** (2 pulses/rev, `1000–10000 RPM` at full speed, rated ≥ 70 °C ambient, e.g. 60×25 mm or 80×25 mm Sunon MagLev / Delta / GDSTIME 24 V 4-pin).
+
+### Recommended Sources Shipping to Sweden (No Surprise Customs)
+
+| Component | Recommended Option | Approx. Price (SEK) | Where to Buy (Sweden / EU) | Notes |
+|---|---|---|---|---|
+| **24 V 200 W PTC Heater Module** | `PTC-24V-200W` (insulated corrugated PTC + housing) | ~200–300 kr | **HTA3D** (Spain, EU VAT incl., ships to SE) | Ready-made 3D-printer chamber PTC; swap the included 2-wire fan for a 4-wire 24 V PWM+tach fan. Buy **2× in parallel** for full 320 W budget. |
+| **24 V 300 W / 350 W Corrugated PTC Element** | Insulated aluminum corrugated PTC air heater (`24V 300W`, ~120×50×26 mm or 140×32×26 mm) | ~110–200 kr | **AliExpress (Choice / IOSS VAT included)** | Widely stocked off-the-shelf; verify listing states **24 V DC** and **insulated surface** (*"insulated"* / *"surface not charged"*). |
+| **24 V 350 W Dedicated PSU** | **Mean Well LRS-350-24** (24 V, 14.6 A) or **UHP-350-24** (fanless) | ~350–550 kr | **Electrokit**, **TME.eu**, **Elfa Distrelec**, **Mouser SE**, **Amazon.se** | Keep 24 V heater rail isolated from the printer's logic PSU; wire with 14 AWG / 2.5 mm² silicone wire. |
+| **4-Wire 24 V PWM+Tach Fan** | Sunon `MF60252V1-1000U-G99` (60×25) or `MF80252V1-1000U-G99` (80×25) or Noctua `NF-A6x25 24V PWM` | ~100–250 kr | **TME.eu**, **Elfa Distrelec**, **Mouser SE**, **Amazon.se**, **Inet / Komplett** | Verify 4-wire (PWM + open-collector Tach, 2 PPR) and 24 V rating. |
+| **NTC Thermistors (3×)** | Chamber: Semitec `104NT-4-R025H42G` (100 kΩ B=4267 K)<br>Outlet & Ribs (2×): 100 kΩ B=3950 K (≥ 150 °C glass/ring/cartridge) | ~30–80 kr each | **3DJake.se**, **3DPrima.com**, **Electrokit**, **Mouser SE** | Must match `config.hpp` Beta values (`4267 K` chamber, `3950 K` outlet & ribs) for accurate temperature reporting. |
+| **Physical Thermal Safety Backstop** | 85 °C or 95 °C normally-closed bimetal thermostat (Klixon `KSD9700` / `KSD301`, 16 A) or 110 °C thermal fuse | ~25–50 kr | **Electrokit**, **TME.eu**, **Elfa Distrelec** | Wire directly in series with the PTC element on the aluminum frame as an ultimate non-electronic thermal cutoff. |
+
+> **Tip on Nordic/Swedish distributors (Electrokit, Elfa Distrelec, TME, Farnell SE):** Industrial distributors stock 24 V PSUs, 4-wire fans, thermistors, and thermal fuses locally, but off-the-shelf high-wattage **24 V** PTC air elements (300–350 W) are rare in industrial catalogs (which mostly stock 230 V AC STEGO/DBK heaters). Sourcing the raw insulated 24 V PTC element from **HTA3D (EU)** or **AliExpress (IOSS)** and all safety/power/fan components from Swedish/EU distributors is the most cost-effective and reliable combination.
+
+---
+
+## What's in this Repository
+
+| Directory | Contents |
+|---|---|
+| [`hardware/`](hardware/README.md) | KiCad 10 project ([`v1/`](hardware/v1/)): 5-sheet hierarchical schematic (`STM32G070RBT6`, `THVD1450D`, `TSC103`, `LMV331`, `SN74LVC00A`, `UCC27511A`, `LMR51430`, `AP2112K-3.3`), custom symbol library, [`component_review.md`](hardware/v1/component_review.md), reproducible schematic generator, PDF & BOM. |
+| [`firmware/`](firmware/README.md) | Build & SWD flashing guide for `Prusa-Bootloader-Puppy` (`hw_type = 47`, fixed address `0x10`) and verification against stock `Prusa-Firmware-Buddy`. |
+| [`cad/`](cad/README.md) | Planned `build123d` parametric CAD for the PTC heater housing, 4-wire fan duct, NTC mounting, and PCB enclosure. |
+| [`.agents/rules/`](.agents/rules/) | Engineering & verification rules for PCB design ([`pcb_design.md`](.agents/rules/pcb_design.md)) and CAD ([`cad.md`](.agents/rules/cad.md)). |
+
+---
+
+## License & Attribution
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [`LICENSE`](LICENSE) — matching the license of Prusa Research's [`Prusa-Firmware-Buddy`](https://github.com/prusa3d/Prusa-Firmware-Buddy) and [`Prusa-Bootloader-Puppy`](https://github.com/prusa3d/Prusa-Bootloader-Puppy).
+
+- Hardware pinouts, protocol definitions, and safety parameters are derived from the GPLv3-licensed `src/puppy/htcontroller` firmware and host driver in `Prusa-Firmware-Buddy`.
+- *Original Prusa XL®* and *Prusa XL+* are trademarks of Prusa Research a.s. This is an independent community DIY project and is not affiliated with or endorsed by Prusa Research.
