@@ -28,9 +28,9 @@ Tracked exports:
   - `U6A` output (`FAULT_ACTIVE`, HIGH when latched) directly drives the red fault LED `D6` via `R26` (`1 kΩ`).
 
 ### Power Switching Stages & Losses (at 15 A)
-- **High-Side Rail Enable (`Q1` + `Q11`, 2× parallel `SP60P08GNK`, `C49257262`, -60 V / 75 A / ~8 mΩ P-FETs):**
+- **High-Side Rail Enable (`Q1` + `Q11`, 2× parallel `XRS100P06F`, `C42457124`, -60 V / 100 A / 5.5 mΩ P-FETs):**
   - Driven via `Q2` (`2N7002`) + `10 kΩ / 10 kΩ` divider + `BZT52C12` 12 V Zener clamp (`D3`, `C173429`, `Vgs = -12 V`).
-  - Conduction loss at 15 A (7.5 A per FET): $7.5^2 \times 0.008 \approx 0.45\text{ W}$ each (no heatsink needed on dual-layer stitched copper pours).
+  - Conduction loss at 15 A (7.5 A per FET): $7.5^2 \times 0.0055 \approx 0.31\text{ W}$ each (no heatsink needed on dual-layer stitched copper pours).
 - **Low-Side 20 kHz Heater PWM (`U7` `UCC27511ADBVR` `C2676982` + `Q3` `BSC016N06NS` `C454269`, 60 V / 1.6 mΩ N-FET):**
   - Split `OUTH` (`10 Ω` `R28`) / `OUTL` (`4.7 Ω` `R29`, `C23164`) from `+5.1 V` (`UCC27511A` UVLO max 4.5 V).
   - Conduction loss at 15 A: $15^2 \times 0.0016 \approx 0.36\text{ W}$; switching loss at 20 kHz: $\approx 0.11\text{ W}$; total $< 0.5\text{ W}$.
@@ -57,7 +57,7 @@ Tracked exports:
 | `U5`, `U6` | `LMV331IDBVR` (`C34731`), `SN74LVC00APWR-TP` (`C55190919`) | Extended | Hardware 15.13 A overcurrent comparator & cross-coupled NAND SR latch + rail enable AND gate. |
 | `U1`, `L1`, `U8` | `LMR51430XFDDCR` (`C5219260`), `SWPA4030S6R8MT` (`C62684`), `AP2112K-3.3TRG1` (`C51118`) | Extended | Proven high-efficiency 24 V -> 5.1 V -> 3.3 V (±1.5%) power chain. |
 | `U7` | `UCC27511ADBVR` (`C2676982`, SOT-23-6) | Extended | 4 A / 8 A fast gate driver for clean 20 kHz switching of `Q3`. |
-| `Q1`, `Q11`, `Q3` | `SP60P08GNK` (`C49257262`, 2×), `BSC016N06NS` (`C454269`) | Extended | High-current 60 V ultra-low-$R_{\text{DS(on)}}$ power MOSFETs (TDSON-8). |
+| `Q1`, `Q11`, `Q3` | `XRS100P06F` (`C42457124`, 2×), `BSC016N06NS` (`C454269`) | Extended | High-current 60 V ultra-low-$R_{\text{DS(on)}}$ power MOSFETs (TDSON-8). |
 | `D4`, `D7`, `SW1`, `SW2` | `SS56-SMC` (`C2848695`), `SM712` (`C521963`), `B3U-1000P` (`C231329`) | Extended | 60 V 5 A SMC flyback Schottky, RS-485 TVS clamp, and 3×2.5 mm `BOOT0`/`RESET` switches. |
 | `J1`, `J4`, `F1`, `C1`, `C20`, `C21` | `XT60PW-M` (`C98732`), `XT60PW-F` (`C428722`), Keystone `3568` (`C5249699`), 3× `470 µF 35 V` (`C88732`) | THT | High-current 24 V / 30 A power interface (male input / female output keying prevents swapping PSU and heater) & unified bulk storage. |
 | `J2`, `J3`, `J5`–`J9` | `B4B-XH-A` (`C144395`), `B2B-XH-A` (`C158012`), `1×5` SWD header (`C492404`) | THT | Locking 2.50 mm headers for Dwarf 6 RS-485, 3× NTCs, 2× 4-wire fans, and SWD. |

@@ -11058,7 +11058,7 @@
 				)
 			)
 		)
-		(property "Value" "SP60P08GNK"
+		(property "Value" "XRS100P06F"
 			(at 0 3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11120,7 +11120,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C49257262"
+		(property "LCSC" "C42457124"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11132,7 +11132,7 @@
 				)
 			)
 		)
-		(property "MPN" "SP60P08GNK"
+		(property "MPN" "XRS100P06F"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22842,7 +22842,7 @@
 				)
 			)
 		)
-		(property "Value" "GREEN_3V3"
+		(property "Value" "WHITE_3V3"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22912,7 +22912,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C72043"
+		(property "LCSC" "C2290"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22924,7 +22924,7 @@
 				)
 			)
 		)
-		(property "MPN" "19-217/GHC-YR1S2/3T"
+		(property "MPN" "KT-0603W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40734,7 +40734,7 @@
 				)
 			)
 		)
-		(property "Value" "SP60P08GNK"
+		(property "Value" "XRS100P06F"
 			(at 0 3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40796,7 +40796,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C49257262"
+		(property "LCSC" "C42457124"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40808,7 +40808,7 @@
 				)
 			)
 		)
-		(property "MPN" "SP60P08GNK"
+		(property "MPN" "XRS100P06F"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

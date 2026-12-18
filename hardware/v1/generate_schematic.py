@@ -1237,9 +1237,9 @@ def build_mcu() -> str:
     s.add_sym("R13", "Device:R", 373.38, 198.12, "2k",
               footprint="Resistor_SMD:R_0603_1608Metric",
               lcsc="C22975", mpn="0603WAF2001T5E", jlc_type="Basic")
-    s.add_sym("D5", "Device:LED", 373.38, 215.9, "GREEN_3V3",
+    s.add_sym("D5", "Device:LED", 373.38, 215.9, "WHITE_3V3",
               footprint="LED_SMD:LED_0603_1608Metric", rot=90,
-              lcsc="C72043", mpn="19-217/GHC-YR1S2/3T", jlc_type="Basic")
+              lcsc="C2290", mpn="KT-0603W", jlc_type="Basic")
     # LED rot=90: pin 2 (A) at y-3.81, pin 1 (K) at y+3.81
     s.stub_pwr(s.pin("R13", "1"), "+3V3", dy=-2.54)
     s.wire(s.pin("R13", "2"), s.pin("D5", "2"))
@@ -1269,13 +1269,13 @@ def build_heater_power_safety() -> str:
     # With rot=90: rx=-py, ry=px -> S=(+5.08, +2.54)->sch(x+5.08, y-2.54), D=(-5.08,+2.54)->sch(x-5.08,y-2.54), G=(0,-5.08)->sch(x,y+5.08)
     # With rot=270: rx=py, ry=-px -> S=(-5.08,-2.54)->sch(x-5.08, y+2.54), D=(+5.08,-2.54)->sch(x+5.08, y+2.54), G=(0,5.08)->sch(x, y-5.08)
     # With rot=90, mirror='y' (negates x before rot): S=(-5.08, -2.54)->sch(x-5.08, y+2.54)? Let's use rot=270 (Source LEFT, Drain RIGHT, Gate TOP) — super clean!
-    s.add_sym("Q1", "Transistor_FET:AON6411", 68.58, 48.26, "SP60P08GNK",
+    s.add_sym("Q1", "Transistor_FET:AON6411", 68.58, 48.26, "XRS100P06F",
               footprint="Package_TO_SOT_SMD:TDSON-8-1", rot=270,
-              lcsc="C49257262", mpn="SP60P08GNK", jlc_type="Extended",
+              lcsc="C42457124", mpn="XRS100P06F", jlc_type="Extended",
               ref_offset=(0.0, 7.62), val_offset=(0.0, 10.16))
-    s.add_sym("Q11", "Transistor_FET:AON6411", 68.58, 76.2, "SP60P08GNK",
+    s.add_sym("Q11", "Transistor_FET:AON6411", 68.58, 76.2, "XRS100P06F",
               footprint="Package_TO_SOT_SMD:TDSON-8-1", rot=270,
-              lcsc="C49257262", mpn="SP60P08GNK", jlc_type="Extended",
+              lcsc="C42457124", mpn="XRS100P06F", jlc_type="Extended",
               ref_offset=(0.0, 7.62), val_offset=(0.0, 10.16))
 
     # Gate drive: R16 (10k G-S), D3 (BZT52C12 12V Zener G-S), R17 (10k pulldown), Q2 (2N7002), R18 (100k gate pulldown)

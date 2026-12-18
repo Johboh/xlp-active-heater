@@ -61,13 +61,13 @@ JLC_FRAME: dict[str, tuple[float, float, float]] = {
     "C55190919": (270.0, 0.0, 0.0),   # U6  SN74LVC00APWR-TP (TSSOP-14)
     "C2676982":  (270.0, 0.0, 0.0),   # U7  UCC27511ADBVR (SOT-23-6; U1 C5219260 is +0 deg)
     "C51118":    (270.0, 0.0, 0.0),   # U8  AP2112K-3.3TRG1 (SOT-23-5)
-    "C49257262": (270.0, 0.0, 0.0),   # Q1, Q11  SP60P08GNK (TDSON-8-1)
+    "C42457124": (270.0, 0.0, 0.0),   # Q1, Q11  XRS100P06F (TDSON-8-1)
     "C454269":   (270.0, 0.0, 0.0),   # Q3  BSC016N06NS (TDSON-8-1)
     "C8545":     (180.0, 0.0, 0.0),   # Q2, Q4, Q6, Q7, Q9, Q10  2N7002 (SOT-23)
     "C28646263": (180.0, 0.0, 0.0),   # Q5, Q8  HL2309 (SOT-23)
     "C37704":    (180.0, 0.0, 0.0),   # D8-D10, D12, D14  BAT54S (SOT-23)
     "C521963":   (180.0, 0.0, 0.0),   # D7  SM712 (SOT-23)
-    "C2286":     (180.0, 0.0, 0.0),   # D6  KT-0603R Red LED (0603; D5 C72043 is +0 deg)
+    # Note: 0603 LEDs D5 (C2290 KT-0603W) and D6 (C2286 KT-0603R) are +0 deg in JLCPCB's 3D viewer!
 }
 
 
@@ -272,9 +272,9 @@ model still disagrees:
   * F1 (Keystone 3568 mini-blade fuse holder): horizontal along top edge.
   * C1, C20, C21 (470 uF 35 V radial): '+' stripe/square pad must match positive (+24V) side!
 - ICs / MOSFETs / crystal: {', '.join(ic)}
-  * Check pin-1 dots on U1-U8 and Q1, Q11 (SP60P08GNK), Q3 (BSC016N06NS).
+  * Check pin-1 dots on U1-U8 and Q1, Q11 (XRS100P06F), Q3 (BSC016N06NS).
 - Diodes and LEDs: cathode bars on D1 (bidirectional TVS), D2 (SS34), D3 (BZT52C12), D4 (SS56-SMC),
-  D5 (Green +3V3 LED, +0 deg), D6 (Red OC Fault LED, +180 deg in CPL!), D7 (SM712), D8-D14.
+  D5 (White +3V3 LED, C2290, +0 deg), D6 (Red OC Fault LED, C2286, +0 deg), D7 (SM712), D8-D14.
 """
 open(f"{FAB}/README_JLCPCB_ORDER.txt", "w", encoding="utf-8", newline="\n").write(txt)
 print(f"fab: {len(files)} gerber/drill files, {len(lines)} BOM lines / {len(smd)} SMD + {len(tht)} THT parts, Global {[fp.GetReference() for fp in global_parts]}, DNP {[fp.GetReference() for fp in dnp]}")
