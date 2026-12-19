@@ -50,6 +50,7 @@ JLC_FRAME: dict[str, tuple[float, float, float]] = {
     "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical": (0.0, 3.75, 0.0),          # J2, J8, J9  C144395
     "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical": (0.0, 1.25, 0.0),          # J5, J6, J7  C158012
     "PinHeader_1x05_P2.54mm_Vertical": (270.0, 0.0, 5.08),              # J3  C492404
+    "PinHeader_1x03_P2.54mm_Vertical": (270.0, 0.0, 2.54),              # JP2, JP3  C2937625 (PZ254V-11-03P)
     "CP_Radial_D10.0mm_P5.00mm": (0.0, 2.50, 0.0),                      # C1, C20, C21  C88732
     "SW_TS-1187A_5.1x5.1mm": (0.0, 0.0, -0.025),                        # SW1, SW2  C318884 (Basic)
     # Note: F1 Littelfuse 178.6764.0001 (C142933), R15 PEWF2512 (C5350674), U1 TPS5430DDAR (C9864) share exact (0,0) 0 deg frame with EasyEDA!
@@ -270,8 +271,9 @@ model still disagrees:
   * R15 (PEWF2512F2L00Q9 2 mOhm 5 W shunt, C5350674): horizontal across 4-pad Kelvin footprint, 0 deg.
   * C1, C20, C21 (470 uF 35 V radial): '+' stripe/square pad must match positive (+24V) side!
 - ICs / MOSFETs / crystal: {', '.join(ic)}
-  * Check pin-1 dots on U1-U8 (U4 CSA230PASOT235 SOT-23-5 rot=90 -> pin 1 bottom-left) and Q1, Q11 (XRS100P06F), Q3 (BSC016N06NS).
-- Diodes and LEDs: cathode bars on D1 (bidirectional TVS), D2 (SS34), D3 (BZT52C12), D4 (SS56-SMC),
+  * Check pin-1 dots on U1-U9 (U1/U9 TPS5430DDAR, U4 CSA230PASOT235 SOT-23-5 rot=90 -> pin 1 bottom-left) and Q1, Q11 (XRS100P06F), Q3 (BSC016N06NS).
+- Fan voltage jumpers: JP2 (Fan 0) and JP3 (Fan 1), 1x3 2.54 mm headers — Pin 1 (left, square pad) = 24V, Pin 2 (mid) = COM, Pin 3 (right) = 12V.
+- Diodes and LEDs: cathode bars on D1 (bidirectional TVS), D2/D15/D16 (SS34), D3 (BZT52C12), D4 (SS56-SMC),
   D5 (White +3V3 LED, C2290, +0 deg), D6 (Red OC Fault LED, C2286, +0 deg), D7 (SM712), D8-D14.
 """
 open(f"{FAB}/README_JLCPCB_ORDER.txt", "w", encoding="utf-8", newline="\n").write(txt)

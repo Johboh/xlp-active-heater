@@ -8,3 +8,4 @@ fp-info-cache
 
 # Generated JLCPCB manufacturing outputs (hardware/v1/export_fab.py)
 hardware/v1/fab/
+erc_report.rpt

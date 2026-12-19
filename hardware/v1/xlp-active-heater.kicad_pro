@@ -714,11 +714,23 @@
       },
       {
         "netclass": "Buck_SW",
-        "pattern": "Net-(U1-SW)"
+        "pattern": "Net-(D15-K)"
+      },
+      {
+        "netclass": "Buck_SW",
+        "pattern": "Net-(D16-K)"
       },
       {
         "netclass": "Power_24V_Fan",
-        "pattern": "*+24V_FAN*"
+        "pattern": "*+12V_FAN*"
+      },
+      {
+        "netclass": "Power_24V_Fan",
+        "pattern": "*FAN*_VBUS*"
+      },
+      {
+        "netclass": "Power_24V_Fan",
+        "pattern": "*FAN*_VOUT*"
       },
       {
         "netclass": "Power_24V_Fan",

@@ -4,7 +4,7 @@ Custom 4-layer (`1.6 mm`, `90 × 65 mm`, `3 mm` corner radius, 4× M3 mounting h
 
 ## Revisions
 
-- **[`v1/`](v1/):** Routed `90 × 65 mm` 4-layer prototype revision (5 hierarchical sheets, KiCad 10 ERC `0` violations; 136 footprints on `F.Cu` with dual-layer stitched 15 A heater polygons, solid `In1.Cu` `GND` + 4-partition `In2.Cu` power planes, Freerouting 2.6.0 routed, KiCad 10 DRC `0` errors / `0` warnings / `0` unconnected / `0` schematic parity issues, Gate 3 regression `0` failures).
+- **[`v1/`](v1/):** Routed `90 × 65 mm` 4-layer prototype revision (5 hierarchical sheets, KiCad 10 ERC `0` violations; 148 footprints on `F.Cu` with dual-layer stitched 15 A heater polygons, solid `In1.Cu` `GND` + 4-partition `In2.Cu` power planes, on-board 12.2 V fan buck `U9` + `JP2`/`JP3` 12 V/24 V fan voltage jumpers, Freerouting 2.6.0 routed, KiCad 10 DRC `0` errors / `0` warnings / `0` unconnected / `0` schematic parity issues, Gate 3 regression `0` failures).
   - Schematic PDF: [`v1/bom/xlp-active-heater_v1_schematic.pdf`](v1/bom/xlp-active-heater_v1_schematic.pdf)
   - BOM & STEP: [`v1/bom/xlp-active-heater_v1_bom.csv`](v1/bom/xlp-active-heater_v1_bom.csv), [`v1/bom/xlp-active-heater_v1.step`](v1/bom/xlp-active-heater_v1.step)
   - Component & circuit review: [`v1/component_review.md`](v1/component_review.md)
@@ -27,7 +27,7 @@ Custom 4-layer (`1.6 mm`, `90 × 65 mm`, `3 mm` corner radius, 4× M3 mounting h
 | **Current Sense & HW OC Latch** | `2 mΩ` 5 W Kelvin shunt (`R15`, `PEWF2512F2L00Q9`) + `CSA230PASOT235` (`U4`, 76 V ×100) + `LM393` (`U5`, Basic) + `SN74LVC00A` (`U6`) | `0.200 V/A` -> `1 kΩ / 470 nF` RC filter to `PB0`; HW comparator trips at `~15.13 A` -> NAND SR latch (`PA8`/`PA10`) |
 | **20 kHz Heater PWM Stage** | `UCC27511ADBV` (`U7`, 4A/8A) + `BSC016N06NS` (`Q3`, 60 V / 1.6 mΩ N-FET) + `SS56C` (`D4`, Preferred) | Driven by `PB3 (TIM1_CH2)` at 20 kHz, 320 W firmware power budget, `XT60PW-F` female 30 A heater output (`J4`, keyed against `J1` male input) |
 | **3× NTC Thermistor Inputs** | `J5` (`PA4`), `J6` (`PB2`), `J7` (`PA5`) + `BAT54S` ESD clamps | Pull-ups to `+3V3`: `33 kΩ 0.1%` (chamber & outlet), `4.7 kΩ 0.1%` (ribs); `100 nF` filters |
-| **2× 4-Wire 24 V PWM Fans** | `J8` (Fan 0, required), `J9` (Fan 1, optional), `HL2309` (`Q5`/`Q8`) + `2N7002` (`Q6`/`Q7`/`Q9`/`Q10`) | Per-fan 24 V supply switch (`PD8`/`PD9`), inverting 25 kHz 5 V PWM (`PC6`/`PC7`), external `10 kΩ` tach pull-up to `+3V3` (`PC2`/`PC1`) |
+| **2× 4-Wire 12 V / 24 V PWM Fans** | `U9` (`TPS5430DDAR` 12.21 V Basic buck), `JP2`/`JP3` (`1×3` VSEL), `J8` (Fan 0, required), `J9` (Fan 1, optional), `HL2309` (`Q5`/`Q8`) + `2N7002` (`Q6`/`Q7`/`Q9`/`Q10`) | Independent 12 V/24 V jumper selection per fan (`1–2 = 24 V`, `2–3 = 12 V`), per-fan high-side power switch (`PD8`/`PD9`), inverting 25 kHz 5 V PWM (`PC6`/`PC7`), external `10 kΩ` tach pull-up to `+3V3` (`PC2`/`PC1`) |
 
 ## Exact STM32G070RBT6 Pin Mapping (`htcontroller.ioc`)
 

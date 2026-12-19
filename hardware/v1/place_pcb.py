@@ -320,7 +320,7 @@ PLACEMENT.update({
     "U1":  (121.6, 124.7, 0),     # TPS5430DDAR SOIC-8-EP x=[117.9,125.3], y=[121.95,127.45]
     "C6":  (121.6, 120.8, 0),     # 100nF BOOT cap right above U1 (Pin 1 BOOT <-> Pin 8 PH)
     "D15": (119.5, 130.2, 180),   # SS34 SMA catch diode right under U1 (K on right facing L1.1!)
-    "L1":  (127.8, 129.8, 0),     # 4030 x=[125.5,130.1], y=[127.5,132.1]
+    "L1":  (128.4, 130.3, 0),     # FNR5040S 15uH (x=[125.6,131.2], y=[127.5,133.1])
     "C7":  (113.5, 129.8, 0),     # 0805 x=[111.8,115.2], y=[128.8,130.8]
     "C8":  (109.5, 129.8, 0),     # 0805
     "C9":  (105.5, 129.8, 0),     # 0603
@@ -331,7 +331,7 @@ PLACEMENT.update({
     "C13": (113.5, 136.0, 0),     # 22uF 0805 LDO OUT
     "C14": (117.5, 135.5, 0),     # 100nF LDO OUT
 
-    # Middle-Center: CSA230 (SOT-23-5 rot=90 right below R15 shunt!) + LM393 (SOIC-8 Basic) + SN74LVC00A
+    # Middle-Center: CSA230 + LM393 + SN74LVC00A
     "U4":  (152.5, 128.0, 90),    # CSA230PASOT235 SOT-23-5 rot=90 (pins 5=RS+, 4=RS- face UP toward R15!)
     "C23": (147.5, 129.5, 0),
     "R21": (147.5, 131.8, 0),
@@ -343,13 +343,13 @@ PLACEMENT.update({
     "R23": (159.5, 128.2, 0),
     "R24": (159.5, 126.0, 0),
     "C26": (163.5, 126.0, 0),
-    "R25": (164.0, 136.6, 0),
-    "U6":  (154.0, 138.0, 0),     # TSSOP-14 x=[150.1,157.9], y=[135.2,140.8]
-    "C28": (160.5, 138.0, 0),
-    "R19": (160.5, 140.5, 0),
-    "R20": (147.5, 138.0, 0),
-    "R26": (147.5, 140.5, 0),
-    "D6":  (147.5, 142.8, 0),
+    "R25": (163.5, 136.3, 0),
+    "U6":  (152.0, 137.4, 0),     # TSSOP-14 x=[148.1,155.9], y=[134.6,140.2]
+    "C28": (158.5, 137.2, 0),
+    "R19": (158.5, 139.4, 0),
+    "R20": (146.2, 137.4, 0),
+    "R26": (146.2, 139.8, 0),
+    "D6":  (146.2, 142.2, 0),
 
     # Lower-Center MCU & Crystal
     "U2":  (135.5, 145.5, 0),     # LQFP-64 x=[128.8,142.2], y=[138.8,152.2]
@@ -358,54 +358,69 @@ PLACEMENT.update({
     "C11": (140.0, 134.5, 0),
     "C17": (143.5, 135.0, 0),
     "C18": (125.0, 145.5, 0),
-    "C19": (145.0, 146.0, 0),
-    "C35": (145.0, 148.5, 0),
+    "C19": (144.8, 146.0, 0),
+    "C35": (144.8, 148.5, 0),
     "R10": (125.0, 148.0, 0),
     "C16": (125.0, 150.5, 0),
     "R11": (125.0, 153.0, 0),
     "R12": (125.0, 155.2, 0),
-    "R13": (149.0, 146.0, 0),
-    "D5":  (149.0, 148.5, 0),
+    "R13": (148.0, 145.8, 0),
+    "D5":  (148.0, 148.2, 0),
 
-    # Fan 0 & Fan 1 drivers (x=166..180, y=134..155) + J9 along right edge (x=185.2, y=144.0 rot=90)
-    # J9 JST-XH B4B rot=90 -> crtyd x=[-3.9,2.9], y=[-10.5,3.0] -> at (185.5, 147.0): x=[181.6,188.4], y=[136.5,150.0]
-    "J9":  (185.5, 147.0, 90),
-    # J8 JST-XH B4B at bottom edge (168.5, 160.2 rot=0 -> x=[165.5,179.0], y=[157.3,164.1])
-    "J8":  (168.5, 160.2, 0),
+    # 12V Fan Buck (TPS5430DDAR Basic + FNR5040S 15uH + SS34 + 1206 50V caps)
+    "U9":  (157.8, 145.2, 0),     # TPS5430DDAR SOIC-8-EP x=[154.1,161.5], y=[142.45,147.95]
+    "C39": (158.8, 141.4, 0),     # 100nF BOOT cap right above U9 (Pin 1 BOOT <-> Pin 8 PH)
+    "C37": (164.0, 139.2, 0),     # 10uF 50V 1206 IN cap (+24V_RAIL) x=[161.7,166.3], y=[138.0,140.4]
+    "C38": (168.5, 139.2, 0),     # 100nF 50V IN cap
+    "L2":  (165.4, 145.1, 0),     # FNR5040S 15uH x=[162.6,168.2], y=[142.3,147.9]
+    "D16": (157.8, 150.2, 180),   # SS34 SMA catch diode right under U9 (K on right facing L2.1!) x=[154.3,161.3], y=[148.4,152.0]
+    "C40": (170.2, 145.1, 90),    # 10uF 50V 1206 OUT cap (+12V_FAN) x=[169.0,171.4], y=[142.8,147.4]
+    "C41": (173.0, 145.1, 90),    # 10uF 50V 1206 OUT cap (+12V_FAN) x=[171.8,174.2], y=[142.8,147.4]
+    "C42": (171.6, 148.35, 0),    # 100nF 50V OUT cap
+    "R50": (152.0, 144.2, 0),     # 27k 1% FB top (next to U9.4 VSENSE)
+    "R51": (152.0, 146.4, 0),     # 3.0k 1% FB bot
 
-    # Fan 0 circuitry (x=154..174, y=143..155)
-    "Q5":  (155.0, 145.0, 0),
-    "R34": (159.5, 143.5, 0),
-    "R35": (159.5, 145.8, 0),
-    "Q7":  (164.5, 145.0, 0),
-    "R36": (164.5, 148.5, 0),
-    "D11": (156.5, 149.5, 0),     # SMA x=[153.0,160.0], y=[147.7,151.3]
-    "Q6":  (170.0, 145.0, 0),
-    "R37": (170.0, 148.5, 0),
-    "R38": (170.0, 150.8, 0),
-    "R39": (170.0, 153.0, 0),
-    "R40": (165.0, 151.0, 0),
-    "R41": (165.0, 153.2, 0),
-    "C34": (165.0, 155.4, 0),
-    "D12": (170.0, 140.0, 0),
+    # Fan Voltage Select Jumpers (1x3 2.54mm THT, rot=90 -> Pin1=24V left, Pin2=COM mid, Pin3=12V right)
+    "JP3": (181.5, 152.0, 90),    # Fan 1 VSEL: x=[179.7,188.4], y=[150.2,153.8] (right below J9!)
+    "JP2": (172.0, 154.6, 90),    # Fan 0 VSEL: x=[170.2,178.9], y=[152.8,156.4] (right above J8, clear of H4!)
 
-    # Fan 1 circuitry (x=174..181, y=132..156)
-    "Q8":  (177.5, 134.5, 0),
-    "R42": (182.5, 133.5, 0),
-    "R43": (186.5, 133.5, 0),
-    "Q10": (177.5, 139.0, 0),
-    "R44": (177.5, 142.5, 0),
-    "D13": (178.0, 146.5, 0),     # SMA x=[174.5,181.5], y=[144.7,148.3]
-    "Q9":  (177.5, 151.0, 0),
-    "R45": (177.5, 154.5, 0),
-    "R46": (182.5, 151.8, 0),
-    "R47": (186.5, 151.8, 0),
-    "R48": (182.5, 154.0, 0),
-    "R49": (186.5, 154.0, 0),
-    "C36": (174.0, 154.5, 0),     # cleanly clear of H4
-    "D14": (170.0, 135.5, 0),     # BAT54S Tach ESD cleanly above D12
+    # Locked Fan headers: J9 along right edge, J8 along bottom edge
+    "J9":  (185.5, 147.0, 90),    # x=[181.6,188.4], y=[136.5,150.0]
+    "J8":  (168.5, 160.2, 0),     # x=[165.5,179.0], y=[157.3,164.1]
 
-    # Adjust J7/D10/R33/C33 so zero overlap with Fan 0 D11/Q5
+    # Fan 0 circuitry (around J8 & JP2)
+    "Q5":  (177.2, 150.4, 0),     # HL2309 P-FET (right next to JP2 & D11!)
+    "R34": (171.6, 150.1, 0),
+    "R35": (171.6, 151.85, 0),
+    "Q7":  (167.8, 154.6, 0),     # 2N7002 enable driver x=[165.8,169.8], y=[152.9,156.3]
+    "R36": (159.5, 153.0, 0),
+    "D11": (166.0, 150.2, 0),     # SS14 SMA x=[162.5,169.5], y=[148.4,152.0]
+    "Q6":  (163.2, 154.6, 0),     # 2N7002 PWM driver x=[161.2,165.2], y=[152.9,156.3]
+    "R37": (152.0, 148.6, 0),
+    "R38": (152.0, 150.6, 0),
+    "R39": (155.8, 153.0, 0),
+    "R40": (152.0, 152.4, 0),
+    "R41": (143.9, 150.6, 0),
+    "C34": (143.9, 152.8, 0),
+    "D12": (147.8, 152.0, 0),     # BAT54S Fan 0 Tach ESD x=[145.8,149.8], y=[150.3,153.7]
+
+    # Fan 1 circuitry (adjacent to J9 & JP3)
+    "Q8":  (178.5, 135.4, 0),     # HL2309 P-FET
+    "R42": (182.8, 133.6, 0),
+    "R43": (186.6, 133.6, 0),
+    "Q10": (178.5, 139.2, 0),     # 2N7002 enable driver
+    "R44": (178.5, 132.4, 0),
+    "D13": (178.4, 145.0, 90),    # SS14 SMA rot=90 x=[176.6,180.2], y=[141.5,148.5]
+    "Q9":  (173.8, 138.8, 0),     # 2N7002 PWM driver
+    "R45": (173.8, 136.0, 0),
+    "R46": (170.0, 136.8, 0),
+    "R47": (174.2, 141.6, 0),
+    "R48": (170.0, 141.2, 0),
+    "R49": (169.8, 134.4, 0),
+    "C36": (166.8, 136.8, 0),     # Fan 1 Tach 1nF cap
+    "D14": (173.8, 133.0, 0),     # BAT54S Fan 1 Tach ESD (clear of R29/R30!)
+
+    # Adjust J5/J6/J7 passives cleanly above headers
     "J5":  (130.5, 160.2, 0),     # x=[127.5,136.0], y=[157.3,164.1]
     "R31": (130.5, 155.0, 0),
     "C31": (134.5, 155.0, 0),
@@ -417,9 +432,9 @@ PLACEMENT.update({
     "D9":  (151.2, 159.5, 90),    # x=[149.5,152.9], y=[157.5,161.5]
 
     "J7":  (156.5, 160.2, 0),     # x=[153.5,162.0], y=[157.3,164.1]
-    "R33": (155.5, 154.8, 0),
-    "C33": (159.5, 154.8, 0),
-    "D10": (151.2, 153.8, 0),
+    "R33": (155.5, 155.2, 0),
+    "C33": (159.5, 155.2, 0),
+    "D10": (151.8, 155.2, 0),
 })
 
 
@@ -461,7 +476,7 @@ def add_rounded_outline(board: pcbnew.BOARD) -> None:
         board.Add(a)
 
 
-def add_silk_text(board: pcbnew.BOARD, text: str, x: float, y: float, layer: int, size: float = 1.0, bold: bool = False) -> None:
+def add_silk_text(board: pcbnew.BOARD, text: str, x: float, y: float, layer: int, size: float = 1.0, bold: bool = False, rot: float = 0.0) -> None:
     t = pcbnew.PCB_TEXT(board)
     t.SetText(text)
     t.SetPosition(pt(x, y))
@@ -469,6 +484,8 @@ def add_silk_text(board: pcbnew.BOARD, text: str, x: float, y: float, layer: int
     t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
     t.SetTextThickness(mm(0.15 if size < 1.2 else 0.2))
     t.SetBold(bold)
+    if rot:
+        t.SetTextAngleDegrees(rot)
     if layer == pcbnew.B_SilkS:
         t.SetMirrored(True)
     board.Add(t)
@@ -567,7 +584,7 @@ def main() -> None:
             if isinstance(item, pcbnew.PCB_TEXT) and item.GetLayer() == pcbnew.F_Fab:
                 item.SetVisible(False)
         # Keep ref visible on F.SilkS only on key ICs/power parts (connectors, F1, SW1/SW2 get descriptive labels below)
-        is_major = ref[0] in ("U", "Q", "L", "Y") or ref in ("R15", "JP1", "D1", "D2", "D4", "D5", "D6", "D7")
+        is_major = ref[0] in ("U", "L", "Y") or ref in ("Q1", "Q2", "Q3", "Q4", "Q11", "R15", "JP1", "D1", "D2", "D4", "D5", "D6", "D7")
         fp.Reference().SetVisible(is_major)
         if is_major:
             fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
@@ -581,10 +598,9 @@ def main() -> None:
                 "U5":  (x, y),               # center of SOIC-8 body
                 "U6":  (x, y),               # center of TSSOP-14 body
                 "U8":  (x, y),               # center of SOT-223 body
+                "U9":  (153.6, 141.8),       # top-left of TPS5430DDAR, clear of EP pad 9 and R50
                 "Q2":  (x, y + 2.3),         # below SOT-23, clear of Q11
                 "Q3":  (x + 5.2, y),         # right of TDSON-8, cleanly between Q3 and D4
-                "Q9":  (x - 3.0, y),         # left of SOT-23, clear of D13
-                "Q10": (x - 3.0, y),         # left of SOT-23, clear of Q8
                 "D5":  (x, y + 1.6),         # below LED, clear of R13
                 "D6":  (x, y + 1.6),         # below LED, clear of R26
             }
@@ -616,8 +632,10 @@ def main() -> None:
     add_silk_text(board, "J5 NTC_CH", 131.5, 156.6, pcbnew.F_SilkS, 0.8, True)
     add_silk_text(board, "J6 NTC_OUT", 144.5, 156.6, pcbnew.F_SilkS, 0.8, True)
     add_silk_text(board, "J7 NTC_RIB", 157.5, 156.6, pcbnew.F_SilkS, 0.8, True)
-    add_silk_text(board, "J8 FAN0", 172.0, 156.6, pcbnew.F_SilkS, 0.8, True)
+    add_silk_text(board, "J8 FAN0", 163.8, 160.2, pcbnew.F_SilkS, 0.8, True, rot=90.0)
     add_silk_text(board, "J9 FAN1", 184.5, 135.5, pcbnew.F_SilkS, 0.8, True)
+    add_silk_text(board, "F1:24V 12V", 184.2, 154.6, pcbnew.F_SilkS, 0.8, True)
+    add_silk_text(board, "F0:24V 12V", 174.5, 156.72, pcbnew.F_SilkS, 0.8, True)
 
     add_silk_text(board, "XL+ ACTIVE HEATER CONTROLLER", 145.0, 126.0, pcbnew.B_SilkS, 2.0, True)
     add_silk_text(board, "v1 (Path A - Stock Prusa fw-htcontroller.bin)", 145.0, 131.0, pcbnew.B_SilkS, 1.2, False)
@@ -647,6 +665,13 @@ def main() -> None:
                 overlaps.append(f"  OVERLAP {r1} <-> {r2}: dx={ox:.2f}mm dy={oy:.2f}mm ({r1}: [{ax0:.1f},{ay0:.1f}]-[{ax1:.1f},{ay1:.1f}] vs {r2}: [{bx0:.1f},{by0:.1f}]-[{bx1:.1f},{by1:.1f}])")
 
     pcbnew.SaveBoard(str(PCB), board)
+    # Patch KiCad 10 stock SOIC-8-1EP missing .step filename -> existing EP2.41x3.81mm.step (pcbnew SWIG Models() is copy-only)
+    txt = PCB.read_text(encoding="utf-8")
+    txt = txt.replace(
+        "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm.step",
+        "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step",
+    )
+    PCB.write_text(txt, encoding="utf-8", newline="\n")
     print(f"Saved {PCB.name} ({len(placed_fps)} footprints, {len(net_objs)} nets)")
     print(f"Edge issues: {len(edge_issues)}")
     for e in edge_issues:

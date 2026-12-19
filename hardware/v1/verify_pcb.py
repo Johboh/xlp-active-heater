@@ -92,7 +92,7 @@ def main() -> None:
 
     inner_tracks = 0
     vias_on_f_only_nets: dict[str, int] = {}
-    f_only_nets = {"Net-(D15-K)", "/2. STM32G070RBT6 MCU & Debug/HSE_IN", "/2. STM32G070RBT6 MCU & Debug/HSE_OUT"}
+    f_only_nets = {"Net-(D15-K)", "Net-(D16-K)", "/2. STM32G070RBT6 MCU & Debug/HSE_IN", "/2. STM32G070RBT6 MCU & Debug/HSE_OUT"}
     vias = []
     for t in board.GetTracks():
         if isinstance(t, pcbnew.PCB_VIA):

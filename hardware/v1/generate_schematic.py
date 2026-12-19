@@ -650,15 +650,15 @@ def build_root() -> str:
         ),
         (
             "sensors_fans.kicad_sch",
-            "4. NTC Thermistors & 4-Wire 24V Fans",
+            "4. NTCs & 12V/24V 4-Wire Fans",
             5,
             215.0,
             135.0,
             "3x NTC Dividers (NTC to GND, Pull-up to +3V3) + 100nF Filter + BAT54S Overvoltage Clamps:\n"
             "  J5 Chamber Air (PA4, 33k 0.1%, 104NT B=4267K) | J6 Outlet (PB2, 33k 0.1%, B=3950K)\n"
             "  J7 Ribs (PA5, 4.7k 0.1%, B=3950K)\n"
-            "2x 4-Wire 24V PWM Fans (J8 Fan 0 Element Fan, J9 Fan 1 Opt.):\n"
-            "  High-side 24V switch (PD8/PD9), Inverting 25kHz 5V PWM (PC6/PC7), 3.3V Pull-up Tach (PC2/PC1)",
+            "2x 4-Wire 12V/24V PWM Fans (J8 Fan 0 Element Fan, J9 Fan 1 Opt.) + U9 12.2V Buck (TPS5430DDAR):\n"
+            "  JP2/JP3 Voltage Select (24V/12V), High-side switch (PD8/PD9), 25kHz 5V PWM (PC6/PC7), 3.3V Tach",
         ),
     ]
 
@@ -803,9 +803,9 @@ def build_power_rs485() -> str:
     s.add_sym("D15", "Device:D_Schottky", 160.02, 147.32, "SS34",
               footprint="Diode_SMD:D_SMA", rot=270,
               lcsc="C8678", mpn="SS34", jlc_type="Basic")
-    s.add_sym("L1", "Device:L", 177.8, 134.62, "6.8uH_3A",
-              footprint="Inductor_SMD:L_Sunlord_SWPA4030S", rot=90,
-              lcsc="C62684", mpn="SWPA4030S6R8MT", jlc_type="Extended")
+    s.add_sym("L1", "Device:L", 177.8, 134.62, "15uH_2.05A",
+              footprint="Inductor_SMD:L_Changjiang_FNR5040S", rot=90,
+              lcsc="C167969", mpn="FNR5040S150MT", jlc_type="Extended")
     s.add_sym("C7", "Device:C", 200.66, 147.32, "22uF_16V",
               footprint="Capacitor_SMD:C_0805_2012Metric",
               lcsc="C45783", mpn="CL21A226KOQNNNE", jlc_type="Basic")
@@ -1663,20 +1663,20 @@ def build_heater_power_safety() -> str:
 
 
 # ---------------------------------------------------------------------------
-# Sheet 5: 3x NTC Thermistor Dividers & 2x 4-Wire 24V PWM Fans
+# Sheet 5: 3x NTC Thermistor Dividers, 2x 4-Wire 12V/24V PWM Fans & 12V Buck
 # ---------------------------------------------------------------------------
 
 def build_sensors_fans() -> str:
     s = SheetBuilder(
         "sensors_fans.kicad_sch",
-        "XL+ Active Heater — 4. NTC Thermistors & 4-Wire 24V Fans",
+        "XL+ Active Heater — 4. NTC Thermistors & 4-Wire 12V/24V Fans",
         5,
-        "3x NTC Dividers (33k/33k/4.7k 0.1% + BAT54S) | 2x 4-Wire 24V Fans (High-Side Switch + Inverting 5V PWM + 3.3V Tach)",
+        "3x NTC Dividers (33k/33k/4.7k 0.1% + BAT54S) | 2x 4-Wire 12V/24V Fans (JP2/JP3 VSEL + U9 TPS5430 12.2V Buck)",
     )
 
     # --- Section 4A: 3x NTC Thermistor Inputs ---
-    s.box(17.78, 17.78, 401.32, 104.14)
-    s.text("4A. NTC THERMISTOR CHANNELS (NTC TO GND, 0.1% PULL-UP TO +3V3, BAT54S ESD/24V CLAMP)", 22.86, 21.59, 1.8, True)
+    s.box(17.78, 15.24, 401.32, 78.74)
+    s.text("4A. NTC THERMISTOR CHANNELS (NTC TO GND, 0.1% PULL-UP TO +3V3, BAT54S ESD/24V CLAMP)", 22.86, 19.05, 1.8, True)
 
     ntcs = [
         ("J5", "CHAMBER_NTC_104NT", "R31", "33k_0.1%", "C22979", "0603WAF3302T5E", "C31", "D8", "A_NTC_AMBIENT", 38.1),
@@ -1684,24 +1684,22 @@ def build_sensors_fans() -> str:
         ("J7", "RIBS_NTC_3950", "R33", "4.7k_0.1%", "C23162", "0603WAF4701T5E", "C33", "D10", "A_NTC_HEATER", 292.1),
     ]
     for jref, jval, rref, rval, rlcsc, rmpn, cref, dref, gname, x0 in ntcs:
-        s.add_sym(jref, "Connector_Generic:Conn_01x02", x0, 60.96, jval,
+        s.add_sym(jref, "Connector_Generic:Conn_01x02", x0, 48.26, jval,
                   footprint="Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", rot=180,
                   lcsc="C158012", mpn="B2B-XH-A(LF)(SN)", jlc_type="THT",
                   ref_offset=(-5.08, -6.35), val_offset=(-5.08, 6.35))
-        s.add_sym(rref, "Device:R", x0 + 27.94, 43.18, rval,
+        s.add_sym(rref, "Device:R", x0 + 27.94, 33.02, rval,
                   footprint="Resistor_SMD:R_0603_1608Metric", lcsc=rlcsc, mpn=rmpn, jlc_type="Basic")
-        s.add_sym(cref, "Device:C", x0 + 43.18, 76.2, "100nF_16V",
+        s.add_sym(cref, "Device:C", x0 + 43.18, 63.5, "100nF_16V",
                   footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
-        s.add_sym(dref, "Diode:BAT54S", x0 + 60.96, 60.96, "BAT54S",
+        s.add_sym(dref, "Diode:BAT54S", x0 + 60.96, 48.26, "BAT54S",
                   footprint="Package_TO_SOT_SMD:SOT-23", rot=90,
                   lcsc="C37704", mpn="BAT54S", jlc_type="Basic",
                   ref_offset=(5.08, -2.54), val_offset=(5.08, 2.54))
-        # BAT54S: 1(A)=(-7.62,0), 2(K)=(+7.62,0), 3(COM)=(0,-5.08).
-        # rot=90: rx=-y, ry=x -> 1(A)=(0,-7.62)->sch(x,y+7.62 BOT=GND), 2(K)=(0,+7.62)->sch(x,y-7.62 TOP=+3V3), 3(COM)=(+5.08,0)->sch(x+5.08,y RIGHT)
 
         j_sig = s.pin(jref, "1")
         j_gnd = s.pin(jref, "2")
-        s.stub_pwr(j_gnd, "GND", dx=5.08, dy=10.16)
+        s.stub_pwr(j_gnd, "GND", dx=5.08, dy=7.62)
         s.wire(j_sig, (x0 + 81.28, j_sig[1]))
         s.glabel(gname, (x0 + 81.28, j_sig[1]), shape="output", rot=0)
 
@@ -1722,20 +1720,20 @@ def build_sensors_fans() -> str:
     fans = [
         (
             0,
-            "4B. FAN 0 — ELEMENT FAN (REQUIRED, MONITORED BY INTERLOCK & SELFTEST)",
-            114.3,
+            "4B. FAN 0 — ELEMENT FAN (REQUIRED, JP2: 1-2=24V, 2-3=12V; MONITORED BY INTERLOCK & SELFTEST)",
+            83.82,
             dict(
-                j="J8", q_pfet="Q5", q_pwm="Q6", q_en="Q7", d_fly="D11", d_esd="D12",
+                jp="JP2", j="J8", q_pfet="Q5", q_pwm="Q6", q_en="Q7", d_fly="D11", d_esd="D12",
                 r_gs="R34", r_drop="R35", r_enpd="R36", r_pwmg="R37", r_pwmpd="R38", r_pwmpu="R39",
                 r_tpu="R40", r_tser="R41", c_tach="C34",
             ),
         ),
         (
             1,
-            "4C. FAN 1 — AUXILIARY HEATER FAN (OPTIONAL)",
-            198.12,
+            "4C. FAN 1 — AUXILIARY HEATER FAN (OPTIONAL, JP3: 1-2=24V, 2-3=12V)",
+            154.94,
             dict(
-                j="J9", q_pfet="Q8", q_pwm="Q9", q_en="Q10", d_fly="D13", d_esd="D14",
+                jp="JP3", j="J9", q_pfet="Q8", q_pwm="Q9", q_en="Q10", d_fly="D13", d_esd="D14",
                 r_gs="R42", r_drop="R43", r_enpd="R44", r_pwmg="R45", r_pwmpd="R46", r_pwmpu="R47",
                 r_tpu="R48", r_tser="R49", c_tach="C36",
             ),
@@ -1743,73 +1741,86 @@ def build_sensors_fans() -> str:
     ]
 
     for fidx, title, y0, r in fans:
-        s.box(17.78, y0, 401.32, y0 + 76.2)
+        s.box(17.78, y0, 401.32, y0 + 66.04)
         s.text(title, 22.86, y0 + 3.81, 1.8, True)
 
-        # High-side 24V supply switch (HL2309 P-FET + 2N7002 driver)
-        # AO3401A: G=(-5.08,0), S=(2.54,-5.08), D=(2.54,5.08). rot=270: S LEFT (x-5.08, y+2.54), D RIGHT (x+5.08, y+2.54), G TOP (x, y-5.08)
-        pfet_x, pfet_y = 91.44, y0 + 27.94
+        # 3-pin Fan Voltage Select Jumper (Pin 1 = +24V_RAIL, Pin 2 = FANx_VBUS, Pin 3 = +12V_FAN)
+        s.add_sym(r["jp"], "Connector_Generic:Conn_01x03", 53.34, y0 + 22.86, f"FAN{fidx}_VSEL_24V_12V",
+                  footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+                  lcsc="C2937625", mpn="PZ254V-11-03P", jlc_type="THT",
+                  ref_offset=(5.08, -7.62), val_offset=(5.08, 7.62))
+        jp1, jp2, jp3 = s.pin(r["jp"], "1"), s.pin(r["jp"], "2"), s.pin(r["jp"], "3")
+        s.wire(jp1, (jp1[0] - 5.08, jp1[1]))
+        s.wire((jp1[0] - 5.08, jp1[1]), (jp1[0] - 5.08, jp1[1] - 2.54))
+        s.stub_glabel((jp1[0] - 5.08, jp1[1] - 2.54), -7.62, "+24V_RAIL", "input")
+        s.stub_label(jp2, -12.7, f"FAN{fidx}_VBUS")
+        s.wire(jp3, (jp3[0] - 5.08, jp3[1]))
+        s.wire((jp3[0] - 5.08, jp3[1]), (jp3[0] - 5.08, jp3[1] + 2.54))
+        s.stub_label((jp3[0] - 5.08, jp3[1] + 2.54), -7.62, "+12V_FAN")
+
+        # High-side 12V/24V supply switch (HL2309 P-FET + 2N7002 driver; Vgs=-12V@24V, -6V@12V)
+        pfet_x, pfet_y = 104.14, y0 + 22.86
         s.add_sym(r["q_pfet"], "Transistor_FET:AO3401A", pfet_x, pfet_y, "HL2309_60V",
                   footprint="Package_TO_SOT_SMD:SOT-23", rot=270,
                   lcsc="C28646263", mpn="HL2309", jlc_type="Preferred",
                   ref_offset=(0.0, 6.35), val_offset=(0.0, 8.89))
-        s.add_sym(r["r_gs"], "Device:R", 71.12, y0 + 17.78, "10k",
+        s.add_sym(r["r_gs"], "Device:R", 86.36, y0 + 15.24, "10k",
                   footprint="Resistor_SMD:R_0603_1608Metric", rot=90,
                   lcsc="C25804", mpn="0603WAF1002T5E", jlc_type="Basic")
-        s.add_sym(r["r_drop"], "Device:R", 91.44, y0 + 43.18, "10k",
+        s.add_sym(r["r_drop"], "Device:R", 104.14, y0 + 38.1, "10k",
                   footprint="Resistor_SMD:R_0603_1608Metric",
                   lcsc="C25804", mpn="0603WAF1002T5E", jlc_type="Basic")
-        s.add_sym(r["q_en"], "Transistor_FET:2N7002", 88.9, y0 + 58.42, "2N7002",
+        s.add_sym(r["q_en"], "Transistor_FET:2N7002", 101.6, y0 + 50.8, "2N7002",
                   footprint="Package_TO_SOT_SMD:SOT-23",
                   lcsc="C8545", mpn="2N7002", jlc_type="Basic")
-        s.add_sym(r["r_enpd"], "Device:R", 63.5, y0 + 63.5, "100k",
+        s.add_sym(r["r_enpd"], "Device:R", 76.2, y0 + 55.88, "100k",
                   footprint="Resistor_SMD:R_0603_1608Metric",
                   lcsc="C25803", mpn="0603WAF1003T5E", jlc_type="Basic")
-        s.add_sym(r["d_fly"], "Device:D_Schottky", 121.92, y0 + 48.26, "SS14",
+        s.add_sym(r["d_fly"], "Device:D_Schottky", 132.08, y0 + 43.18, "SS14",
                   footprint="Diode_SMD:D_SMA", rot=270,
                   lcsc="C2480", mpn="SS14", jlc_type="Basic")
 
-        # Wire high-side switch
+        # Wire high-side switch from FANx_VBUS
         p_s, p_d, p_g = s.pin(r["q_pfet"], "2"), s.pin(r["q_pfet"], "3"), s.pin(r["q_pfet"], "1")
-        s.wire(p_s, (53.34, p_s[1]))
-        s.glabel("+24V_RAIL", (53.34, p_s[1]), shape="input", rot=180)
-        s.wire_ortho(s.pin(r["r_gs"], "1"), (60.96, p_s[1]), horiz_first=False)
-        s.junc((60.96, p_s[1]))
+        s.wire(p_s, (71.12, p_s[1]))
+        s.label(f"FAN{fidx}_VBUS", (71.12, p_s[1]), rot=180)
+        s.wire_ortho(s.pin(r["r_gs"], "1"), (78.74, p_s[1]), horiz_first=False)
+        s.junc((78.74, p_s[1]))
         s.wire_ortho(s.pin(r["r_gs"], "2"), p_g, horiz_first=True)
         # Gate down to R_drop -> Q_en drain
-        s.wire(p_g, (pfet_x + 15.24, p_g[1]))
-        s.wire((pfet_x + 15.24, p_g[1]), (pfet_x + 15.24, y0 + 38.1))
-        s.wire((pfet_x + 15.24, y0 + 38.1), (91.44, y0 + 38.1))
-        s.wire((91.44, y0 + 38.1), s.pin(r["r_drop"], "1"))
+        s.wire(p_g, (pfet_x + 12.7, p_g[1]))
+        s.wire((pfet_x + 12.7, p_g[1]), (pfet_x + 12.7, y0 + 33.02))
+        s.wire((pfet_x + 12.7, y0 + 33.02), (104.14, y0 + 33.02))
+        s.wire((104.14, y0 + 33.02), s.pin(r["r_drop"], "1"))
         s.junc(p_g)
         s.wire(s.pin(r["r_drop"], "2"), s.pin(r["q_en"], "3"))
         s.stub_pwr(s.pin(r["q_en"], "2"), "GND", dy=5.08)
 
         qen_g = s.pin(r["q_en"], "1")
-        s.wire(qen_g, (45.72, qen_g[1]))
-        s.glabel(f"FAN_{fidx}_ENABLE", (45.72, qen_g[1]), shape="input", rot=180)
-        s.wire(s.pin(r["r_enpd"], "1"), (63.5, qen_g[1]))
-        s.junc((63.5, qen_g[1]))
+        s.wire(qen_g, (58.42, qen_g[1]))
+        s.glabel(f"FAN_{fidx}_ENABLE", (58.42, qen_g[1]), shape="input", rot=180)
+        s.wire(s.pin(r["r_enpd"], "1"), (76.2, qen_g[1]))
+        s.junc((76.2, qen_g[1]))
         s.stub_pwr(s.pin(r["r_enpd"], "2"), "GND", dy=2.54)
 
-        # Output +24V_FANx + flyback diode D_fly
-        s.wire(p_d, (137.16, p_d[1]))
-        s.wire((121.92, p_d[1]), s.pin(r["d_fly"], "1"))
-        s.junc((121.92, p_d[1]))
+        # Output FANx_VOUT (12V or 24V per JPx) + flyback diode D_fly
+        s.wire(p_d, (147.32, p_d[1]))
+        s.wire((132.08, p_d[1]), s.pin(r["d_fly"], "1"))
+        s.junc((132.08, p_d[1]))
         s.stub_pwr(s.pin(r["d_fly"], "2"), "GND", dy=5.08)
-        s.label(f"+24V_FAN{fidx}", (137.16, p_d[1]), rot=0)
+        s.label(f"FAN{fidx}_VOUT", (147.32, p_d[1]), rot=0)
 
-        # Inverting 25 kHz PWM driver (2N7002 open-drain + 10k pull-up to +5V)
-        s.add_sym(r["r_pwmg"], "Device:R", 185.42, y0 + 48.26, "1k",
+        # Inverting 25 kHz PWM driver (2N7002 open-drain + 10k pull-up to +5V; works for both 12V & 24V 4-wire fans)
+        s.add_sym(r["r_pwmg"], "Device:R", 185.42, y0 + 43.18, "1k",
                   footprint="Resistor_SMD:R_0603_1608Metric", rot=90,
                   lcsc="C21190", mpn="0603WAF1001T5E", jlc_type="Basic")
-        s.add_sym(r["r_pwmpd"], "Device:R", 198.12, y0 + 58.42, "100k",
+        s.add_sym(r["r_pwmpd"], "Device:R", 198.12, y0 + 53.34, "100k",
                   footprint="Resistor_SMD:R_0603_1608Metric",
                   lcsc="C25803", mpn="0603WAF1003T5E", jlc_type="Basic")
-        s.add_sym(r["q_pwm"], "Transistor_FET:2N7002", 215.9, y0 + 48.26, "2N7002",
+        s.add_sym(r["q_pwm"], "Transistor_FET:2N7002", 215.9, y0 + 43.18, "2N7002",
                   footprint="Package_TO_SOT_SMD:SOT-23",
                   lcsc="C8545", mpn="2N7002", jlc_type="Basic")
-        s.add_sym(r["r_pwmpu"], "Device:R", 218.44, y0 + 25.4, "10k",
+        s.add_sym(r["r_pwmpu"], "Device:R", 218.44, y0 + 20.32, "10k",
                   footprint="Resistor_SMD:R_0603_1608Metric",
                   lcsc="C25804", mpn="0603WAF1002T5E", jlc_type="Basic")
 
@@ -1823,21 +1834,21 @@ def build_sensors_fans() -> str:
         qpwm_d = s.pin(r["q_pwm"], "3")
         s.wire(qpwm_d, s.pin(r["r_pwmpu"], "2"))
         s.stub_pwr(s.pin(r["r_pwmpu"], "1"), "+5V", dy=-2.54)
-        pwm_out_y = round(y0 + 35.56, 2)
+        pwm_out_y = round(y0 + 30.48, 2)
         s.junc((qpwm_d[0], pwm_out_y))
         s.stub_label((qpwm_d[0], pwm_out_y), 12.7, f"FAN{fidx}_PWM_5V")
 
         # Tachometer pull-up (10k to +3V3) + 1k series + 1nF filter + BAT54S clamp -> FAN_x_TACH
-        s.add_sym(r["r_tpu"], "Device:R", 274.32, y0 + 25.4, "10k",
+        s.add_sym(r["r_tpu"], "Device:R", 274.32, y0 + 20.32, "10k",
                   footprint="Resistor_SMD:R_0603_1608Metric",
                   lcsc="C25804", mpn="0603WAF1002T5E", jlc_type="Basic")
-        s.add_sym(r["r_tser"], "Device:R", 292.1, y0 + 38.1, "1k",
+        s.add_sym(r["r_tser"], "Device:R", 292.1, y0 + 33.02, "1k",
                   footprint="Resistor_SMD:R_0603_1608Metric", rot=90,
                   lcsc="C21190", mpn="0603WAF1001T5E", jlc_type="Basic")
-        s.add_sym(r["c_tach"], "Device:C", 304.8, y0 + 50.8, "1nF_50V",
+        s.add_sym(r["c_tach"], "Device:C", 304.8, y0 + 45.72, "1nF_50V",
                   footprint="Capacitor_SMD:C_0603_1608Metric",
                   lcsc="C1588", mpn="CL10B102KB8NNNC", jlc_type="Basic")
-        s.add_sym(r["d_esd"], "Diode:BAT54S", 320.04, y0 + 38.1, "BAT54S",
+        s.add_sym(r["d_esd"], "Diode:BAT54S", 320.04, y0 + 33.02, "BAT54S",
                   footprint="Package_TO_SOT_SMD:SOT-23", rot=90,
                   lcsc="C37704", mpn="BAT54S", jlc_type="Basic")
 
@@ -1858,15 +1869,106 @@ def build_sensors_fans() -> str:
         s.stub_pwr(s.pin(r["d_esd"], "1"), "GND", dy=5.08)
         s.glabel(f"FAN_{fidx}_TACH", (337.82, t_out[1]), shape="output", rot=0)
 
-        # 4-Pin Fan Header (1:GND, 2:+24V_FANx, 3:TACH, 4:PWM)
-        s.add_sym(r["j"], "Connector_Generic:Conn_01x04", 386.08, y0 + 38.1, f"FAN_{fidx}_4WIRE_24V",
+        # 4-Pin Fan Header (1:GND, 2:FANx_VOUT [12V/24V], 3:TACH, 4:PWM)
+        s.add_sym(r["j"], "Connector_Generic:Conn_01x04", 386.08, y0 + 33.02, f"FAN_{fidx}_4WIRE_12V_24V",
                   footprint="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
                   lcsc="C144395", mpn="B4B-XH-A(LF)(SN)", jlc_type="THT",
                   ref_offset=(5.08, -6.35), val_offset=(5.08, 7.62))
         s.stub_pwr(s.pin(r["j"], "1"), "GND", dx=-7.62, dy=-5.08)
-        s.stub_label(s.pin(r["j"], "2"), -12.7, f"+24V_FAN{fidx}")
+        s.stub_label(s.pin(r["j"], "2"), -12.7, f"FAN{fidx}_VOUT")
         s.stub_label(s.pin(r["j"], "3"), -12.7, f"FAN{fidx}_TACH_IN")
         s.stub_label(s.pin(r["j"], "4"), -12.7, f"FAN{fidx}_PWM_5V")
+
+    # --- Section 4D: 24V -> 12.21V Fan Buck (TPS5430DDAR Basic, powered from +24V_RAIL post-shunt) ---
+    s.box(17.78, 226.06, 401.32, 284.48)
+    s.text("4D. 12V FAN BUCK: +24V_RAIL (POST-SHUNT) -> +12V_FAN (12.21V, 3A MAX, TPS5430DDAR BASIC)", 22.86, 229.87, 1.8, True)
+    s.text("Powered downstream of Q1/Q11 & R15 shunt so boot self-test & ~D_FAULT cut 12V fans too. Vout = 1.221*(1+27k/3k) = 12.21V.",
+           292.1, 241.3, 1.3)
+
+    s.add_sym("C37", "Device:C", 71.12, 261.62, "10uF_50V_X7R",
+              footprint="Capacitor_SMD:C_1206_3216Metric",
+              lcsc="C13585", mpn="CL31B106KBHNNNE", jlc_type="Basic")
+    s.add_sym("C38", "Device:C", 88.9, 261.62, "100nF_50V",
+              footprint="Capacitor_SMD:C_0603_1608Metric",
+              lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
+    s.add_sym("U9", "Regulator_Switching:TPS5430DDA", 132.08, 254.0, "TPS5430DDAR",
+              footprint="Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
+              lcsc="C9864", mpn="TPS5430DDAR", jlc_type="Basic",
+              ref_offset=(0.0, -12.7), val_offset=(0.0, 15.24))
+    s.add_sym("C39", "Device:C", 154.94, 243.84, "100nF_50V",
+              footprint="Capacitor_SMD:C_0603_1608Metric", rot=90,
+              lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
+    s.add_sym("D16", "Device:D_Schottky", 160.02, 264.16, "SS34",
+              footprint="Diode_SMD:D_SMA", rot=270,
+              lcsc="C8678", mpn="SS34", jlc_type="Basic")
+    s.add_sym("L2", "Device:L", 177.8, 254.0, "15uH_2.05A",
+              footprint="Inductor_SMD:L_Changjiang_FNR5040S", rot=90,
+              lcsc="C167969", mpn="FNR5040S150MT", jlc_type="Extended")
+    s.add_sym("C40", "Device:C", 203.2, 266.7, "10uF_50V_X7R",
+              footprint="Capacitor_SMD:C_1206_3216Metric",
+              lcsc="C13585", mpn="CL31B106KBHNNNE", jlc_type="Basic")
+    s.add_sym("C41", "Device:C", 220.98, 266.7, "10uF_50V_X7R",
+              footprint="Capacitor_SMD:C_1206_3216Metric",
+              lcsc="C13585", mpn="CL31B106KBHNNNE", jlc_type="Basic")
+    s.add_sym("C42", "Device:C", 238.76, 266.7, "100nF_50V",
+              footprint="Capacitor_SMD:C_0603_1608Metric",
+              lcsc="C14663", mpn="CC0603KRX7R9BB104", jlc_type="Basic")
+    s.add_sym("R50", "Device:R", 261.62, 261.62, "27k_1%",
+              footprint="Resistor_SMD:R_0603_1608Metric",
+              lcsc="C22967", mpn="0603WAF2702T5E", jlc_type="Basic")
+    s.add_sym("R51", "Device:R", 261.62, 274.32, "3.0k_1%",
+              footprint="Resistor_SMD:R_0603_1608Metric",
+              lcsc="C22978", mpn="0603WAF3001T5E", jlc_type="Basic")
+
+    u9_vin = s.pin("U9", "7")
+    s.wire((45.72, u9_vin[1]), u9_vin)
+    s.glabel("+24V_RAIL", (45.72, u9_vin[1]), shape="input", rot=180)
+    s.pwr("PWR_FLAG", 55.88, u9_vin[1])
+    s.junc((55.88, u9_vin[1]))
+    for ref in ("C37", "C38"):
+        p1, p2 = s.pin(ref, "1"), s.pin(ref, "2")
+        s.wire((p1[0], u9_vin[1]), p1)
+        s.junc((p1[0], u9_vin[1]))
+        s.stub_pwr(p2, "GND", dy=5.08)
+
+    s.nc(s.pin("U9", "2"))
+    s.nc(s.pin("U9", "3"))
+    s.nc(s.pin("U9", "5"))
+    s.stub_pwr(s.pin("U9", "6"), "GND", dy=7.62)
+    s.stub_pwr(s.pin("U9", "9"), "GND", dy=7.62)
+
+    u9_cb = s.pin("U9", "1")
+    u9_sw = s.pin("U9", "8")
+    u9_fb = s.pin("U9", "4")
+    c39_1, c39_2 = s.pin("C39", "1"), s.pin("C39", "2")
+    l2_1, l2_2 = s.pin("L2", "1"), s.pin("L2", "2")
+    s.wire_ortho(u9_cb, c39_1, horiz_first=False)
+    s.wire(u9_sw, l2_1)
+    s.wire_ortho(c39_2, (c39_2[0], u9_sw[1]), horiz_first=False)
+    s.junc((c39_2[0], u9_sw[1]))
+    s.wire((s.pin("D16", "1")[0], u9_sw[1]), s.pin("D16", "1"))
+    s.junc((s.pin("D16", "1")[0], u9_sw[1]))
+    s.stub_pwr(s.pin("D16", "2"), "GND", dy=5.08)
+
+    rail12_y = l2_2[1]
+    s.wire(l2_2, (284.48, rail12_y))
+    s.label("+12V_FAN", (284.48, rail12_y), rot=0)
+    for ref in ("C40", "C41", "C42"):
+        p1, p2 = s.pin(ref, "1"), s.pin(ref, "2")
+        s.wire((p1[0], rail12_y), p1)
+        s.junc((p1[0], rail12_y))
+        s.stub_pwr(p2, "GND", dy=5.08)
+
+    r50_1, r50_2 = s.pin("R50", "1"), s.pin("R50", "2")
+    r51_1, r51_2 = s.pin("R51", "1"), s.pin("R51", "2")
+    s.wire((r50_1[0], rail12_y), r50_1)
+    s.junc((r50_1[0], rail12_y))
+    s.wire(r50_2, r51_1)
+    s.stub_pwr(r51_2, "GND", dy=2.54)
+    fb12_mid = (r50_2[0], round((r50_2[1] + r51_1[1]) / 2, 2))
+    s.junc(fb12_mid)
+    s.label("FAN12_FB", fb12_mid, rot=0)
+    s.stub_label(u9_fb, 7.62, "FAN12_FB")
 
     return s.render()
 
