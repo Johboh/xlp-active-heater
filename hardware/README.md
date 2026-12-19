@@ -53,7 +53,7 @@ Custom 4-layer (`1.6 mm`, `90 × 65 mm`, `3 mm` corner radius, 4× M3 mounting h
 On the Prusa XL, `Dwarf 3`–`Dwarf 6` on `FDM-XL-Splitter` (and `DWARF 1`–`2` on the Sandwich board) use **12-pin (`2×6`, 1.50 mm pitch) Molex CLIK-Mate Dual-Row** headers:
 - **Board-side header on `FDM-XL-Splitter` (`Dwarf 3`–`6`, black):** Molex `503154-1291` (vertical SMT, 12-circuit; beige `503154-1290` on Sandwich `DWARF 1`–`2`).
 - **Board-side header on `FDM-XL-Dwarf` (`J5`, beige):** Molex `503148-1290` (right-angle SMT, 12-circuit).
-- **Mating cable plug (to plug into `Dwarf 6`):** Molex `503149-1200` (beige) / `503149-1201` (black) with `503429-0000` (gold) or `502579-0000` (tin) terminals — or pre-terminated single-end 12-pin CLIK-Mate cable (see [root `README.md`](../README.md#recommended-sources-shipping-to-sweden-no-surprise-customs)).
+- **Mating cable plug (to plug into `Dwarf 6`):** Molex `503149-1200` (beige) / `503149-1201` (black) with `503429-0000` (gold) or `502579-0000` (tin) terminals — or pre-terminated single-end 12-pin CLIK-Mate cable (see [root `README.md`](../README.md#recommended-sources-in-the-eu)).
 - **Our PCB (`J2`):** Kept as a standard **4-pin `JST-XH` (`B4B-XH-A`)** carrying only `GND` (Pin 1), `RS485_A` (Pin 2), `RS485_B` (Pin 3), and `DWARF6_RST_IN` (Pin 4) — physically isolating the XL's 24 V / 5 V rails from our external 24 V heater PSU.
 
 ### Verified `FDM-XL-Dwarf` `J5` Pinout (Probed on Real Hardware)
