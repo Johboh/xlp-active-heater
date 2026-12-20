@@ -44,7 +44,7 @@ Tracked exports:
 
 ### Thermistors & 12 V / 24 V Fans
 - **NTC Pull-Ups:** `R31 = 33 kΩ 0.1%` (`PA4` Chamber, `104NT-4-R025H42G`), `R32 = 33 kΩ 0.1%` (`PB2` Outlet, 100 kΩ B=3950 K), `R33 = 4.7 kΩ 0.1%` (`PA5` Ribs, 100 kΩ B=3950 K). All protected by `BAT54S` rail clamps + `100 nF` filter caps.
-- **4-Wire 12 V / 24 V Fans (`J8` Fan 0 + `JP2`, `J9` Fan 1 + `JP3`):** Independent 3-pin 2.54 mm voltage-selection jumpers (`JP2` for Fan 0, `JP3` for Fan 1: **Pin 1–2 = 24 V**, **Pin 2–3 = 12 V**) feed the high-side `HL2309` P-FET switches (`Vgs = -12 V` at 24 V, `-6 V` at 12 V — fully ON at both voltages). Inverting 25 kHz 5 V PWM (`2N7002` + `10 kΩ` to `+5V`) and external `10 kΩ` tach pull-up to `+3V3` + `1 kΩ`/`1 nF` + `BAT54S` work identically for both 12 V (e.g. Noctua `NF-A6x25 PWM`) and 24 V (e.g. Sunon `-S99`/`-G99`) fans.
+- **4-Wire 12 V / 24 V Fans (`J8` Fan 0 + `JP2`, `J9` Fan 1 + `JP3`):** Independent 3-pin 2.54 mm voltage-selection jumpers (`JP2` for Fan 0, `JP3` for Fan 1: **Pin 1–2 = 24 V**, **Pin 2–3 = 12 V**) feed the high-side `HL2309` P-FET switches (`Vgs = -12 V` at 24 V, `-6 V` at 12 V — fully ON at both voltages). Inverting 25 kHz 5 V PWM (`2N7002` + `10 kΩ` to `+5V`) and external `10 kΩ` tach pull-up to `+3V3` + `1 kΩ`/`1 nF` + `BAT54S` work identically for both 12 V (e.g. Noctua `NF-A6x25 PWM`) and 24 V (e.g. Sunon `MF60252V1-1000U-G99`) fans.
 
 ---
 
